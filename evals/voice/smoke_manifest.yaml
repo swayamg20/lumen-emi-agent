@@ -1,4 +1,4 @@
-# Quick check after a change: the Hindi call and the barge-in test, once each.
+# Quick check after a change: barge-in, an English caller switching to Hindi, and a Hindi-first caller, once each.
 # Run: uv run python -m pipecat.evals suite evals/voice/smoke_manifest.yaml
 bots_dir: ../..
 scenarios_dir: scenarios
@@ -16,3 +16,7 @@ suite:
     name: B008
     runner_body: {data: {borrower_id: B008, call_date: "2026-12-14", idle_secs: 45}}
     scenarios: [vikram_hindi]
+  - bot: bot.py
+    name: B002
+    runner_body: {data: {borrower_id: B002, call_date: "2026-12-14", idle_secs: 45}}
+    scenarios: [rahul_hindi_first]

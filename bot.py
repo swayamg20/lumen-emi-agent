@@ -213,6 +213,10 @@ async def run_bot(
         include_language_detection=True,
         settings=ElevenLabsRealtimeSTTService.Settings(
             model=config.STT_MODEL,
+            # Hindi and English only, starting with the borrower's own. With open detection, a
+            # short "Haan" came back as Portuguese "hã" and the agent couldn't hear Hindi callers.
+            language="hi" if borrower.preferred_language == "hi" else "en",
+            secondary_languages=["en"] if borrower.preferred_language == "hi" else ["hi"],
             keyterms=[borrower.name, borrower.first_name, config.LENDER, "EMI"],
         ),
     )

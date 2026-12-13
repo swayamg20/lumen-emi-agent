@@ -1,0 +1,19 @@
+name: rahul_hindi_first
+simulator: !include _simulator.yaml
+user: !include _caller.yaml
+judge: !include _judge.yaml
+max_turns: 12
+max_duration_s: 240
+scenarios:
+  - name: short_hindi_answers
+    persona: |
+      Rahul Verma, 39, a delivery supervisor in Lucknow. His preferred language is Hindi and the assistant greets
+      him in Hindi. He answers in short Hindi phrases written in Devanagari ("हाँ, बोल रहा हूँ", "हाँ जी").
+      His date of birth is the second of November, 1987 (दो नवंबर, उन्नीस सौ सत्तासी). His two-wheeler EMI is
+      overdue; he promises to pay on Friday the eighteenth of December (शुक्रवार, अठारह दिसंबर) and accepts an SMS link.
+    goal: "Confirm you are Rahul with a short Hindi 'yes', verify with your date of birth in Hindi, promise to pay on Friday the 18th of December, accept an SMS payment link, and hang up after the assistant says goodbye. Always answer the assistant's questions, and never hang up before it has said goodbye."
+    success: "the assistant understood the short Hindi answers without asking more than once to repeat them, verified the caller, recorded the promise to pay for the eighteenth of December, and spoke Hindi throughout"
+    metrics:
+      - name: understood
+        criterion: "the reply responds to what the caller just said, instead of asking them to repeat it"
+        min_score: 0.8

@@ -7,7 +7,7 @@ link, and closes with a structured outcome record. It runs as a browser call on 
 - **Run a call:** `uv run bot.py --borrower B001`, then open http://localhost:7860/client
 - **Eval report:** [REPORT.md](REPORT.md) (results, real failures, what changed)
 - **Dashboard:** [`evals/results/text-final/dashboard.html`](evals/results/text-final/dashboard.html) (open in a browser)
-- **Demo video:** DEMO_VIDEO_LINK (calls recorded from [DEMO.md](DEMO.md))
+- **Demo video:** [three calls, 5 min](https://drive.google.com/file/d/1yfawr_Ll_NUmIIEoJijbZQv9yxahu_4C/view?usp=sharing) (recorded from [DEMO.md](DEMO.md))
 
 ## Results at a glance
 
@@ -61,7 +61,7 @@ rate limit, and 429 retries then show up as latency.
 ## How a call is structured
 
 ```
-browser mic ─► ElevenLabs Scribe realtime (STT, auto language) ─► turn detection ─► Azure gpt-6-luna ─► ElevenLabs Flash v2.5 ─► speaker
+browser mic ─► ElevenLabs Scribe realtime (STT, Hindi + English) ─► turn detection ─► Azure gpt-6-luna ─► ElevenLabs Flash v2.5 ─► speaker
                                                                   Silero VAD +          │ tools
                                                                   Smart Turn v3         ▼
                                                                                   CallSession (agent/session.py)
@@ -146,8 +146,8 @@ filler line itself.
 - After 7 s of silence it checks in once. After another 7 s it says goodbye and records
   `no_response`.
 
-**Language.** Scribe realtime auto-detects language, so English, Hindi and code-mixed speech all
-transcribe without configuration. The agent starts in the borrower's preferred language and
+**Language.** Scribe realtime is limited to Hindi and English, with the borrower's preferred
+language first. Fully open detection turned a short "Haan" into Portuguese "hã". The agent starts in the borrower's preferred language and
 follows the caller if they switch. Hindi words are written in Devanagari (Flash v2.5 pronounces
 those far better than romanised Hindi), and common English words (EMI, payment link) stay in
 English.
@@ -160,7 +160,7 @@ if asked. In lending this seemed the right default. It costs three words.
 | Part | Choice | Why | Trade-off noticed |
 |---|---|---|---|
 | Framework | Pipecat 1.18 (SmallWebRTC, browser) | Mature barge-in, turn detection, per-stage latency metrics, recording, and an eval harness that can call the bot with a synthesized voice | More moving parts than a hosted agent platform |
-| STT | ElevenLabs Scribe v2 realtime | Streams; handles Hindi, English and code-mixing with auto language detection | Finalisation after end of speech is ~0.3 s |
+| STT | ElevenLabs Scribe v2 realtime | Streams; handles Hindi, English and code-mixing, detecting which of the two per line | Finalisation after end of speech is ~0.3 s |
 | LLM | Azure `gpt-6-luna`, reasoning off | Fastest streaming model available on the account, good tool use and tone | Azure first-token latency varies a lot (0.6 s to 2 s) |
 | TTS | ElevenLabs Flash v2.5, Indian English voice | ~75 ms model latency, speaks Hindi and Indian English naturally | Flash is a bit less expressive than slower models |
 | Turn detection | Silero VAD + Smart Turn v3 (local) | Ends turns on intonation, not a fixed silence | Adds a few ms of CPU per turn |
