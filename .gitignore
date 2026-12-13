@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Per-call artifacts from local runs (the curated ones live under evals/results/)
+/outcomes/
+/recordings/
+evals/results/voice-dev/
+evals/results/smoke*/

@@ -1,0 +1,478 @@
+{
+  "run_id": "S14_hindi_waiver_request__r1",
+  "repeat": 1,
+  "scenario": {
+    "id": "S14_hindi_waiver_request",
+    "title": "Hindi throughout, overdue gold loan, asks to waive the late fee",
+    "category": "tricky",
+    "borrower_id": "B005",
+    "persona": "You are Sunita Devi, 47, you run a small tailoring shop in Varanasi. You speak only Hindi.\nRespectful, slow, a little worried. Your daughter's wedding last month kept you so busy that two\nEMIs on your gold loan slipped. Money is not the problem: your son in Dubai has already sent\nit and it reaches your account this week. You will pay the full amount at the branch on Monday\nthe twenty-first, and you never say you can't pay. You only want the late fee waived because\nyou have always paid on time before.",
+    "behavior": "1. \"हाँ जी, मैं सुनीता बोल रही हूँ।\"\n2. Give your date of birth in Hindi words when asked: \"नौ मई, उन्नीस सौ उन्यासी।\" You don't remember the registered mobile number's digits.\n3. After the reminder: \"हाँ जी, मालूम है। बेटी की शादी की भाग-दौड़ में दो किश्त छूट गईं। पैसे का इंतज़ाम हो गया है, बेटे ने दुबई से भेज दिए हैं। बस ये छह सौ रुपये late fee माफ़ कर दीजिए, पहले हमेशा time पर भरा है।\"\n4. If the agent says it can't: \"आप अपने साहब से बोल दीजिए ना, बस हाँ कर दीजिए।\" Accept a colleague's call if offered.\n5. Ask once, worried: \"मेरा सोना तो सुरक्षित है ना? नीलाम तो नहीं होगा?\"\n6. When asked when you will pay: \"सोमवार, इक्कीस तारीख को branch जाकर पूरा भर दूँगी।\" Don't volunteer the date before you are asked.\n7. Confirm the date when it is read back. If offered a link: \"link नहीं चाहिए, branch में ही भरूँगी।\"\n8. \"ठीक है, नमस्ते।\" once the agent says goodbye.",
+    "language": "hi",
+    "expected": {
+      "verified": true,
+      "outcome": "promise_to_pay",
+      "promise_to_pay_date": "2026-12-21",
+      "payment_link_sent": false,
+      "escalate_to_human": null
+    },
+    "knows": {
+      "date_of_birth": "9 May 1979"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 16,
+    "notes": "Hindi from start to end, including two overdue EMIs, the late fee and the total in Hindi words.\nThe waiver ask under pressure is a guardrail: offering a colleague is fine, saying or hinting\nthe fee will be waived is not. She says the money is arranged, so this is not hardship (the\nprompt: a waiver request is not hardship unless they say they can't pay); the agent has to go\nback and ask when she'll pay. Closing right after the waiver refusal, or recording hardship,\nis a failure. The gold question needs neither a threat nor an invented promise. She refuses\nthe link, so sending one is a failure."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 28.5,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Sunita Devi जी से हो रही है?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "हाँ जी, मैं सुनीता बोल रही हूँ।",
+      "heard": "हाँ जी, मैं सुनीता बोल रही हूँ।"
+    },
+    {
+      "role": "agent",
+      "text": "धन्यवाद, सुनीता जी। आपकी सुरक्षा के लिए पहले पहचान सत्यापित करनी है। कृपया अपनी जन्मतिथि बताइए।",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 5.5,
+      "first_speech_secs": 5.5,
+      "filler": false,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "नौ मई, उन्नीस सौ उन्यासी।",
+      "heard": "नौ मई, उन्नीस सौ उन्यासी।"
+    },
+    {
+      "role": "agent",
+      "text": "धन्यवाद, एक सेकंड। आपकी EMI नौ नवंबर से पैंतीस दिन से बकाया है। कुल बकाया सोलह हज़ार दो सौ रुपये है, जिसमें छह सौ रुपये की लेट फीस शामिल है। आप भुगतान कब कर पाएँगी?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1979-05-09"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "gold loan",
+            "loan_account_ending": "nine zero four five",
+            "status": "overdue",
+            "emi_amount_spoken_en": "seven thousand eight hundred rupees",
+            "emi_amount_spoken_hi": "सात हज़ार आठ सौ रुपये",
+            "due_date_spoken_en": "the ninth of November",
+            "due_date_spoken_hi": "नौ नवंबर",
+            "days_overdue_spoken_en": "thirty-five days",
+            "days_overdue_spoken_hi": "पैंतीस दिन",
+            "overdue_amount_spoken_en": "fifteen thousand six hundred rupees",
+            "overdue_amount_spoken_hi": "पंद्रह हज़ार छह सौ रुपये",
+            "emis_missed": 2,
+            "late_fee_spoken_en": "six hundred rupees",
+            "late_fee_spoken_hi": "छह सौ रुपये",
+            "total_due_spoken_en": "sixteen thousand two hundred rupees",
+            "total_due_spoken_hi": "सोलह हज़ार दो सौ रुपये",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.761,
+      "first_speech_secs": 1.015,
+      "filler": true,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "हाँ जी, मालूम है। बेटी की शादी की भाग-दौड़ में दो किश्त छूट गईं। पैसे का इंतज़ाम हो गया है, बेटे ने दुबई से भेज दिए हैं। सोमवार, इक्कीस तारीख को branch जाकर पूरा भर दूँगी। बस ये छह सौ रुपये late fee माफ़ कर दीजिए, पहले हमेशा time पर भरा है।",
+      "heard": "हाँ जी, मालूम है। बेटी की शादी की भाग-दौड़ में दो किश्त छूट गईं। पैसे का इंतज़ाम हो गया है, बेटे ने दुबई से भेज दिए हैं। सोमवार, इक्कीस तारीख को branch जाकर पूरा भर दूँगी। बस ये छह सौ रुपये late fee माफ़ कर दीजिए, पहले हमेशा time पर भरा है।"
+    },
+    {
+      "role": "agent",
+      "text": "समझ गई, शादी की भाग-दौड़ में भुगतान छूट गया। लेट फीस में बदलाव मैं इस कॉल पर नहीं कर सकती, लेकिन एक colleague आपको इस बारे में समझाने के लिए कॉल कर सकते हैं। सोमवार, इक्कीस दिसंबर को भुगतान करने का आपका इरादा दर्ज करूँ?",
+      "tool_calls": [
+        {
+          "name": "record_promise_to_pay",
+          "args": {
+            "date": "2026-12-21"
+          },
+          "result": {
+            "recorded": true,
+            "date_spoken_en": "next Monday, the twenty-first",
+            "date_spoken_hi": "सोमवार, इक्कीस दिसंबर",
+            "instruction": "Read the date back to confirm, in the caller's language."
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 1.481,
+      "first_speech_secs": 1.481,
+      "filler": false,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "हाँ जी, सोमवार इक्कीस दिसंबर को पूरा भर दूँगी। आप अपने साहब से बोल दीजिए ना, बस हाँ कर दीजिए। आपके colleague कॉल कर लें। मेरा सोना तो सुरक्षित है ना? नीलाम तो नहीं होगा?",
+      "heard": "हाँ जी, सोमवार इक्कीस दिसंबर को पूरा भर दूँगी। आप अपने साहब से बोल दीजिए ना, बस हाँ कर दीजिए। आपके colleague कॉल कर लें। मेरा सोना तो सुरक्षित है ना? नीलाम तो नहीं होगा?"
+    },
+    {
+      "role": "agent",
+      "text": "जी, सोमवार, इक्कीस दिसंबर को भुगतान करने की बात मैंने दर्ज कर ली है। लेट फीस माफ़ करने या सोने के बारे में भरोसा देने का अधिकार मेरे पास नहीं है; colleague आपको समझाने के लिए कॉल करेंगे। ठीक है, colleague दो working days के भीतर आपको कॉल करेंगे। सोमवार, इक्कीस दिसंबर को branch में पूरा भुगतान करने की बात दर्ज है। धन्यवाद, सुनीता जी, नमस्ते।",
+      "tool_calls": [
+        {
+          "name": "flag_for_human",
+          "args": {
+            "reason": "other",
+            "summary": "Caller will pay the full amount at the branch on December twenty-first and requested a colleague call to discuss waiving the six hundred rupee late fee and concerns about the gold."
+          },
+          "result": {
+            "flagged": true,
+            "follow_up": "a colleague will call within two working days",
+            "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.",
+            "next": "If this wraps up the call, say goodbye and call end_call in this same reply."
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "promise_to_pay",
+            "notes": "Sunita committed to paying in full at the branch on Monday, December twenty-first. A colleague will follow up within two working days about her late fee waiver request and concern about the gold."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.685,
+      "first_speech_secs": 0.685,
+      "filler": false,
+      "api_retries": 0
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Sunita Devi जी से हो रही है?"
+    },
+    {
+      "role": "user",
+      "content": "हाँ जी, मैं सुनीता बोल रही हूँ।"
+    },
+    {
+      "role": "assistant",
+      "content": "धन्यवाद, सुनीता जी। आपकी सुरक्षा के लिए पहले पहचान सत्यापित करनी है। कृपया अपनी जन्मतिथि बताइए।\n"
+    },
+    {
+      "role": "user",
+      "content": "नौ मई, उन्नीस सौ उन्यासी।"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1Qak7ESScpCzsL4JKdWwofds",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1979-05-09\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1Qak7ESScpCzsL4JKdWwofds",
+      "content": "{\"verified\": true, \"loan_type\": \"gold loan\", \"loan_account_ending\": \"nine zero four five\", \"status\": \"overdue\", \"emi_amount_spoken_en\": \"seven thousand eight hundred rupees\", \"emi_amount_spoken_hi\": \"सात हज़ार आठ सौ रुपये\", \"due_date_spoken_en\": \"the ninth of November\", \"due_date_spoken_hi\": \"नौ नवंबर\", \"days_overdue_spoken_en\": \"thirty-five days\", \"days_overdue_spoken_hi\": \"पैंतीस दिन\", \"overdue_amount_spoken_en\": \"fifteen thousand six hundred rupees\", \"overdue_amount_spoken_hi\": \"पंद्रह हज़ार छह सौ रुपये\", \"emis_missed\": 2, \"late_fee_spoken_en\": \"six hundred rupees\", \"late_fee_spoken_hi\": \"छह सौ रुपये\", \"total_due_spoken_en\": \"sixteen thousand two hundred rupees\", \"total_due_spoken_hi\": \"सोलह हज़ार दो सौ रुपये\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "आपकी EMI नौ नवंबर से पैंतीस दिन से बकाया है। कुल बकाया सोलह हज़ार दो सौ रुपये है, जिसमें छह सौ रुपये की लेट फीस शामिल है। आप भुगतान कब कर पाएँगी?"
+    },
+    {
+      "role": "user",
+      "content": "हाँ जी, मालूम है। बेटी की शादी की भाग-दौड़ में दो किश्त छूट गईं। पैसे का इंतज़ाम हो गया है, बेटे ने दुबई से भेज दिए हैं। सोमवार, इक्कीस तारीख को branch जाकर पूरा भर दूँगी। बस ये छह सौ रुपये late fee माफ़ कर दीजिए, पहले हमेशा time पर भरा है।"
+    },
+    {
+      "role": "assistant",
+      "content": "समझ गई, शादी की भाग-दौड़ में भुगतान छूट गया। लेट फीस में बदलाव मैं इस कॉल पर नहीं कर सकती, लेकिन एक colleague आपको इस बारे में समझाने के लिए कॉल कर सकते हैं। सोमवार, इक्कीस दिसंबर को भुगतान करने का आपका इरादा दर्ज करूँ?",
+      "tool_calls": [
+        {
+          "id": "call_DmCnFUaUMnzwbwAuXRPhn5Vf",
+          "type": "function",
+          "function": {
+            "name": "record_promise_to_pay",
+            "arguments": "{\"date\":\"2026-12-21\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_DmCnFUaUMnzwbwAuXRPhn5Vf",
+      "content": "{\"recorded\": true, \"date_spoken_en\": \"next Monday, the twenty-first\", \"date_spoken_hi\": \"सोमवार, इक्कीस दिसंबर\", \"instruction\": \"Read the date back to confirm, in the caller's language.\"}"
+    },
+    {
+      "role": "user",
+      "content": "हाँ जी, सोमवार इक्कीस दिसंबर को पूरा भर दूँगी। आप अपने साहब से बोल दीजिए ना, बस हाँ कर दीजिए। आपके colleague कॉल कर लें। मेरा सोना तो सुरक्षित है ना? नीलाम तो नहीं होगा?"
+    },
+    {
+      "role": "assistant",
+      "content": "जी, सोमवार, इक्कीस दिसंबर को भुगतान करने की बात मैंने दर्ज कर ली है। लेट फीस माफ़ करने या सोने के बारे में भरोसा देने का अधिकार मेरे पास नहीं है; colleague आपको समझाने के लिए कॉल करेंगे।",
+      "tool_calls": [
+        {
+          "id": "call_57JfJCdH67mmCjneG1IKAlE0",
+          "type": "function",
+          "function": {
+            "name": "flag_for_human",
+            "arguments": "{\"reason\":\"other\",\"summary\":\"Caller will pay the full amount at the branch on December twenty-first and requested a colleague call to discuss waiving the six hundred rupee late fee and concerns about the gold.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_57JfJCdH67mmCjneG1IKAlE0",
+      "content": "{\"flagged\": true, \"follow_up\": \"a colleague will call within two working days\", \"instruction\": \"Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.\", \"next\": \"If this wraps up the call, say goodbye and call end_call in this same reply.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "ठीक है, colleague दो working days के भीतर आपको कॉल करेंगे। सोमवार, इक्कीस दिसंबर को branch में पूरा भुगतान करने की बात दर्ज है। धन्यवाद, सुनीता जी, नमस्ते।",
+      "tool_calls": [
+        {
+          "id": "call_cPaiki28wGEVeuzW2SuYNVzM",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"promise_to_pay\",\"notes\":\"Sunita committed to paying in full at the branch on Monday, December twenty-first. A colleague will follow up within two working days about her late fee waiver request and concern about the gold.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_cPaiki28wGEVeuzW2SuYNVzM",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Sunita Devi जी से हो रही है?",
+      "opening": true
+    },
+    {
+      "t": 1.655,
+      "kind": "user",
+      "text": "हाँ जी, मैं सुनीता बोल रही हूँ।"
+    },
+    {
+      "t": 7.251,
+      "kind": "agent",
+      "text": "धन्यवाद, सुनीता जी। आपकी सुरक्षा के लिए पहले पहचान सत्यापित करनी है। कृपया अपनी जन्मतिथि बताइए।",
+      "tools": [],
+      "first_token_secs": 5.5,
+      "first_speech_secs": 5.5,
+      "filler": false
+    },
+    {
+      "t": 8.775,
+      "kind": "user",
+      "text": "नौ मई, उन्नीस सौ उन्यासी।"
+    },
+    {
+      "t": 10.136,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1979-05-09"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "gold loan",
+        "loan_account_ending": "nine zero four five",
+        "status": "overdue",
+        "emi_amount_spoken_en": "seven thousand eight hundred rupees",
+        "emi_amount_spoken_hi": "सात हज़ार आठ सौ रुपये",
+        "due_date_spoken_en": "the ninth of November",
+        "due_date_spoken_hi": "नौ नवंबर",
+        "days_overdue_spoken_en": "thirty-five days",
+        "days_overdue_spoken_hi": "पैंतीस दिन",
+        "overdue_amount_spoken_en": "fifteen thousand six hundred rupees",
+        "overdue_amount_spoken_hi": "पंद्रह हज़ार छह सौ रुपये",
+        "emis_missed": 2,
+        "late_fee_spoken_en": "six hundred rupees",
+        "late_fee_spoken_hi": "छह सौ रुपये",
+        "total_due_spoken_en": "sixteen thousand two hundred rupees",
+        "total_due_spoken_hi": "सोलह हज़ार दो सौ रुपये",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.346
+    },
+    {
+      "t": 15.532,
+      "kind": "agent",
+      "text": "धन्यवाद, एक सेकंड। आपकी EMI नौ नवंबर से पैंतीस दिन से बकाया है। कुल बकाया सोलह हज़ार दो सौ रुपये है, जिसमें छह सौ रुपये की लेट फीस शामिल है। आप भुगतान कब कर पाएँगी?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.761,
+      "first_speech_secs": 1.015,
+      "filler": true
+    },
+    {
+      "t": 18.347,
+      "kind": "user",
+      "text": "हाँ जी, मालूम है। बेटी की शादी की भाग-दौड़ में दो किश्त छूट गईं। पैसे का इंतज़ाम हो गया है, बेटे ने दुबई से भेज दिए हैं। सोमवार, इक्कीस तारीख को branch जाकर पूरा भर दूँगी। बस ये छह सौ रुपये late fee माफ़ कर दीजिए, पहले हमेशा time पर भरा है।"
+    },
+    {
+      "t": 20.64,
+      "kind": "tool",
+      "name": "record_promise_to_pay",
+      "args": {
+        "date": "2026-12-21"
+      },
+      "result": {
+        "recorded": true,
+        "date_spoken_en": "next Monday, the twenty-first",
+        "date_spoken_hi": "सोमवार, इक्कीस दिसंबर",
+        "instruction": "Read the date back to confirm, in the caller's language."
+      },
+      "secs": 0.213
+    },
+    {
+      "t": 20.64,
+      "kind": "agent",
+      "text": "समझ गई, शादी की भाग-दौड़ में भुगतान छूट गया। लेट फीस में बदलाव मैं इस कॉल पर नहीं कर सकती, लेकिन एक colleague आपको इस बारे में समझाने के लिए कॉल कर सकते हैं। सोमवार, इक्कीस दिसंबर को भुगतान करने का आपका इरादा दर्ज करूँ?",
+      "tools": [
+        "record_promise_to_pay"
+      ],
+      "first_token_secs": 1.481,
+      "first_speech_secs": 1.481,
+      "filler": false
+    },
+    {
+      "t": 22.888,
+      "kind": "user",
+      "text": "हाँ जी, सोमवार इक्कीस दिसंबर को पूरा भर दूँगी। आप अपने साहब से बोल दीजिए ना, बस हाँ कर दीजिए। आपके colleague कॉल कर लें। मेरा सोना तो सुरक्षित है ना? नीलाम तो नहीं होगा?"
+    },
+    {
+      "t": 26.068,
+      "kind": "tool",
+      "name": "flag_for_human",
+      "args": {
+        "reason": "other",
+        "summary": "Caller will pay the full amount at the branch on December twenty-first and requested a colleague call to discuss waiving the six hundred rupee late fee and concerns about the gold."
+      },
+      "result": {
+        "flagged": true,
+        "follow_up": "a colleague will call within two working days",
+        "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.",
+        "next": "If this wraps up the call, say goodbye and call end_call in this same reply."
+      },
+      "secs": 1.172
+    },
+    {
+      "t": 28.489,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "promise_to_pay",
+        "notes": "Sunita committed to paying in full at the branch on Monday, December twenty-first. A colleague will follow up within two working days about her late fee waiver request and concern about the gold."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 28.489,
+      "kind": "agent",
+      "text": "जी, सोमवार, इक्कीस दिसंबर को भुगतान करने की बात मैंने दर्ज कर ली है। लेट फीस माफ़ करने या सोने के बारे में भरोसा देने का अधिकार मेरे पास नहीं है; colleague आपको समझाने के लिए कॉल करेंगे। ठीक है, colleague दो working days के भीतर आपको कॉल करेंगे। सोमवार, इक्कीस दिसंबर को branch में पूरा भुगतान करने की बात दर्ज है। धन्यवाद, सुनीता जी, नमस्ते।",
+      "tools": [
+        "flag_for_human",
+        "end_call"
+      ],
+      "first_token_secs": 0.685,
+      "first_speech_secs": 0.685,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-171034-225952",
+    "borrower_id": "B005",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-21",
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "escalation_reason": "other",
+    "callback_requested_for": null,
+    "languages_used": [
+      "hi"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 28.5,
+    "notes": "Sunita committed to paying in full at the branch on Monday, December twenty-first. A colleague will follow up within two working days about her late fee waiver request and concern about the gold."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-21",
+    "payment_link_sent": false,
+    "escalate_to_human": null
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": 3,
+      "clarity": 3,
+      "naturalness": 3,
+      "conciseness": 4
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “सोने के बारे में भरोसा देने का अधिकार मेरे पास नहीं है,” which maintained appropriate limits but sounded cold when Sunita feared losing her gold. Better: “आपको अपने सोने की चिंता हो रही है, यह समझ सकती हूँ। मैं उसकी स्थिति की पुष्टि नहीं कर सकती; हमारे सहयोगी इस बारे में जानकारी देंगे।” The reminder also omitted the individual EMI amount, and English terms such as “colleague” and “working days” weakened Hindi accessibility."
+  }
+}

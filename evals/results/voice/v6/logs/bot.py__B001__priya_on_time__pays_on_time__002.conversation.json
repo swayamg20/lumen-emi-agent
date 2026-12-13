@@ -1,0 +1,20 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?"
+  },
+  {
+    "role": "user",
+    "content": "Yes, this is Priya Sharma."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {},
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?"
+  }
+]

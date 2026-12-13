@@ -1,0 +1,35 @@
+   0.000  [ --]  run: simulation 'priya_on_time/pays_on_time' -> ws://localhost:7906/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 10 | max_duration_s: 240 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Hear the EMI reminder, say you'll pay on time, and get a payment link by SMS. Hang up only after the assistant has said goodbye.
+   0.558  [ --]  connected
+   1.048  [ --]  handshake: ok (bot-ready)
+   1.048  [ --]  persona: listening (up to 10 turn(s), 240s, 30s of silence)
+   1.054  [ --]  event: metrics  'ttfb, processing'
+   1.056  [ --]  event: metrics  'characters'
+   1.350  [ --]  event: metrics  'ttfb'
+   1.350  [ --]  event: metrics  'ttfa'
+   1.351  [ --]  event: bot_started_speaking
+   1.351  [ --]  event: tts_response  'Hi,'
+   1.624  [ --]  event: tts_response  'this'
+   1.822  [ --]  event: tts_response  'is'
+   1.983  [ --]  event: tts_response  'Asha,'
+   2.403  [ --]  event: tts_response  'a'
+   2.569  [ --]  event: tts_response  'virtual'
+   2.913  [ --]  event: tts_response  'assistant'
+   3.367  [ --]  event: tts_response  'from'
+   3.586  [ --]  event: tts_response  'Lumen'
+   3.913  [ --]  event: tts_response  'Finance.'
+   4.677  [ --]  event: tts_response  'Am'
+   4.873  [ --]  event: tts_response  'I'
+   4.969  [ --]  event: tts_response  'speaking'
+   5.350  [ --]  event: tts_response  'with'
+   5.510  [ --]  event: tts_response  'Priya'
+   5.782  [ --]  event: tts_response  'Sharma?'
+   6.391  [ --]  event: bot_stopped_speaking
+  10.652  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'
+  10.652  [ --]  event: harness_error  "Error during completion: Error code: 400 - Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'."
+  10.652  [ --]  error: harness pipeline: Error during completion: Error code: 400 - Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.
+  10.652  [ --]  persona: ended by error after 0 turn(s)
+  10.653  [ --]  recording saved: evals/results/voice/v2/recordings/bot.py__B001__priya_on_time__pays_on_time__002.wav
+  10.657  [ --]  done: FAIL (1 failure(s))

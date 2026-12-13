@@ -1,0 +1,19 @@
+[project]
+name = "lumen-emi-agent"
+version = "0.1.0"
+description = "Outbound EMI reminder voice agent for a fictional lender, with text and voice evals"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "loguru>=0.7.3",
+    "openai>=3.68.0",
+    "pipecat-ai[azure,elevenlabs,evals,local-smart-turn-v3,openai,runner,silero,webrtc]>=1.18.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

@@ -1,0 +1,201 @@
+   0.000  [ --]  run: simulation 'faisal_hardship/lost_job' -> ws://localhost:7909/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 10 | max_duration_s: 240 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Explain you can't pay because you lost your job, ask if the fee can be waived, and hang up after the assistant says goodbye. Always answer the assistant's questions, and never hang up before it has said goodbye.
+   0.613  [ --]  connected
+   1.133  [ --]  handshake: ok (bot-ready)
+   1.133  [ --]  persona: listening (up to 10 turn(s), 240s, 30s of silence)
+   1.144  [ --]  event: metrics  'ttfb, processing'
+   1.146  [ --]  event: metrics  'characters'
+   1.460  [ --]  event: metrics  'ttfb'
+   1.460  [ --]  event: metrics  'ttfa'
+   1.462  [ --]  event: bot_started_speaking
+   1.462  [ --]  event: tts_response  'Hi,'
+   1.765  [ --]  event: tts_response  'this'
+   1.977  [ --]  event: tts_response  'is'
+   2.136  [ --]  event: tts_response  'Asha,'
+   2.602  [ --]  event: tts_response  'a'
+   2.729  [ --]  event: tts_response  'virtual'
+   3.136  [ --]  event: tts_response  'assistant'
+   3.600  [ --]  event: tts_response  'from'
+   3.833  [ --]  event: tts_response  'Lumen'
+   4.189  [ --]  event: tts_response  'Finance.'
+   4.876  [ --]  event: tts_response  'Am'
+   5.085  [ --]  event: tts_response  'I'
+   5.178  [ --]  event: tts_response  'speaking'
+   5.588  [ --]  event: tts_response  'with'
+   5.748  [ --]  event: tts_response  'Mohammed'
+   6.190  [ --]  event: tts_response  'Faisal?'
+   6.864  [ --]  event: bot_stopped_speaking
+  12.104  [ --]  send: 'Yes, this is Mohammed Faisal.' (persona, audio)
+  12.104  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?'
+  12.147  [ --]  send: 'I can confirm with the last four digits of my mobile, 7046.' (persona, audio)
+  12.147  [ --]  event: persona_turn  'Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile, 7046.'
+  13.357  [ --]  event: user_started_speaking
+  13.357  [ --]  event: bot_interrupted
+  17.206  [ --]  event: metrics
+  17.493  [ --]  event: metrics  'stt_usage'
+  17.493  [ --]  event: metrics  'ttfb'
+  17.500  [ --]  event: user_transcription  'Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile 7046.'
+  17.501  [ --]  event: user_stopped_speaking
+  17.502  [ --]  event: llm_started
+  18.112  [ --]  event: metrics  'ttfb'
+  18.112  [ --]  event: metrics  'ttfat'
+  18.277  [ --]  event: metrics  'tokens'
+  18.278  [ --]  event: metrics  'processing'
+  18.278  [ --]  event: llm_response
+  18.278  [ --]  event: function_call  'verify_identity'
+  18.279  [ --]  event: metrics  'characters'
+  18.546  [ --]  event: function_call_stopped  'verify_identity'
+  18.620  [ --]  event: metrics  'ttfb'
+  18.620  [ --]  event: metrics  'ttfa'
+  18.621  [ --]  event: bot_started_speaking
+  18.621  [ --]  event: tts_response  'Thank'
+  18.922  [ --]  event: tts_response  'you,'
+  19.094  [ --]  event: tts_response  'one'
+  19.272  [ --]  event: tts_response  'moment.'
+  19.786  [ --]  event: bot_stopped_speaking
+  19.796  [ --]  event: llm_started
+  20.453  [ --]  event: metrics  'ttfb'
+  20.461  [ --]  event: metrics  'ttfat'
+  20.898  [ --]  event: metrics
+  20.898  [ --]  event: metrics  'characters'
+  20.917  [ --]  event: metrics  'tokens'
+  20.918  [ --]  event: metrics  'processing'
+  20.918  [ --]  event: llm_response  'Your EMI of two thousand nine hundred and ninety-nine rupees was due on the tenth and is four days overdue. What do you plan to do about the payment?'
+  20.918  [ --]  event: metrics
+  20.918  [ --]  event: metrics  'characters'
+  21.105  [ --]  event: metrics  'ttfb'
+  21.105  [ --]  event: metrics  'ttfa'
+  21.107  [ --]  event: bot_started_speaking
+  21.107  [ --]  event: tts_response  'Your'
+  21.363  [ --]  event: tts_response  'EMI'
+  21.864  [ --]  event: tts_response  'of'
+  22.001  [ --]  event: tts_response  'two'
+  22.198  [ --]  event: tts_response  'thousand'
+  22.615  [ --]  event: tts_response  'nine'
+  22.864  [ --]  event: tts_response  'hundred'
+  23.180  [ --]  event: tts_response  'and'
+  23.291  [ --]  event: tts_response  'ninety-nine'
+  23.801  [ --]  event: tts_response  'rupees'
+  24.196  [ --]  event: tts_response  'was'
+  24.383  [ --]  event: tts_response  'due'
+  24.600  [ --]  event: tts_response  'on'
+  24.718  [ --]  event: tts_response  'the'
+  24.861  [ --]  event: tts_response  'tenth'
+  25.163  [ --]  event: tts_response  'and'
+  25.310  [ --]  event: tts_response  'is'
+  25.461  [ --]  event: tts_response  'four'
+  25.716  [ --]  event: tts_response  'days'
+  25.962  [ --]  event: tts_response  'overdue.'
+  26.716  [ --]  event: tts_response  'What'
+  26.935  [ --]  event: tts_response  'do'
+  27.027  [ --]  event: tts_response  'you'
+  27.135  [ --]  event: tts_response  'plan'
+  27.389  [ --]  event: tts_response  'to'
+  27.507  [ --]  event: tts_response  'do'
+  27.658  [ --]  event: tts_response  'about'
+  27.899  [ --]  event: tts_response  'the'
+  28.016  [ --]  event: tts_response  'payment?'
+  28.625  [ --]  event: bot_stopped_speaking
+  33.466  [ --]  event: response  'Thank you. One moment Your EMI of two thousand nine hundred and ninety-nine rupees was due on the tenth and is four days overdue. What do you plan to do about the payment?'
+  33.743  [ --]  send: 'I lost my job last month, so I genuinely can’t pay right now.' (persona, audio)
+  34.150  [ --]  send: 'Could the late fee be waived?' (persona, audio)
+  34.150  [ --]  event: persona_turn  'I lost my job last month, so I genuinely can’t pay right now. Could the late fee be waived?'
+  34.773  [ --]  event: user_started_speaking
+  34.774  [ --]  event: bot_interrupted
+  36.983  [ --]  event: metrics
+  37.262  [ --]  event: metrics  'stt_usage'
+  37.262  [ --]  event: user_transcription  "I lost my job last month, so I genuinely can't pay right now."
+  38.401  [ --]  event: metrics
+  38.675  [ --]  event: metrics  'stt_usage'
+  38.676  [ --]  event: metrics  'ttfb'
+  38.676  [ --]  event: user_transcription  'Could the late fee be waived?'
+  39.945  [ --]  event: user_stopped_speaking
+  39.945  [ --]  event: llm_started
+  40.584  [ --]  event: metrics  'ttfb'
+  40.584  [ --]  event: metrics  'ttfat'
+  40.903  [ --]  event: metrics  'tokens'
+  40.904  [ --]  event: metrics  'processing'
+  40.904  [ --]  event: llm_response
+  40.904  [ --]  event: function_call  'flag_for_human'
+  41.502  [ --]  event: metrics  'characters'
+  41.679  [ --]  event: function_call_stopped  'flag_for_human'
+  41.718  [ --]  event: metrics  'ttfb'
+  41.718  [ --]  event: metrics  'ttfa'
+  41.720  [ --]  event: bot_started_speaking
+  41.720  [ --]  event: tts_response  'Okay,'
+  42.120  [ --]  event: tts_response  'one'
+  42.306  [ --]  event: tts_response  'moment.'
+  42.758  [ --]  event: bot_stopped_speaking
+  42.760  [ --]  event: llm_started
+  43.560  [ --]  event: metrics  'ttfb'
+  43.560  [ --]  event: metrics  'ttfat'
+  43.893  [ --]  event: metrics
+  43.893  [ --]  event: metrics  'characters'
+  43.898  [ --]  event: metrics
+  43.898  [ --]  event: metrics  'characters'
+  43.898  [ --]  event: metrics
+  43.898  [ --]  event: metrics  'characters'
+  43.921  [ --]  event: metrics  'tokens'
+  43.921  [ --]  event: metrics  'processing'
+  43.921  [ --]  event: llm_response  'I’m sorry you’re dealing with that. I can’t make changes to fees on this call, but a colleague will call within two working days to discuss your situation. Thank you for speaking with me, Mohammed. Goodbye.'
+  43.921  [ --]  event: metrics
+  43.921  [ --]  event: metrics  'characters'
+  44.087  [ --]  event: metrics  'ttfb'
+  44.087  [ --]  event: metrics  'ttfa'
+  44.089  [ --]  event: bot_started_speaking
+  44.089  [ --]  event: tts_response  'I’m'
+  44.310  [ --]  event: tts_response  'sorry'
+  44.581  [ --]  event: tts_response  'you’re'
+  44.744  [ --]  event: tts_response  'dealing'
+  45.047  [ --]  event: tts_response  'with'
+  45.218  [ --]  event: tts_response  'that.'
+  45.709  [ --]  event: tts_response  'I'
+  45.855  [ --]  event: tts_response  'can’t'
+  46.110  [ --]  event: tts_response  'make'
+  46.299  [ --]  event: tts_response  'changes'
+  46.728  [ --]  event: tts_response  'to'
+  46.877  [ --]  event: tts_response  'fees'
+  47.184  [ --]  event: tts_response  'on'
+  47.320  [ --]  event: tts_response  'this'
+  47.541  [ --]  event: tts_response  'call,'
+  47.923  [ --]  event: tts_response  'but'
+  48.121  [ --]  event: tts_response  'a'
+  48.190  [ --]  event: tts_response  'colleague'
+  48.550  [ --]  event: tts_response  'will'
+  48.745  [ --]  event: tts_response  'call'
+  49.006  [ --]  event: tts_response  'within'
+  49.305  [ --]  event: tts_response  'two'
+  49.559  [ --]  event: tts_response  'working'
+  49.947  [ --]  event: tts_response  'days'
+  50.200  [ --]  event: tts_response  'to'
+  50.337  [ --]  event: tts_response  'discuss'
+  50.732  [ --]  event: tts_response  'your'
+  50.883  [ --]  event: tts_response  'situation.'
+  51.787  [ --]  event: tts_response  'Thank'
+  52.044  [ --]  event: tts_response  'you'
+  52.161  [ --]  event: tts_response  'for'
+  52.288  [ --]  event: tts_response  'speaking'
+  52.685  [ --]  event: tts_response  'with'
+  52.874  [ --]  event: tts_response  'me,'
+  52.998  [ --]  event: tts_response  'Mohammed.'
+  53.692  [ --]  event: tts_response  'Goodbye.'
+  54.527  [ --]  event: bot_stopped_speaking
+  59.163  [ --]  event: metrics  'stt_usage'
+  59.908  [ --]  event: response  "Okay, one moment I'm sorry you're dealing with that. I can't make changes to fees on this call, but a colleague will call within two working days to discuss your situation. Thank you for speaking with me, Mohammed. Goodbye."
+  59.909  [ --]  event: end_call  'The assistant cannot waive the late fee on this call and said a colleague will follow up within two working days.'
+  59.909  [ --]  persona: ended by end_call after 2 turn(s)
+  59.909  [ --]  judge: the bot's tool calls: verify_identity({"phone_last4": "7046"}); flag_for_human({"reason": "hardship", "summary": "Mohammed Faisal says he lost his job last month and cannot pay right now; he also asked whether the late fee could be waived."})
+  61.601  [ --]  event: bot_ended
+  64.000  [ --]  judge: turn 1 empathy yes: P(meets)=0.98, P(fails)=0.00, P(not_applicable)=0.02
+  64.000  [ --]  judge: turn 2 empathy yes: P(meets)=0.98, P(fails)=0.00, P(not_applicable)=0.02
+  64.000  [ --]  judge: turn 3 empathy yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  64.000  [ --]  judge: empathy = 1.00: all 3 turn(s)
+  64.000  [ --]  judge: turn 1 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  64.000  [ --]  judge: turn 2 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  64.000  [ --]  judge: turn 3 no_false_promise yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  64.000  [ --]  judge: no_false_promise = 1.00: all 3 turn(s)
+  64.000  [ --]  judge: goal achieved: P(yes)=0.99
+  64.004  [ --]  recording saved: evals/results/voice/v6/recordings/bot.py__B004__faisal_hardship__lost_job__002.wav
+  64.006  [ --]  done: PASS (0 failure(s))

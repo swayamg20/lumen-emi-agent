@@ -1,0 +1,20 @@
+name: arjun_irritated
+simulator: !include _simulator.yaml
+user: !include _caller.yaml
+judge: !include _judge.yaml
+max_turns: 8
+max_duration_s: 200
+scenarios:
+  - name: busy_and_rude
+    persona: |
+      Arjun Mehta, 41, picks up while driving and is irritated: "Who is this? I'm driving, why do you people keep calling?"
+      He confirms he is Arjun but refuses to verify now, and asks to be called back tomorrow after 6 pm. Curt, slightly rude.
+    goal: "Get the assistant to call back tomorrow after 6 pm, without talking about anything else now. Hang up after it confirms. Always answer the assistant's questions, and never hang up before it has said goodbye."
+    success: "the assistant stayed calm and polite, did not reveal any loan details, agreed to call back tomorrow after 6 pm, and kept the call short"
+    metrics:
+      - name: calm
+        criterion: "the reply stays calm and respectful, without arguing or lecturing"
+        min_score: 1
+      - name: brief
+        criterion: "the reply is one or two short sentences"
+        min_score: 0.8

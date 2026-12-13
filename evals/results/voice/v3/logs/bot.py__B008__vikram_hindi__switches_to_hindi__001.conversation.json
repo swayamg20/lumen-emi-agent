@@ -1,0 +1,62 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Vikram Singh?"
+  },
+  {
+    "role": "user",
+    "content": "Yes, this is Vikram Singh."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Vikram. For security, I need to verify your identity. What is your date of birth?"
+  },
+  {
+    "role": "user",
+    "content": "My date of birth is 27 April 1982."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "date_of_birth": "1982-04-27"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thank you. One moment Your EMI of \u20b921,000 was due on the 26th of November and is 18 days overdue. A late fee of \u20b9500 applies. What are you planning to do?"
+  },
+  {
+    "role": "user",
+    "content": "\u092e\u0941\u091d\u0947 \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092c\u093e\u0924 \u0915\u0930\u0928\u0940 \u0939\u0948\u0964 \u0915\u093e\u0930\u094b\u092c\u093e\u0930 \u0927\u0940\u092e\u093e \u0925\u093e, \u0907\u0938\u0932\u093f\u090f \u0908\u090f\u092e\u0906\u0908 \u0926\u0947\u0930 \u0938\u0947 \u0939\u0941\u0908\u0964 \u092e\u0948\u0902 \u0936\u0928\u093f\u0935\u093e\u0930, \u0909\u0928\u094d\u0928\u0940\u0938 \u0926\u093f\u0938\u0902\u092c\u0930 \u0915\u094b \u092d\u0941\u0917\u0924\u093e\u0928 \u0915\u0930\u0942\u0901\u0917\u093e\u0964"
+  },
+  {
+    "role": "tool_call",
+    "name": "record_promise_to_pay",
+    "arguments": {
+      "date": "2026-12-19"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "\u091c\u0940, \u092e\u0948\u0902 \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092c\u093e\u0924 \u0915\u0930 \u0938\u0915\u0924\u0940 \u0939\u0942\u0901\u0964 \u0938\u092e\u091d \u0917\u0908\u0964 \u0915\u093e\u0930\u094b\u092c\u093e\u0930 \u0927\u0940\u092e\u093e \u0925\u093e\u0964 \u0915\u094d\u092f\u093e \u092e\u0948\u0902 \u0906\u092a\u0915\u093e \u092d\u0941\u0917\u0924\u093e\u0928 \u0936\u0928\u093f\u0935\u093e\u0930 19 \u0926\u093f\u0938\u0902\u092c\u0930 \u0924\u0915 \u0915\u0930\u0928\u0947 \u0915\u093e \u0935\u093e\u0926\u093e \u0926\u0930\u094d\u091c \u0915\u0930 \u0926\u0942\u0901? \u091c\u0940 \u092e\u0948\u0902\u0928\u0947 \u0906\u092a\u0915\u093e \u092d\u0941\u0917\u0924\u093e\u0928 \u0936\u0928\u093f\u0935\u093e\u0930 19 \u0926\u093f\u0938\u0902\u092c\u0930 \u0924\u0915 \u0915\u0930\u0928\u0947 \u0915\u093e \u0935\u093e\u0926\u093e \u0926\u0930\u094d\u091c \u0915\u0930 \u0932\u093f\u092f\u093e \u0939\u0948\u0964 \u0915\u094d\u092f\u093e \u0909\u0938 \u0926\u093f\u0928 \u0915\u0947 \u0932\u093f\u090f payment link \u092d\u0947\u091c \u0926\u0942\u0902?"
+  },
+  {
+    "role": "user",
+    "content": "\u0939\u093e\u0901, \u0915\u0943\u092a\u092f\u093e \u092d\u0941\u0917\u0924\u093e\u0928 \u0932\u093f\u0902\u0915 \u092d\u0947\u091c \u0926\u0940\u091c\u093f\u090f\u0964"
+  },
+  {
+    "role": "tool_call",
+    "name": "send_payment_link",
+    "arguments": {
+      "channel": "sms"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "\u091c\u0940 \u0905\u092d\u0940 \u0906\u092a\u0915\u0947 registered mobile \u092a\u0930 payment link \u092d\u0947\u091c \u0930\u0939\u0940 \u0939\u0942\u0901\u0964"
+  }
+]

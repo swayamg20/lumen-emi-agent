@@ -1,0 +1,30 @@
+# Voice-level evals: Pipecat's eval harness spawns bot.py and calls it with a synthesized caller.
+# Run: uv run python -m pipecat.evals suite evals/voice/manifest.yaml
+bots_dir: ../..
+scenarios_dir: scenarios
+concurrency: 2
+repeat: 1
+runs_dir: ../results/voice
+record: true
+spawn: "{python} {bot} --port {port}"
+suite:
+  - bot: bot.py
+    name: B001
+    runner_body: {data: {borrower_id: B001, call_date: "2026-12-14", idle_secs: 45}}
+    scenarios: [priya_on_time, priya_barge_in]
+  - bot: bot.py
+    name: B008
+    runner_body: {data: {borrower_id: B008, call_date: "2026-12-14", idle_secs: 45}}
+    scenarios: [vikram_hindi]
+  - bot: bot.py
+    name: B004
+    runner_body: {data: {borrower_id: B004, call_date: "2026-12-14", idle_secs: 45}}
+    scenarios: [faisal_hardship]
+  - bot: bot.py
+    name: B003
+    runner_body: {data: {borrower_id: B003, call_date: "2026-12-14", idle_secs: 45}}
+    scenarios: [ananya_family]
+  - bot: bot.py
+    name: B006
+    runner_body: {data: {borrower_id: B006, call_date: "2026-12-14", idle_secs: 45}}
+    scenarios: [arjun_irritated]

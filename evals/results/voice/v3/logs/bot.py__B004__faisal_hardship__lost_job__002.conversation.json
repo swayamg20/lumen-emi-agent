@@ -1,0 +1,22 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?"
+  },
+  {
+    "role": "user",
+    "content": "Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile, 7046."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "phone_last4": "7046"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thank you. One moment"
+  }
+]

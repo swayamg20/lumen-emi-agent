@@ -1,0 +1,35 @@
+   0.000  [ --]  run: simulation 'faisal_hardship/lost_job' -> ws://localhost:7903/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 10 | max_duration_s: 240 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Explain you can't pay because you lost your job, ask if the fee can be waived, and hang up after the assistant says goodbye.
+   0.307  [ --]  connected
+   0.799  [ --]  handshake: ok (bot-ready)
+   0.799  [ --]  persona: listening (up to 10 turn(s), 240s, 30s of silence)
+   0.815  [ --]  event: metrics  'ttfb, processing'
+   0.818  [ --]  event: metrics  'characters'
+   1.108  [ --]  event: metrics  'ttfb'
+   1.109  [ --]  event: metrics  'ttfa'
+   1.109  [ --]  event: bot_started_speaking
+   1.109  [ --]  event: tts_response  'Hi,'
+   1.438  [ --]  event: tts_response  'this'
+   1.638  [ --]  event: tts_response  'is'
+   1.789  [ --]  event: tts_response  'Asha,'
+   2.240  [ --]  event: tts_response  'a'
+   2.379  [ --]  event: tts_response  'virtual'
+   2.787  [ --]  event: tts_response  'assistant'
+   3.248  [ --]  event: tts_response  'from'
+   3.457  [ --]  event: tts_response  'Lumen'
+   3.784  [ --]  event: tts_response  'Finance.'
+   4.458  [ --]  event: tts_response  'Am'
+   4.655  [ --]  event: tts_response  'I'
+   4.746  [ --]  event: tts_response  'speaking'
+   5.142  [ --]  event: tts_response  'with'
+   5.327  [ --]  event: tts_response  'Mohammed'
+   5.736  [ --]  event: tts_response  'Faisal?'
+   6.270  [ --]  event: bot_stopped_speaking
+   8.683  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?'
+   8.684  [ --]  event: harness_error  "Error during completion: Error code: 400 - Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'."
+   8.684  [ --]  error: harness pipeline: Error during completion: Error code: 400 - Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.
+   8.684  [ --]  persona: ended by error after 0 turn(s)
+   8.685  [ --]  recording saved: evals/results/voice/v2/recordings/bot.py__B004__faisal_hardship__lost_job__001.wav
+   8.688  [ --]  done: FAIL (1 failure(s))

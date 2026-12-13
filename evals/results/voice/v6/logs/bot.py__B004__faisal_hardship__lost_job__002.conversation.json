@@ -1,0 +1,39 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?"
+  },
+  {
+    "role": "user",
+    "content": "Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile, 7046."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "phone_last4": "7046"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thank you. One moment Your EMI of two thousand nine hundred and ninety-nine rupees was due on the tenth and is four days overdue. What do you plan to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "I lost my job last month, so I genuinely can\u2019t pay right now. Could the late fee be waived?"
+  },
+  {
+    "role": "tool_call",
+    "name": "flag_for_human",
+    "arguments": {
+      "reason": "hardship",
+      "summary": "Mohammed Faisal says he lost his job last month and cannot pay right now; he also asked whether the late fee could be waived."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Okay, one moment I'm sorry you're dealing with that. I can't make changes to fees on this call, but a colleague will call within two working days to discuss your situation. Thank you for speaking with me, Mohammed. Goodbye."
+  }
+]

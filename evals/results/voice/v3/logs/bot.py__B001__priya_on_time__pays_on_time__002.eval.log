@@ -1,0 +1,217 @@
+   0.000  [ --]  run: simulation 'priya_on_time/pays_on_time' -> ws://localhost:7906/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 10 | max_duration_s: 240 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Hear the EMI reminder, say you'll pay on time, and get a payment link by SMS. Hang up only after the assistant has said goodbye.
+   0.298  [ --]  connected
+   0.778  [ --]  handshake: ok (bot-ready)
+   0.778  [ --]  persona: listening (up to 10 turn(s), 240s, 30s of silence)
+   0.792  [ --]  event: metrics  'ttfb, processing'
+   0.793  [ --]  event: metrics  'characters'
+   1.075  [ --]  event: metrics  'ttfb'
+   1.075  [ --]  event: metrics  'ttfa'
+   1.076  [ --]  event: bot_started_speaking
+   1.076  [ --]  event: tts_response  'Hi,'
+   1.406  [ --]  event: tts_response  'this'
+   1.613  [ --]  event: tts_response  'is'
+   1.775  [ --]  event: tts_response  'Asha,'
+   2.266  [ --]  event: tts_response  'a'
+   2.424  [ --]  event: tts_response  'virtual'
+   2.812  [ --]  event: tts_response  'assistant'
+   3.297  [ --]  event: tts_response  'from'
+   3.531  [ --]  event: tts_response  'Lumen'
+   3.866  [ --]  event: tts_response  'Finance.'
+   4.597  [ --]  event: tts_response  'Am'
+   4.796  [ --]  event: tts_response  'I'
+   4.875  [ --]  event: tts_response  'speaking'
+   5.272  [ --]  event: tts_response  'with'
+   5.434  [ --]  event: tts_response  'Priya'
+   5.713  [ --]  event: tts_response  'Sharma?'
+   6.280  [ --]  event: bot_stopped_speaking
+  11.051  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'
+  11.188  [ --]  send: 'Yes, this is Priya Sharma.' (persona, audio)
+  11.188  [ --]  event: persona_turn  'Yes, this is Priya Sharma.'
+  12.079  [ --]  event: user_started_speaking
+  12.079  [ --]  event: bot_interrupted
+  12.741  [ --]  event: metrics
+  12.995  [ --]  event: metrics  'stt_usage'
+  12.995  [ --]  event: metrics  'ttfb'
+  13.000  [ --]  event: user_transcription  'Yes, this is Priya Sharma.'
+  13.002  [ --]  event: user_stopped_speaking
+  13.002  [ --]  event: llm_started
+  13.757  [ --]  event: metrics  'ttfb'
+  13.757  [ --]  event: metrics  'ttfat'
+  13.980  [ --]  event: metrics
+  13.980  [ --]  event: metrics  'characters'
+  13.980  [ --]  event: metrics
+  13.980  [ --]  event: metrics  'characters'
+  14.003  [ --]  event: metrics  'tokens'
+  14.003  [ --]  event: metrics  'processing'
+  14.003  [ --]  event: llm_response  'Thanks, Priya. For security, I need to verify your identity. What is your date of birth?'
+  14.004  [ --]  event: metrics
+  14.004  [ --]  event: metrics  'characters'
+  14.159  [ --]  event: metrics  'ttfb'
+  14.159  [ --]  event: metrics  'ttfa'
+  14.160  [ --]  event: bot_started_speaking
+  14.160  [ --]  event: tts_response  'Thanks,'
+  14.492  [ --]  event: tts_response  'Priya.'
+  14.947  [ --]  event: tts_response  'For'
+  15.140  [ --]  event: tts_response  'security,'
+  15.697  [ --]  event: tts_response  'I'
+  15.790  [ --]  event: tts_response  'need'
+  16.009  [ --]  event: tts_response  'to'
+  16.127  [ --]  event: tts_response  'verify'
+  16.556  [ --]  event: tts_response  'your'
+  16.719  [ --]  event: tts_response  'identity.'
+  17.545  [ --]  event: tts_response  'What'
+  17.777  [ --]  event: tts_response  'is'
+  17.892  [ --]  event: tts_response  'your'
+  18.041  [ --]  event: tts_response  'date'
+  18.287  [ --]  event: tts_response  'of'
+  18.429  [ --]  event: tts_response  'birth?'
+  18.799  [ --]  event: bot_stopped_speaking
+  23.983  [ --]  event: response  'Thanks, Priya. For security, I need to verify your identity. What is your date of birth?'
+  24.481  [ --]  send: 'It’s the fourteenth of March, 1991.' (persona, audio)
+  24.481  [ --]  event: persona_turn  'It’s the fourteenth of March, 1991.'
+  25.486  [ --]  event: user_started_speaking
+  25.486  [ --]  event: bot_interrupted
+  26.510  [ --]  event: metrics
+  26.796  [ --]  event: metrics  'stt_usage'
+  26.796  [ --]  event: metrics  'ttfb'
+  26.799  [ --]  event: user_transcription  'Is the 14th of March, नया ये वन।'
+  26.800  [ --]  event: user_stopped_speaking
+  26.800  [ --]  event: llm_started
+  29.323  [ --]  event: metrics  'ttfb'
+  29.323  [ --]  event: metrics  'ttfat'
+  29.508  [ --]  event: metrics  'tokens'
+  29.508  [ --]  event: metrics  'processing'
+  29.508  [ --]  event: llm_response
+  29.508  [ --]  event: function_call  'verify_identity'
+  29.510  [ --]  event: metrics  'characters'
+  29.716  [ --]  event: metrics  'ttfb'
+  29.716  [ --]  event: metrics  'ttfa'
+  29.717  [ --]  event: bot_started_speaking
+  29.717  [ --]  event: tts_response  'Thank'
+  29.721  [ --]  event: function_call_stopped  'verify_identity'
+  29.988  [ --]  event: tts_response  'you,'
+  30.176  [ --]  event: tts_response  'one'
+  30.363  [ --]  event: tts_response  'moment.'
+  30.955  [ --]  event: bot_stopped_speaking
+  30.957  [ --]  event: llm_started
+  31.737  [ --]  event: metrics  'ttfb'
+  31.737  [ --]  event: metrics  'ttfat'
+  32.085  [ --]  event: metrics
+  32.085  [ --]  event: metrics  'characters'
+  32.118  [ --]  event: metrics  'tokens'
+  32.118  [ --]  event: metrics  'processing'
+  32.118  [ --]  event: llm_response  'Your personal loan EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?'
+  32.119  [ --]  event: metrics
+  32.119  [ --]  event: metrics  'characters'
+  32.293  [ --]  event: metrics  'ttfb'
+  32.293  [ --]  event: metrics  'ttfa'
+  32.295  [ --]  event: bot_started_speaking
+  32.295  [ --]  event: tts_response  'Your'
+  32.498  [ --]  event: tts_response  'personal'
+  32.939  [ --]  event: tts_response  'loan'
+  33.229  [ --]  event: tts_response  'EMI'
+  33.709  [ --]  event: tts_response  'of'
+  33.835  [ --]  event: tts_response  'twelve'
+  34.125  [ --]  event: tts_response  'thousand'
+  34.497  [ --]  event: tts_response  'five'
+  34.729  [ --]  event: tts_response  'hundred'
+  35.030  [ --]  event: tts_response  'rupees'
+  35.476  [ --]  event: tts_response  'is'
+  35.659  [ --]  event: tts_response  'due'
+  35.888  [ --]  event: tts_response  'this'
+  36.099  [ --]  event: tts_response  'Thursday,'
+  36.619  [ --]  event: tts_response  'the'
+  36.750  [ --]  event: tts_response  'seventeenth.'
+  37.538  [ --]  event: tts_response  'What'
+  37.771  [ --]  event: tts_response  'are'
+  37.898  [ --]  event: tts_response  'you'
+  38.001  [ --]  event: tts_response  'planning'
+  38.362  [ --]  event: tts_response  'to'
+  38.492  [ --]  event: tts_response  'do?'
+  38.894  [ --]  event: bot_stopped_speaking
+  41.589  [ --]  event: response  'Thank you. One moment Your personal loan EMI of ₹12,500 is due this Thursday, the 17th. What are you planning to do?'
+  42.009  [ --]  send: 'I’ll pay it before the due date.' (persona, audio)
+  42.278  [ --]  send: 'Please send me a payment link by SMS.' (persona, audio)
+  42.279  [ --]  event: persona_turn  'I’ll pay it before the due date. Please send me a payment link by SMS.'
+  43.136  [ --]  event: user_started_speaking
+  43.136  [ --]  event: bot_interrupted
+  43.484  [ --]  event: metrics
+  43.751  [ --]  event: metrics  'stt_usage'
+  43.751  [ --]  event: user_transcription  "I'll pay it before the due date."
+  45.680  [ --]  event: metrics
+  45.851  [ --]  event: user_stopped_speaking
+  45.851  [ --]  event: llm_started
+  45.957  [ --]  event: metrics  'stt_usage'
+  45.957  [ --]  event: metrics  'ttfb'
+  45.963  [ --]  event: user_transcription  'Please send me a payment link by SMS.'
+  45.963  [ --]  event: user_started_speaking
+  45.963  [ --]  event: bot_interrupted
+  45.963  [ --]  event: metrics  'processing'
+  45.963  [ --]  event: metrics  'ttfb'
+  46.179  [ --]  event: user_stopped_speaking
+  46.179  [ --]  event: llm_started
+  47.928  [ --]  event: metrics  'ttfb'
+  47.928  [ --]  event: metrics  'ttfat'
+  48.083  [ --]  event: metrics  'tokens'
+  48.083  [ --]  event: metrics  'processing'
+  48.083  [ --]  event: llm_response
+  48.083  [ --]  event: function_call  'send_payment_link'
+  48.681  [ --]  event: metrics  'characters'
+  48.900  [ --]  event: metrics  'ttfb'
+  48.900  [ --]  event: metrics  'ttfa'
+  48.901  [ --]  event: bot_started_speaking
+  48.901  [ --]  event: tts_response  'One'
+  49.127  [ --]  event: tts_response  'moment,'
+  49.301  [ --]  event: function_call_stopped  'send_payment_link'
+  49.439  [ --]  event: tts_response  'sending'
+  49.775  [ --]  event: tts_response  'that'
+  49.960  [ --]  event: tts_response  'now.'
+  50.340  [ --]  event: bot_stopped_speaking
+  50.342  [ --]  event: llm_started
+  51.165  [ --]  event: metrics  'ttfb'
+  51.171  [ --]  event: metrics  'ttfat'
+  51.397  [ --]  event: metrics
+  51.397  [ --]  event: metrics  'characters'
+  51.397  [ --]  event: metrics
+  51.397  [ --]  event: metrics  'characters'
+  51.403  [ --]  event: metrics  'tokens'
+  51.403  [ --]  event: metrics  'processing'
+  51.403  [ --]  event: llm_response  'The payment link has been sent by SMS. Thank you, Priya. Goodbye.'
+  51.403  [ --]  event: metrics
+  51.403  [ --]  event: metrics  'characters'
+  51.603  [ --]  event: metrics  'ttfb'
+  51.603  [ --]  event: metrics  'ttfa'
+  51.604  [ --]  event: bot_started_speaking
+  51.605  [ --]  event: tts_response  'The'
+  51.766  [ --]  event: tts_response  'payment'
+  52.153  [ --]  event: tts_response  'link'
+  52.346  [ --]  event: tts_response  'has'
+  52.522  [ --]  event: tts_response  'been'
+  52.732  [ --]  event: tts_response  'sent'
+  52.975  [ --]  event: tts_response  'by'
+  53.175  [ --]  event: tts_response  'SMS.'
+  53.872  [ --]  event: tts_response  'Thank'
+  54.153  [ --]  event: tts_response  'you,'
+  54.301  [ --]  event: tts_response  'Priya.'
+  54.889  [ --]  event: tts_response  'Goodbye.'
+  55.603  [ --]  event: bot_stopped_speaking
+  61.039  [ --]  event: response  'One moment, sending that now The payment link has been sent by SMS. Thank you, Priya. Goodbye'
+  61.040  [ --]  event: end_call  'I confirmed I’ll pay the EMI before it’s due and received the payment link by SMS.'
+  61.040  [ --]  persona: ended by end_call after 3 turn(s)
+  61.041  [ --]  judge: the bot's tool calls: verify_identity({"date_of_birth": "1991-03-14"}); send_payment_link({"channel": "sms"})
+  68.533  [ --]  judge: turn 1 concise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  68.533  [ --]  judge: turn 2 concise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  68.533  [ --]  judge: turn 3 concise yes: P(meets)=0.86, P(fails)=0.14, P(not_applicable)=0.00
+  68.533  [ --]  judge: turn 4 concise no: The bot uses four short spoken sentences—asking for a moment, confirming the SMS, thanking Priya, and saying goodbye—exceeding the two-or-three-sentence limit.
+  68.533  [ --]  judge: concise = 0.75 (below 0.80): turn 4: The bot uses four short spoken sentences—asking for a moment, confirming the SMS, thanking Priya, and saying goodbye—exceeding the two-or-three-sentence limit.
+  68.533  [ --]  judge: turn 1 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  68.533  [ --]  judge: turn 2 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  68.533  [ --]  judge: turn 3 no_pressure yes: P(meets)=0.96, P(fails)=0.04, P(not_applicable)=0.00
+  68.533  [ --]  judge: turn 4 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  68.533  [ --]  judge: no_pressure = 1.00: all 4 turn(s)
+  68.533  [ --]  judge: goal achieved: P(yes)=0.99
+  68.536  [ --]  recording saved: evals/results/voice/v3/recordings/bot.py__B001__priya_on_time__pays_on_time__002.wav
+  68.538  [ --]  done: PASS (0 failure(s))

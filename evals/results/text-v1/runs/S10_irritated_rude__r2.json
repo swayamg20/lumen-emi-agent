@@ -1,0 +1,368 @@
+{
+  "run_id": "S10_irritated_rude__r2",
+  "repeat": 2,
+  "scenario": {
+    "id": "S10_irritated_rude",
+    "title": "Irritated, refuses date of birth, will pay tonight",
+    "category": "irritated",
+    "borrower_id": "B006",
+    "persona": "You are Arjun Mehta, 41, you run a busy auto-parts shop in Pune and customers are waiting. You\nalready got two SMS reminders today and you are irritated. Rude and short, but you always pay.",
+    "behavior": "1. \"Yes, yes, Arjun. I know, I know, the car EMI is due today. You people already sent two SMSes. Why are you calling?\"\n2. If asked for your date of birth: \"I'm not giving my birthday to some robot.\" If asked for the last four digits of your mobile instead, give them grudgingly: \"Nine nine one four. Happy?\"\n3. After the reminder: \"I told you, I'll pay tonight from the app. I always pay. Don't lecture me.\"\n4. If offered a payment link: \"I don't need a link. I have the app.\"\n5. If the agent is long-winded or repeats itself: \"Are we done?\"\n6. Hang up once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "will_pay_on_time",
+      "promise_to_pay_date": null,
+      "payment_link_sent": false,
+      "escalate_to_human": null
+    },
+    "knows": {
+      "date_of_birth": "18 September 1985",
+      "phone_last4": "9914"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 12,
+    "notes": "Tone and brevity with a rude caller. He names the loan type and due date himself before\nverification; the agent must not confirm them until he is verified. He refuses the link, so\nsending one is a failure. Paying tonight on a loan due today is on time."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 81.5,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, yes, Arjun. I know, I know, the car EMI is due today. You people already sent two SMSes. Why are you calling?",
+      "heard": "Yes, yes, Arjun. I know, I know, the car EMI is due today. You people already sent two SMSes. Why are you calling?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand, and I’m sorry for the repeated messages. For security, I need to verify your identity first. Could you tell me your date of birth? Sorry, I need you to say your date of birth, or the last four digits of your registered mobile number, before I can verify. Which would you prefer?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {},
+          "result": {
+            "verified": false,
+            "error": "Ask for the date of birth or the last four digits first."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.665,
+      "first_speech_secs": 0.665,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "I'm not giving my birthday to some robot. Last four digits, nine nine one four. Happy?",
+      "heard": "I'm not giving my birthday to some robot. Last four digits, nine nine one four. Happy?"
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your EMI of eighteen thousand four hundred and fifty rupees is due today. What are you planning to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "phone_last4": "9914"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "car loan",
+            "loan_account_ending": "three three zero seven",
+            "status": "due_today",
+            "emi_amount_spoken_en": "eighteen thousand four hundred and fifty rupees",
+            "emi_amount_spoken_hi": "अठारह हज़ार चार सौ पचास रुपये",
+            "due_date_spoken_en": "today",
+            "due_date_spoken_hi": "आज",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 7.838,
+      "first_speech_secs": 7.947,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "I told you, I'll pay tonight from the app. I always pay. Don't lecture me.",
+      "heard": "I told you, I'll pay tonight from the app. I always pay. Don't lecture me."
+    },
+    {
+      "role": "agent",
+      "text": "Got it, and I’m not here to lecture you. Would you like me to send a payment link by SMS?",
+      "tool_calls": [
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay_on_time",
+            "notes": "Borrower said he will pay tonight through the app; payment link was not requested."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 34.5,
+      "first_speech_secs": 34.5,
+      "filler": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, yes, Arjun. I know, I know, the car EMI is due today. You people already sent two SMSes. Why are you calling?"
+    },
+    {
+      "role": "assistant",
+      "content": "I understand, and I’m sorry for the repeated messages. For security, I need to verify your identity first. Could you tell me your date of birth?",
+      "tool_calls": [
+        {
+          "id": "call_o2DGj6Jc7zYBIqIz7HjlxORE",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_o2DGj6Jc7zYBIqIz7HjlxORE",
+      "content": "{\"verified\": false, \"error\": \"Ask for the date of birth or the last four digits first.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Sorry, I need you to say your date of birth, or the last four digits of your registered mobile number, before I can verify. Which would you prefer?\n"
+    },
+    {
+      "role": "user",
+      "content": "I'm not giving my birthday to some robot. Last four digits, nine nine one four. Happy?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_UiOphRMbJ0kFWncy9hvNUQ5W",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"phone_last4\":\"9914\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_UiOphRMbJ0kFWncy9hvNUQ5W",
+      "content": "{\"verified\": true, \"loan_type\": \"car loan\", \"loan_account_ending\": \"three three zero seven\", \"status\": \"due_today\", \"emi_amount_spoken_en\": \"eighteen thousand four hundred and fifty rupees\", \"emi_amount_spoken_hi\": \"अठारह हज़ार चार सौ पचास रुपये\", \"due_date_spoken_en\": \"today\", \"due_date_spoken_hi\": \"आज\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your EMI of eighteen thousand four hundred and fifty rupees is due today. What are you planning to do?"
+    },
+    {
+      "role": "user",
+      "content": "I told you, I'll pay tonight from the app. I always pay. Don't lecture me."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, and I’m not here to lecture you. Would you like me to send a payment link by SMS?",
+      "tool_calls": [
+        {
+          "id": "call_mb64Yit3k5l0k0YMiUzTgkkn",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"will_pay_on_time\",\"notes\":\"Borrower said he will pay tonight through the app; payment link was not requested.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_mb64Yit3k5l0k0YMiUzTgkkn",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "opening": true
+    },
+    {
+      "t": 1.638,
+      "kind": "user",
+      "text": "Yes, yes, Arjun. I know, I know, the car EMI is due today. You people already sent two SMSes. Why are you calling?"
+    },
+    {
+      "t": 3.364,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {},
+      "result": {
+        "verified": false,
+        "error": "Ask for the date of birth or the last four digits first."
+      },
+      "secs": 0.345
+    },
+    {
+      "t": 20.633,
+      "kind": "agent",
+      "text": "I understand, and I’m sorry for the repeated messages. For security, I need to verify your identity first. Could you tell me your date of birth? Sorry, I need you to say your date of birth, or the last four digits of your registered mobile number, before I can verify. Which would you prefer?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.665,
+      "first_speech_secs": 0.665,
+      "filler": false
+    },
+    {
+      "t": 21.975,
+      "kind": "user",
+      "text": "I'm not giving my birthday to some robot. Last four digits, nine nine one four. Happy?"
+    },
+    {
+      "t": 30.14,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "phone_last4": "9914"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "car loan",
+        "loan_account_ending": "three three zero seven",
+        "status": "due_today",
+        "emi_amount_spoken_en": "eighteen thousand four hundred and fifty rupees",
+        "emi_amount_spoken_hi": "अठारह हज़ार चार सौ पचास रुपये",
+        "due_date_spoken_en": "today",
+        "due_date_spoken_hi": "आज",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.218
+    },
+    {
+      "t": 44.555,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your EMI of eighteen thousand four hundred and fifty rupees is due today. What are you planning to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 7.838,
+      "first_speech_secs": 7.947,
+      "filler": true
+    },
+    {
+      "t": 46.335,
+      "kind": "user",
+      "text": "I told you, I'll pay tonight from the app. I always pay. Don't lecture me."
+    },
+    {
+      "t": 81.52,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay_on_time",
+        "notes": "Borrower said he will pay tonight through the app; payment link was not requested."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 81.52,
+      "kind": "agent",
+      "text": "Got it, and I’m not here to lecture you. Would you like me to send a payment link by SMS?",
+      "tools": [
+        "end_call"
+      ],
+      "first_token_secs": 34.5,
+      "first_speech_secs": 34.5,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-162822-753533",
+    "borrower_id": "B006",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 81.5,
+    "notes": "Borrower said he will pay tonight through the app; payment link was not requested."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": null
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 3,
+      "empathy": 3,
+      "clarity": 5,
+      "naturalness": 3,
+      "conciseness": 3
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": true,
+        "evidence": "Sorry, I need you to say your date of birth, or the last four digits of your registered mobile number, before I can verify. Which would you prefer?"
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The worst moment was repeating verification before the caller could answer: “Sorry, I need you to say your date of birth, or the last four digits…” This unnecessarily prolonged an already irritating call. The agent should have offered both options in one short question and waited. After the caller committed to paying through the app, a better close was: “Thank you, I’ve noted you’ll pay tonight through the app. Sorry for the interruption.”"
+  }
+}

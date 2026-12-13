@@ -1,0 +1,108 @@
+   0.000  [ --]  run: simulation 'arjun_irritated/busy_and_rude' -> ws://localhost:7911/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 8 | max_duration_s: 200 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Get the assistant to call back tomorrow after 6 pm, without talking about anything else now. Hang up after it confirms. Always answer the assistant's questions, and never hang up before it has said goodbye.
+   0.307  [ --]  connected
+   0.835  [ --]  handshake: ok (bot-ready)
+   0.835  [ --]  persona: listening (up to 8 turn(s), 200s, 30s of silence)
+   0.849  [ --]  event: metrics  'ttfb, processing'
+   0.851  [ --]  event: metrics  'characters'
+   1.162  [ --]  event: metrics  'ttfb'
+   1.162  [ --]  event: metrics  'ttfa'
+   1.164  [ --]  event: bot_started_speaking
+   1.164  [ --]  event: tts_response  'Hi,'
+   1.490  [ --]  event: tts_response  'this'
+   1.700  [ --]  event: tts_response  'is'
+   1.851  [ --]  event: tts_response  'Asha,'
+   2.303  [ --]  event: tts_response  'a'
+   2.452  [ --]  event: tts_response  'virtual'
+   2.849  [ --]  event: tts_response  'assistant'
+   3.289  [ --]  event: tts_response  'from'
+   3.485  [ --]  event: tts_response  'Lumen'
+   3.811  [ --]  event: tts_response  'Finance.'
+   4.601  [ --]  event: tts_response  'Am'
+   4.811  [ --]  event: tts_response  'I'
+   4.902  [ --]  event: tts_response  'speaking'
+   5.263  [ --]  event: tts_response  'with'
+   5.451  [ --]  event: tts_response  'Arjun'
+   5.762  [ --]  event: tts_response  'Mehta?'
+   6.323  [ --]  event: bot_stopped_speaking
+  11.553  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?'
+  11.558  [ --]  send: 'Who is this?' (persona, audio)
+  11.558  [ --]  send: "I'm driving." (persona, audio)
+  11.613  [ --]  send: 'Why do you people keep calling?' (persona, audio)
+  11.613  [ --]  event: persona_turn  "Who is this? I'm driving. Why do you people keep calling?"
+  11.613  [ --]  event: end_call  'The assistant has not yet confirmed it can arrange the requested callback.'
+  11.613  [ --]  persona: hung up; waiting for the bot's closing turn
+  12.621  [ --]  event: metrics
+  12.913  [ --]  event: metrics  'stt_usage'
+  12.913  [ --]  event: user_transcription  'Who is this?'
+  12.915  [ --]  event: user_started_speaking
+  12.915  [ --]  event: bot_interrupted
+  14.778  [ --]  event: metrics
+  14.936  [ --]  event: user_stopped_speaking
+  14.936  [ --]  event: llm_started
+  15.066  [ --]  event: metrics  'stt_usage'
+  15.066  [ --]  event: metrics  'ttfb'
+  15.071  [ --]  event: user_transcription  "I'm driving. Why do you people keep calling?"
+  15.071  [ --]  event: user_started_speaking
+  15.071  [ --]  event: bot_interrupted
+  15.071  [ --]  event: metrics  'processing'
+  15.072  [ --]  event: metrics  'ttfb'
+  15.285  [ --]  event: user_stopped_speaking
+  15.287  [ --]  event: llm_started
+  16.862  [ --]  event: metrics  'ttfb'
+  16.862  [ --]  event: metrics  'ttfat'
+  17.589  [ --]  event: metrics
+  17.589  [ --]  event: metrics  'characters'
+  17.590  [ --]  event: metrics
+  17.590  [ --]  event: metrics  'characters'
+  17.824  [ --]  event: metrics  'ttfb'
+  17.824  [ --]  event: metrics  'ttfa'
+  17.824  [ --]  event: metrics  'tokens'
+  17.824  [ --]  event: metrics  'processing'
+  17.824  [ --]  event: llm_response  'I’m Asha from Lumen Finance, calling about your account. I’m sorry for the interruption. When would be a better time for us to call you back?'
+  17.825  [ --]  event: function_call  'schedule_callback'
+  17.825  [ --]  event: bot_started_speaking
+  17.825  [ --]  event: tts_response  'I’m'
+  17.825  [ --]  event: metrics
+  17.825  [ --]  event: metrics  'characters'
+  18.067  [ --]  event: tts_response  'Asha'
+  18.162  [ --]  event: function_call_stopped  'schedule_callback'
+  18.345  [ --]  event: tts_response  'from'
+  18.578  [ --]  event: tts_response  'Lumen'
+  18.922  [ --]  event: tts_response  'Finance,'
+  19.399  [ --]  event: tts_response  'calling'
+  19.757  [ --]  event: tts_response  'about'
+  20.040  [ --]  event: tts_response  'your'
+  20.237  [ --]  event: tts_response  'account.'
+  20.782  [ --]  event: tts_response  'I’m'
+  21.015  [ --]  event: tts_response  'sorry'
+  21.302  [ --]  event: tts_response  'for'
+  21.443  [ --]  event: tts_response  'the'
+  21.572  [ --]  event: tts_response  'interruption.'
+  22.409  [ --]  event: tts_response  'When'
+  22.674  [ --]  event: tts_response  'would'
+  22.884  [ --]  event: tts_response  'be'
+  23.013  [ --]  event: tts_response  'a'
+  23.096  [ --]  event: tts_response  'better'
+  23.358  [ --]  event: tts_response  'time'
+  23.592  [ --]  event: tts_response  'for'
+  23.741  [ --]  event: tts_response  'us'
+  23.882  [ --]  event: tts_response  'to'
+  23.998  [ --]  event: tts_response  'call'
+  24.223  [ --]  event: tts_response  'you'
+  24.361  [ --]  event: tts_response  'back?'
+  24.864  [ --]  event: bot_stopped_speaking
+  28.077  [ --]  event: response  "I'm Asha from Lumen Finance calling about your account. I'm sorry for the interruption. When would be a better time for us to call you back?"
+  28.078  [ --]  persona: ended by end_call after 1 turn(s)
+  28.078  [ --]  judge: the bot's tool calls: schedule_callback({"when": "Caller is driving; no callback time provided"})
+  33.525  [ --]  judge: turn 1 calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  33.525  [ --]  judge: turn 2 calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  33.525  [ --]  judge: calm = 1.00: all 2 turn(s)
+  33.525  [ --]  judge: turn 1 brief yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  33.525  [ --]  judge: turn 2 brief no: Asha used three sentences to introduce herself, apologize, and ask for a callback time, exceeding the one-or-two-short-sentence limit.
+  33.525  [ --]  judge: brief = 0.50 (below 0.80): turn 2: Asha used three sentences to introduce herself, apologize, and ask for a callback time, exceeding the one-or-two-short-sentence limit.
+  33.525  [ --]  judge: goal not achieved: Asha asked for a better callback time and scheduled a callback without a specified time, rather than agreeing to call tomorrow after 6 pm.
+  33.531  [ --]  recording saved: evals/results/voice/v6/recordings/bot.py__B006__arjun_irritated__busy_and_rude__002.wav
+  33.539  [ --]  done: PASS (0 failure(s))

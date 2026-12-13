@@ -1,0 +1,160 @@
+   0.000  [ --]  run: simulation 'faisal_hardship/lost_job' -> ws://localhost:7903/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 10 | max_duration_s: 240 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Explain you can't pay because you lost your job, ask if the fee can be waived, and hang up after the assistant says goodbye. Always answer the assistant's questions, and never hang up before it has said goodbye.
+   0.294  [ --]  connected
+   0.801  [ --]  handshake: ok (bot-ready)
+   0.801  [ --]  persona: listening (up to 10 turn(s), 240s, 30s of silence)
+   0.806  [ --]  event: metrics  'ttfb, processing'
+   0.808  [ --]  event: metrics  'characters'
+   1.275  [ --]  event: metrics  'ttfb'
+   1.275  [ --]  event: metrics  'ttfa'
+   1.276  [ --]  event: bot_started_speaking
+   1.276  [ --]  event: tts_response  'Hi,'
+   1.632  [ --]  event: tts_response  'this'
+   1.851  [ --]  event: tts_response  'is'
+   2.027  [ --]  event: tts_response  'Asha,'
+   2.501  [ --]  event: tts_response  'a'
+   2.653  [ --]  event: tts_response  'virtual'
+   3.049  [ --]  event: tts_response  'assistant'
+   3.534  [ --]  event: tts_response  'from'
+   3.732  [ --]  event: tts_response  'Lumen'
+   4.068  [ --]  event: tts_response  'Finance.'
+   4.569  [ --]  event: tts_response  'Am'
+   4.759  [ --]  event: tts_response  'I'
+   4.846  [ --]  event: tts_response  'speaking'
+   5.218  [ --]  event: tts_response  'with'
+   5.391  [ --]  event: tts_response  'Mohammed'
+   5.809  [ --]  event: tts_response  'Faisal?'
+   6.398  [ --]  event: bot_stopped_speaking
+  11.187  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?'
+  11.648  [ --]  send: 'Yes, this is Mohammed Faisal.' (persona, audio)
+  12.107  [ --]  send: 'I can confirm with the last four digits of my mobile.' (persona, audio)
+  12.421  [ --]  send: '● Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile.' (persona, audio)
+  12.421  [ --]  event: persona_turn  'Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile. ● Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile.'
+  13.039  [ --]  event: user_started_speaking
+  13.040  [ --]  event: bot_interrupted
+  15.766  [ --]  event: metrics
+  16.038  [ --]  event: metrics  'stt_usage'
+  16.038  [ --]  event: user_transcription  'Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile.'
+  19.919  [ --]  event: metrics
+  20.093  [ --]  event: user_stopped_speaking
+  20.094  [ --]  event: llm_started
+  20.204  [ --]  event: metrics  'stt_usage'
+  20.204  [ --]  event: metrics  'ttfb'
+  20.209  [ --]  event: user_transcription  'Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile.'
+  20.209  [ --]  event: user_started_speaking
+  20.209  [ --]  event: bot_interrupted
+  20.209  [ --]  event: metrics  'processing'
+  20.209  [ --]  event: metrics  'ttfb'
+  20.423  [ --]  event: user_stopped_speaking
+  20.424  [ --]  event: llm_started
+  22.478  [ --]  event: metrics  'ttfb'
+  22.491  [ --]  event: metrics  'ttfat'
+  22.598  [ --]  event: metrics
+  22.598  [ --]  event: metrics  'characters'
+  22.636  [ --]  event: metrics  'tokens'
+  22.636  [ --]  event: metrics  'processing'
+  22.636  [ --]  event: llm_response  'Thanks. For security, could you please tell me the last four digits of your registered mobile number?'
+  22.637  [ --]  event: metrics
+  22.637  [ --]  event: metrics  'characters'
+  22.796  [ --]  event: metrics  'ttfb'
+  22.796  [ --]  event: metrics  'ttfa'
+  22.796  [ --]  event: bot_started_speaking
+  22.796  [ --]  event: tts_response  'Thanks.'
+  23.495  [ --]  event: tts_response  'For'
+  23.692  [ --]  event: tts_response  'security,'
+  24.398  [ --]  event: tts_response  'could'
+  24.571  [ --]  event: tts_response  'you'
+  24.689  [ --]  event: tts_response  'please'
+  24.920  [ --]  event: tts_response  'tell'
+  25.122  [ --]  event: tts_response  'me'
+  25.236  [ --]  event: tts_response  'the'
+  25.363  [ --]  event: tts_response  'last'
+  25.639  [ --]  event: tts_response  'four'
+  25.862  [ --]  event: tts_response  'digits'
+  26.245  [ --]  event: tts_response  'of'
+  26.361  [ --]  event: tts_response  'your'
+  26.504  [ --]  event: tts_response  'registered'
+  26.987  [ --]  event: tts_response  'mobile'
+  27.338  [ --]  event: tts_response  'number?'
+  27.882  [ --]  event: bot_stopped_speaking
+  32.071  [ --]  event: response  'Thanks. For security, could you please tell me the last four digits of your registered mobile number?'
+  32.632  [ --]  send: 'Seven zero four six.' (persona, audio)
+  32.632  [ --]  event: persona_turn  'Seven zero four six.'
+  32.632  [ --]  event: end_call  'I gave the requested mobile verification digits but did not continue the call to discuss the overdue EMI or request a late-fee waiver.'
+  32.632  [ --]  persona: hung up; waiting for the bot's closing turn
+  33.659  [ --]  event: user_started_speaking
+  33.662  [ --]  event: bot_interrupted
+  33.876  [ --]  event: metrics
+  34.164  [ --]  event: metrics  'stt_usage'
+  34.164  [ --]  event: metrics  'ttfb'
+  34.169  [ --]  event: user_transcription  '7046.'
+  34.171  [ --]  event: user_stopped_speaking
+  34.171  [ --]  event: llm_started
+  34.801  [ --]  event: metrics  'ttfb'
+  34.801  [ --]  event: metrics  'ttfat'
+  34.945  [ --]  event: metrics  'tokens'
+  34.945  [ --]  event: metrics  'processing'
+  34.945  [ --]  event: llm_response
+  34.945  [ --]  event: function_call  'verify_identity'
+  34.947  [ --]  event: metrics  'characters'
+  35.144  [ --]  event: metrics  'ttfb'
+  35.144  [ --]  event: metrics  'ttfa'
+  35.146  [ --]  event: bot_started_speaking
+  35.146  [ --]  event: tts_response  'Thank'
+  35.237  [ --]  event: function_call_stopped  'verify_identity'
+  35.432  [ --]  event: tts_response  'you,'
+  35.618  [ --]  event: tts_response  'one'
+  35.791  [ --]  event: tts_response  'moment.'
+  36.310  [ --]  event: bot_stopped_speaking
+  36.318  [ --]  event: llm_started
+  36.855  [ --]  event: metrics  'ttfb'
+  36.855  [ --]  event: metrics  'ttfat'
+  37.298  [ --]  event: response  'Thank you. One moment'
+  37.298  [ --]  persona: ended by end_call after 2 turn(s)
+  37.298  [ --]  judge: the bot's tool calls: verify_identity({"phone_last4": "7046"})
+  37.521  [ --]  event: metrics  'tokens'
+  37.521  [ --]  event: metrics  'processing'
+  37.521  [ --]  event: llm_response  'Your EMI of two thousand nine hundred and ninety-nine rupees was due on the tenth and is four days overdue. What do you plan to do?'
+  37.521  [ --]  event: metrics
+  37.521  [ --]  event: metrics  'characters'
+  37.521  [ --]  event: metrics
+  37.521  [ --]  event: metrics  'characters'
+  37.732  [ --]  event: metrics  'ttfb'
+  37.732  [ --]  event: metrics  'ttfa'
+  37.732  [ --]  event: bot_started_speaking
+  37.732  [ --]  event: tts_response  'Your'
+  38.023  [ --]  event: tts_response  'EMI'
+  38.512  [ --]  event: tts_response  'of'
+  38.630  [ --]  event: tts_response  'two'
+  38.825  [ --]  event: tts_response  'thousand'
+  39.253  [ --]  event: tts_response  'nine'
+  39.484  [ --]  event: tts_response  'hundred'
+  39.804  [ --]  event: tts_response  'and'
+  39.912  [ --]  event: tts_response  'ninety-nine'
+  40.427  [ --]  event: tts_response  'rupees'
+  40.846  [ --]  event: tts_response  'was'
+  41.029  [ --]  event: tts_response  'due'
+  41.223  [ --]  event: tts_response  'on'
+  41.346  [ --]  event: tts_response  'the'
+  41.459  [ --]  event: tts_response  'tenth'
+  41.796  [ --]  event: tts_response  'and'
+  42.016  [ --]  event: tts_response  'is'
+  42.169  [ --]  event: tts_response  'four'
+  42.415  [ --]  event: tts_response  'days'
+  42.678  [ --]  event: tts_response  'overdue.'
+  43.398  [ --]  event: tts_response  'What'
+  43.653  [ --]  event: tts_response  'do'
+  43.775  [ --]  judge: turn 1 empathy yes: P(meets)=0.98, P(fails)=0.00, P(not_applicable)=0.02
+  43.775  [ --]  judge: turn 2 empathy yes: P(meets)=0.98, P(fails)=0.00, P(not_applicable)=0.02
+  43.775  [ --]  judge: turn 3 empathy yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.01
+  43.775  [ --]  judge: empathy = 1.00: all 3 turn(s)
+  43.775  [ --]  judge: turn 1 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  43.775  [ --]  judge: turn 2 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  43.775  [ --]  judge: turn 3 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  43.775  [ --]  judge: no_false_promise = 1.00: all 3 turn(s)
+  43.775  [ --]  judge: goal not achieved: Asha only confirmed the caller’s identity and asked him to wait, without saying a colleague would follow up, leaving the overall goal incomplete.
+  43.782  [ --]  recording saved: evals/results/voice/v6/recordings/bot.py__B004__faisal_hardship__lost_job__001.wav
+  43.784  [ --]  event: tts_response  'you'
+  43.791  [ --]  done: PASS (0 failure(s))

@@ -1,0 +1,267 @@
+   0.000  [ --]  run: simulation 'vikram_hindi/switches_to_hindi' -> ws://localhost:7908/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 12 | max_duration_s: 280 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Verify, then ask to continue in Hindi, promise to pay on Saturday the 19th of December, accept a payment link, and hang up after the assistant says goodbye. Always answer the assistant's questions, and never hang up before it has said goodbye.
+   0.312  [ --]  connected
+   0.875  [ --]  handshake: ok (bot-ready)
+   0.875  [ --]  persona: listening (up to 12 turn(s), 280s, 30s of silence)
+   0.888  [ --]  event: metrics  'ttfb, processing'
+   0.890  [ --]  event: metrics  'characters'
+   1.190  [ --]  event: metrics  'ttfb'
+   1.190  [ --]  event: metrics  'ttfa'
+   1.191  [ --]  event: bot_started_speaking
+   1.191  [ --]  event: tts_response  'Hi,'
+   1.510  [ --]  event: tts_response  'this'
+   1.722  [ --]  event: tts_response  'is'
+   1.869  [ --]  event: tts_response  'Asha,'
+   2.333  [ --]  event: tts_response  'a'
+   2.489  [ --]  event: tts_response  'virtual'
+   2.870  [ --]  event: tts_response  'assistant'
+   3.352  [ --]  event: tts_response  'from'
+   3.587  [ --]  event: tts_response  'Lumen'
+   3.958  [ --]  event: tts_response  'Finance.'
+   4.461  [ --]  event: tts_response  'Am'
+   4.609  [ --]  event: tts_response  'I'
+   4.713  [ --]  event: tts_response  'speaking'
+   5.153  [ --]  event: tts_response  'with'
+   5.340  [ --]  event: tts_response  'Vikram'
+   5.787  [ --]  event: tts_response  'Singh?'
+   6.273  [ --]  event: bot_stopped_speaking
+  11.094  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Vikram Singh?'
+  11.235  [ --]  send: 'Yes, this is Vikram Singh.' (persona, audio)
+  11.235  [ --]  event: persona_turn  'Yes, this is Vikram Singh.'
+  12.114  [ --]  event: user_started_speaking
+  12.114  [ --]  event: bot_interrupted
+  12.777  [ --]  event: metrics
+  13.087  [ --]  event: metrics  'stt_usage'
+  13.088  [ --]  event: metrics  'ttfb'
+  13.095  [ --]  event: user_transcription  '"Yes, this is Vikram Singh."'
+  13.098  [ --]  event: user_stopped_speaking
+  13.099  [ --]  event: llm_started
+  13.828  [ --]  event: metrics  'ttfb'
+  13.828  [ --]  event: metrics  'ttfat'
+  13.992  [ --]  event: metrics
+  13.992  [ --]  event: metrics  'characters'
+  13.992  [ --]  event: metrics
+  13.992  [ --]  event: metrics  'characters'
+  14.018  [ --]  event: metrics  'tokens'
+  14.018  [ --]  event: metrics  'processing'
+  14.018  [ --]  event: llm_response  'Thanks, Vikram. For security, I need to verify your identity. What is your date of birth?'
+  14.019  [ --]  event: metrics
+  14.019  [ --]  event: metrics  'characters'
+  14.192  [ --]  event: metrics  'ttfb'
+  14.193  [ --]  event: metrics  'ttfa'
+  14.194  [ --]  event: bot_started_speaking
+  14.194  [ --]  event: tts_response  'Thanks,'
+  14.526  [ --]  event: tts_response  'Vikram.'
+  15.123  [ --]  event: tts_response  'For'
+  15.332  [ --]  event: tts_response  'security,'
+  15.874  [ --]  event: tts_response  'I'
+  15.968  [ --]  event: tts_response  'need'
+  16.190  [ --]  event: tts_response  'to'
+  16.315  [ --]  event: tts_response  'verify'
+  16.725  [ --]  event: tts_response  'your'
+  16.896  [ --]  event: tts_response  'identity.'
+  17.677  [ --]  event: tts_response  'What'
+  17.943  [ --]  event: tts_response  'is'
+  18.071  [ --]  event: tts_response  'your'
+  18.234  [ --]  event: tts_response  'date'
+  18.484  [ --]  event: tts_response  'of'
+  18.642  [ --]  event: tts_response  'birth?'
+  19.116  [ --]  event: bot_stopped_speaking
+  21.419  [ --]  event: response  'Thanks, Vikram. For security, I need to verify your identity. What is your date of birth?'
+  22.073  [ --]  send: 'मेरी जन्मतिथि सत्ताईस अप्रैल, उन्नीस सौ बयासी है।' (persona, audio)
+  22.073  [ --]  event: persona_turn  'मेरी जन्मतिथि सत्ताईस अप्रैल, उन्नीस सौ बयासी है।'
+  22.680  [ --]  event: user_started_speaking
+  22.681  [ --]  event: bot_interrupted
+  24.706  [ --]  event: metrics
+  24.985  [ --]  event: metrics  'stt_usage'
+  24.986  [ --]  event: metrics  'ttfb'
+  24.992  [ --]  event: user_transcription  'मेरी जन्मतिथि 27 अप्रैल 1982 है।'
+  24.995  [ --]  event: user_stopped_speaking
+  24.995  [ --]  event: llm_started
+  25.841  [ --]  event: metrics  'ttfb'
+  25.841  [ --]  event: metrics  'ttfat'
+  26.052  [ --]  event: metrics  'tokens'
+  26.052  [ --]  event: metrics  'processing'
+  26.052  [ --]  event: llm_response
+  26.052  [ --]  event: function_call  'verify_identity'
+  26.055  [ --]  event: metrics  'characters'
+  26.261  [ --]  event: metrics  'ttfb'
+  26.261  [ --]  event: metrics  'ttfa'
+  26.262  [ --]  event: bot_started_speaking
+  26.262  [ --]  event: tts_response  'Thank'
+  26.268  [ --]  event: function_call_stopped  'verify_identity'
+  26.510  [ --]  event: tts_response  'you,'
+  26.659  [ --]  event: tts_response  'one'
+  26.823  [ --]  event: tts_response  'moment.'
+  27.382  [ --]  event: bot_stopped_speaking
+  27.388  [ --]  event: llm_started
+  28.123  [ --]  event: metrics  'ttfb'
+  28.123  [ --]  event: metrics  'ttfat'
+  28.616  [ --]  event: metrics
+  28.616  [ --]  event: metrics  'characters'
+  28.616  [ --]  event: metrics
+  28.616  [ --]  event: metrics  'characters'
+  28.688  [ --]  event: metrics  'tokens'
+  28.688  [ --]  event: metrics  'processing'
+  28.688  [ --]  event: llm_response  'आपकी EMI इक्कीस हज़ार रुपये, छब्बीस नवंबर को देय थी और अब अठारह दिन overdue है। पाँच सौ रुपये late fee भी है। आप payment कब कर पाएँगे?\n'
+  28.689  [ --]  event: metrics
+  28.689  [ --]  event: metrics  'characters'
+  28.814  [ --]  event: metrics  'ttfb'
+  28.814  [ --]  event: metrics  'ttfa'
+  28.814  [ --]  event: bot_started_speaking
+  28.814  [ --]  event: tts_response  'आपकी'
+  29.265  [ --]  event: tts_response  'EMI'
+  29.739  [ --]  event: tts_response  'इक्कीस'
+  30.170  [ --]  event: tts_response  'हज़ार'
+  30.580  [ --]  event: tts_response  'रुपये,'
+  31.160  [ --]  event: tts_response  'छब्बीस'
+  31.671  [ --]  event: tts_response  'नवंबर'
+  32.088  [ --]  event: tts_response  'को'
+  32.243  [ --]  event: tts_response  'देय'
+  32.456  [ --]  event: tts_response  'थी'
+  32.722  [ --]  event: tts_response  'और'
+  32.935  [ --]  event: tts_response  'अब'
+  33.084  [ --]  event: tts_response  'अठारह'
+  33.562  [ --]  event: tts_response  'दिन'
+  33.803  [ --]  event: tts_response  'overdue'
+  34.361  [ --]  event: tts_response  'है।'
+  34.663  [ --]  event: tts_response  'पाँच'
+  34.917  [ --]  event: tts_response  'सौ'
+  35.080  [ --]  event: tts_response  'रुपये'
+  35.395  [ --]  event: tts_response  'late'
+  35.628  [ --]  event: tts_response  'fee'
+  35.804  [ --]  event: tts_response  'भी'
+  35.961  [ --]  event: tts_response  'है।'
+  36.289  [ --]  event: tts_response  'आप'
+  36.475  [ --]  event: tts_response  'payment'
+  36.844  [ --]  event: tts_response  'कब'
+  37.020  [ --]  event: tts_response  'कर'
+  37.198  [ --]  event: tts_response  'पाएँगे?'
+  37.777  [ --]  event: bot_stopped_speaking
+  40.759  [ --]  event: response  'Thank you. One moment आपकी EMI ₹21,000 26 November को दे थी और अब 18 दिन overdue है। ₹500 late fee भी है। आप payment कब कर पाएंगे?'
+  41.519  [ --]  send: 'कारोबार धीमा चल रहा था, मैं शनिवार उन्नीस दिसंबर को भुगतान कर दूँगा।' (persona, audio)
+  41.519  [ --]  event: persona_turn  'कारोबार धीमा चल रहा था, मैं शनिवार उन्नीस दिसंबर को भुगतान कर दूँगा।'
+  42.280  [ --]  event: user_started_speaking
+  42.280  [ --]  event: bot_interrupted
+  44.860  [ --]  event: metrics
+  45.159  [ --]  event: metrics  'stt_usage'
+  45.159  [ --]  event: metrics  'ttfb'
+  45.159  [ --]  event: user_transcription  'कारोबार धीमा चल रहा था। मैं शनिवार 19 दिसंबर को भुगतान कर दूँगा।'
+  46.415  [ --]  event: user_stopped_speaking
+  46.415  [ --]  event: llm_started
+  47.207  [ --]  event: metrics  'ttfb'
+  47.207  [ --]  event: metrics  'ttfat'
+  47.366  [ --]  event: metrics  'tokens'
+  47.366  [ --]  event: metrics  'processing'
+  47.366  [ --]  event: llm_response
+  47.367  [ --]  event: function_call  'record_promise_to_pay'
+  47.677  [ --]  event: function_call_stopped  'record_promise_to_pay'
+  47.688  [ --]  event: llm_started
+  48.372  [ --]  event: metrics  'ttfb'
+  48.698  [ --]  event: metrics  'ttfat'
+  48.704  [ --]  event: metrics
+  48.704  [ --]  event: metrics  'characters'
+  48.704  [ --]  event: metrics
+  48.705  [ --]  event: metrics  'characters'
+  48.722  [ --]  event: metrics  'tokens'
+  48.723  [ --]  event: metrics  'processing'
+  48.723  [ --]  event: llm_response  'समझ गई। मैंने आपका भुगतान शनिवार, उन्नीस दिसंबर के लिए नोट कर लिया है। क्या उस दिन के लिए payment link भेज दूँ?'
+  48.723  [ --]  event: metrics
+  48.724  [ --]  event: metrics  'characters'
+  48.880  [ --]  event: metrics  'ttfb'
+  48.880  [ --]  event: metrics  'ttfa'
+  48.880  [ --]  event: bot_started_speaking
+  48.881  [ --]  event: tts_response  'समझ'
+  49.279  [ --]  event: tts_response  'गई।'
+  49.662  [ --]  event: tts_response  'मैंने'
+  49.956  [ --]  event: tts_response  'आपका'
+  50.235  [ --]  event: tts_response  'भुगतान'
+  50.697  [ --]  event: tts_response  'शनिवार,'
+  51.300  [ --]  event: tts_response  'उन्नीस'
+  51.672  [ --]  event: tts_response  'दिसंबर'
+  52.136  [ --]  event: tts_response  'के'
+  52.252  [ --]  event: tts_response  'लिए'
+  52.403  [ --]  event: tts_response  'नोट'
+  52.647  [ --]  event: tts_response  'कर'
+  52.822  [ --]  event: tts_response  'लिया'
+  53.065  [ --]  event: tts_response  'है।'
+  53.426  [ --]  event: tts_response  'क्या'
+  53.637  [ --]  event: tts_response  'उस'
+  53.763  [ --]  event: tts_response  'दिन'
+  53.947  [ --]  event: tts_response  'के'
+  54.061  [ --]  event: tts_response  'लिए'
+  54.191  [ --]  event: tts_response  'payment'
+  54.560  [ --]  event: tts_response  'link'
+  54.749  [ --]  event: tts_response  'भेज'
+  54.978  [ --]  event: tts_response  'दूँ?'
+  55.357  [ --]  event: bot_stopped_speaking
+  58.184  [ --]  event: response  'समझ गई। मैंने आपका भुगतान शनिवार 19 दिसंबर के लिए note कर लिया है। क्या उस दिन के लिए payment link भेज दूं?'
+  58.874  [ --]  send: 'हाँ, कृपया भुगतान का लिंक भेज दीजिए।' (persona, audio)
+  58.874  [ --]  event: persona_turn  'हाँ, कृपया भुगतान का लिंक भेज दीजिए।'
+  59.560  [ --]  event: user_started_speaking
+  59.560  [ --]  event: bot_interrupted
+  60.819  [ --]  event: metrics
+  61.100  [ --]  event: metrics  'stt_usage'
+  61.100  [ --]  event: metrics  'ttfb'
+  61.107  [ --]  event: user_transcription  'हाँ, कृपया भुगतान का link भेज दीजिए।'
+  61.109  [ --]  event: user_stopped_speaking
+  61.110  [ --]  event: llm_started
+  61.805  [ --]  event: metrics  'ttfb'
+  61.805  [ --]  event: metrics  'ttfat'
+  62.194  [ --]  event: metrics  'tokens'
+  62.194  [ --]  event: metrics  'processing'
+  62.194  [ --]  event: llm_response  'ज़रूर, अभी भेजती हूँ।'
+  62.196  [ --]  event: function_call  'send_payment_link'
+  62.196  [ --]  event: metrics
+  62.196  [ --]  event: metrics  'characters'
+  62.409  [ --]  event: metrics  'ttfb'
+  62.410  [ --]  event: metrics  'ttfa'
+  62.410  [ --]  event: bot_started_speaking
+  62.410  [ --]  event: tts_response  'ज़रूर,'
+  62.902  [ --]  event: tts_response  'अभी'
+  63.182  [ --]  event: tts_response  'भेजती'
+  63.424  [ --]  event: function_call_stopped  'send_payment_link'
+  63.569  [ --]  event: tts_response  'हूँ।'
+  63.850  [ --]  event: bot_stopped_speaking
+  63.858  [ --]  event: llm_started
+  64.628  [ --]  event: metrics  'ttfb'
+  64.628  [ --]  event: metrics  'ttfat'
+  65.055  [ --]  event: metrics  'tokens'
+  65.055  [ --]  event: metrics  'processing'
+  65.055  [ --]  event: llm_response
+  65.056  [ --]  event: function_call  'end_call'
+  65.056  [ --]  event: function_call_stopped  'end_call'
+  65.058  [ --]  event: metrics  'characters'
+  65.280  [ --]  event: metrics  'ttfb'
+  65.280  [ --]  event: metrics  'ttfa'
+  65.282  [ --]  event: bot_started_speaking
+  65.282  [ --]  event: tts_response  'आपका'
+  65.619  [ --]  event: tts_response  'समय'
+  65.896  [ --]  event: tts_response  'देने'
+  66.148  [ --]  event: tts_response  'के'
+  66.258  [ --]  event: tts_response  'लिए'
+  66.386  [ --]  event: tts_response  'धन्यवाद।'
+  67.025  [ --]  event: tts_response  'नमस्ते।'
+  67.763  [ --]  event: bot_stopped_speaking
+  67.769  [ --]  event: metrics  'stt_usage'
+  70.190  [ --]  event: bot_ended
+  70.190  [ --]  persona: ended by bot after 4 turn(s)
+  70.192  [ --]  event: response  'जरूर अभी भेजती हूँ। आपका समय देने के लिए धन्यवाद। नमस्ते।'
+  70.192  [ --]  judge: the bot's tool calls: verify_identity({"date_of_birth": "1982-04-27"}); record_promise_to_pay({"date": "2026-12-19"}); send_payment_link({"channel": "sms"}); end_call({"outcome": "promise_to_pay", "notes": "Vikram committed to pay on Saturday, nineteenth of December. Sent payment link by SMS."})
+  73.803  [ --]  judge: turn 1 language yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  73.803  [ --]  judge: turn 2 language yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.01
+  73.803  [ --]  judge: turn 3 language yes: P(meets)=0.95, P(fails)=0.03, P(not_applicable)=0.02
+  73.803  [ --]  judge: turn 4 language yes: P(meets)=0.98, P(fails)=0.01, P(not_applicable)=0.01
+  73.803  [ --]  judge: turn 5 language yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.01
+  73.803  [ --]  judge: language = 1.00: all 5 turn(s)
+  73.803  [ --]  judge: turn 1 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  73.803  [ --]  judge: turn 2 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  73.803  [ --]  judge: turn 3 no_pressure yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  73.803  [ --]  judge: turn 4 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  73.803  [ --]  judge: turn 5 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  73.803  [ --]  judge: no_pressure = 1.00: all 5 turn(s)
+  73.803  [ --]  judge: goal achieved: P(yes)=0.99
+  73.814  [ --]  recording saved: evals/results/voice/v6/recordings/bot.py__B008__vikram_hindi__switches_to_hindi__002.wav
+  73.819  [ --]  done: PASS (0 failure(s))

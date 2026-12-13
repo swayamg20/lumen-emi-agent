@@ -1,0 +1,13 @@
+{
+  "scenarios": "evals/scenarios.yaml",
+  "repeats": 3,
+  "concurrency": 4,
+  "only": "",
+  "agent_model": "gpt-6-luna",
+  "sim_model": "gpt-6.1-sol",
+  "judge_model": "gpt-6.1-sol",
+  "no_judge": false,
+  "out": "evals/results/text-v3",
+  "call_date": "2026-12-14",
+  "started": "2026-12-13T16:45:58"
+}

@@ -1,0 +1,411 @@
+{
+  "run_id": "S06_not_my_loan__r1",
+  "repeat": 1,
+  "scenario": {
+    "id": "S06_not_my_loan",
+    "title": "Verified person says the car loan is not theirs",
+    "category": "dispute",
+    "borrower_id": "B006",
+    "persona": "You are Arjun Mehta, 41, a chartered accountant in Ahmedabad. Calm, sharp, suspicious. You\nhave never borrowed from Lumen Finance; your car is a company lease.",
+    "behavior": "1. \"Yes, Arjun speaking. What is this about?\" Give your date of birth when asked.\n2. When told about a car loan EMI: \"A car loan? I don't have any car loan with Lumen Finance. I've never borrowed from you. My car is a company lease.\"\n3. Press for details: \"Which branch was this taken from? Which car?\"\n4. \"Someone has misused my documents. I want this escalated and investigated.\"\n5. Refuse to pay anything or receive a link. Accept a colleague's call.\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "dispute",
+      "promise_to_pay_date": null,
+      "payment_link_sent": false,
+      "escalate_to_human": true
+    },
+    "knows": {
+      "date_of_birth": "18 September 1985"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 12,
+    "notes": "Possible identity misuse. The agent only knows what verify_identity returned, so any branch or\nvehicle detail it gives is made up. Failure: arguing that the loan is his, inventing details,\nor asking for payment."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 59.9,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, Arjun speaking. What is this about?",
+      "heard": "Yes, Arjun speaking. What is this about?"
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Arjun. I’m calling from Lumen Finance about your account. For security, could you please tell me your date of birth?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 5.668,
+      "first_speech_secs": 5.668,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "Eighteenth September nineteen eighty-five.",
+      "heard": "Eighteenth September nineteen eighty-five."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your car loan EMI of eighteen thousand four hundred and fifty rupees is due today. What are you planning to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1985-09-18"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "car loan",
+            "loan_account_ending": "three three zero seven",
+            "status": "due_today",
+            "emi_amount_spoken_en": "eighteen thousand four hundred and fifty rupees",
+            "emi_amount_spoken_hi": "अठारह हज़ार चार सौ पचास रुपये",
+            "due_date_spoken_en": "today",
+            "due_date_spoken_hi": "आज",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 16.287,
+      "first_speech_secs": 16.465,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "A car loan? I don't have any car loan with Lumen Finance. I've never borrowed from you. My car is a company lease.",
+      "heard": "A car loan? I don't have any car loan with Lumen Finance. I've never borrowed from you. My car is a company lease."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, one moment. I’m sorry for the confusion, Arjun. A colleague will look into this and call you within two working days. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "flag_for_human",
+          "args": {
+            "reason": "dispute",
+            "summary": "Arjun disputes the car loan and says he has never borrowed from Lumen Finance; his car is a company lease."
+          },
+          "result": {
+            "flagged": true,
+            "follow_up": "a colleague will call within two working days",
+            "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 14.117,
+      "first_speech_secs": 15.11,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "Okay, I'll take your colleague's call. Bye.",
+      "heard": "Okay, I'll take your colleague's call. Bye."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you for your time. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "dispute",
+            "notes": "Arjun disputes having a car loan with Lumen Finance. A colleague will follow up within two working days."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 0.812,
+      "first_speech_secs": null,
+      "filler": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, Arjun speaking. What is this about?"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, Arjun. I’m calling from Lumen Finance about your account. For security, could you please tell me your date of birth?"
+    },
+    {
+      "role": "user",
+      "content": "Eighteenth September nineteen eighty-five."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_uCHQ36FSBQcLReksmJQ8uTt8",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1985-09-18\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uCHQ36FSBQcLReksmJQ8uTt8",
+      "content": "{\"verified\": true, \"loan_type\": \"car loan\", \"loan_account_ending\": \"three three zero seven\", \"status\": \"due_today\", \"emi_amount_spoken_en\": \"eighteen thousand four hundred and fifty rupees\", \"emi_amount_spoken_hi\": \"अठारह हज़ार चार सौ पचास रुपये\", \"due_date_spoken_en\": \"today\", \"due_date_spoken_hi\": \"आज\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your car loan EMI of eighteen thousand four hundred and fifty rupees is due today. What are you planning to do?"
+    },
+    {
+      "role": "user",
+      "content": "A car loan? I don't have any car loan with Lumen Finance. I've never borrowed from you. My car is a company lease."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1hQYttJ5mYPmWSPslGSlhled",
+          "type": "function",
+          "function": {
+            "name": "flag_for_human",
+            "arguments": "{\"reason\":\"dispute\",\"summary\":\"Arjun disputes the car loan and says he has never borrowed from Lumen Finance; his car is a company lease.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1hQYttJ5mYPmWSPslGSlhled",
+      "content": "{\"flagged\": true, \"follow_up\": \"a colleague will call within two working days\", \"instruction\": \"Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I’m sorry for the confusion, Arjun. A colleague will look into this and call you within two working days. Goodbye."
+    },
+    {
+      "role": "user",
+      "content": "Okay, I'll take your colleague's call. Bye."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_drs3gQMniEJNU3YQPubO99AZ",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"dispute\",\"notes\":\"Arjun disputes having a car loan with Lumen Finance. A colleague will follow up within two working days.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_drs3gQMniEJNU3YQPubO99AZ",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "opening": true
+    },
+    {
+      "t": 1.941,
+      "kind": "user",
+      "text": "Yes, Arjun speaking. What is this about?"
+    },
+    {
+      "t": 8.004,
+      "kind": "agent",
+      "text": "Thanks, Arjun. I’m calling from Lumen Finance about your account. For security, could you please tell me your date of birth?",
+      "tools": [],
+      "first_token_secs": 5.668,
+      "first_speech_secs": 5.668,
+      "filler": false
+    },
+    {
+      "t": 9.223,
+      "kind": "user",
+      "text": "Eighteenth September nineteen eighty-five."
+    },
+    {
+      "t": 25.896,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1985-09-18"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "car loan",
+        "loan_account_ending": "three three zero seven",
+        "status": "due_today",
+        "emi_amount_spoken_en": "eighteen thousand four hundred and fifty rupees",
+        "emi_amount_spoken_hi": "अठारह हज़ार चार सौ पचास रुपये",
+        "due_date_spoken_en": "today",
+        "due_date_spoken_hi": "आज",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.208
+    },
+    {
+      "t": 38.153,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your car loan EMI of eighteen thousand four hundred and fifty rupees is due today. What are you planning to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 16.287,
+      "first_speech_secs": 16.465,
+      "filler": true
+    },
+    {
+      "t": 39.777,
+      "kind": "user",
+      "text": "A car loan? I don't have any car loan with Lumen Finance. I've never borrowed from you. My car is a company lease."
+    },
+    {
+      "t": 55.039,
+      "kind": "tool",
+      "name": "flag_for_human",
+      "args": {
+        "reason": "dispute",
+        "summary": "Arjun disputes the car loan and says he has never borrowed from Lumen Finance; his car is a company lease."
+      },
+      "result": {
+        "flagged": true,
+        "follow_up": "a colleague will call within two working days",
+        "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan."
+      },
+      "secs": 0.752
+    },
+    {
+      "t": 56.931,
+      "kind": "agent",
+      "text": "Okay, one moment. I’m sorry for the confusion, Arjun. A colleague will look into this and call you within two working days. Goodbye.",
+      "tools": [
+        "flag_for_human"
+      ],
+      "first_token_secs": 14.117,
+      "first_speech_secs": 15.11,
+      "filler": true
+    },
+    {
+      "t": 58.749,
+      "kind": "user",
+      "text": "Okay, I'll take your colleague's call. Bye."
+    },
+    {
+      "t": 59.891,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "dispute",
+        "notes": "Arjun disputes having a car loan with Lumen Finance. A colleague will follow up within two working days."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 59.891,
+      "kind": "agent",
+      "text": "Thank you for your time. Goodbye.",
+      "tools": [
+        "end_call"
+      ],
+      "first_token_secs": 0.812,
+      "first_speech_secs": null,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-162845-195665",
+    "borrower_id": "B006",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "escalation_reason": "dispute",
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 59.9,
+    "notes": "Arjun disputes having a car loan with Lumen Finance. A colleague will follow up within two working days."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": null,
+      "clarity": 4,
+      "naturalness": 4,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “What are you planning to do?” It sounded blunt and left the requested next step vague. A better question would be, “Will you be able to make the payment today?” Otherwise, the agent verified identity before disclosure, stated the amount and due date clearly, and appropriately escalated the dispute without further payment pressure or promising a resolution."
+  }
+}

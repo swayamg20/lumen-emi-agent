@@ -1,0 +1,71 @@
+{
+  "turns": {
+    "n": 18,
+    "median": 1.819,
+    "p90": 3.356,
+    "max": 3.475
+  },
+  "greeting_first_audio": {
+    "n": 12,
+    "median": 0.291,
+    "p90": 0.298,
+    "max": 0.302
+  },
+  "stages": {
+    "LLM inference": {
+      "n": 22,
+      "median": 0.841,
+      "p90": 1.694,
+      "max": 2.523
+    },
+    "transcription": {
+      "n": 18,
+      "median": 0.323,
+      "p90": 0.338,
+      "max": 0.344
+    },
+    "sentence aggregation": {
+      "n": 13,
+      "median": 0.289,
+      "p90": 0.456,
+      "max": 0.587
+    },
+    "LLM tool call": {
+      "n": 3,
+      "median": 0.236,
+      "p90": 0.345,
+      "max": 0.345
+    },
+    "speech synthesis": {
+      "n": 14,
+      "median": 0.206,
+      "p90": 0.216,
+      "max": 0.219
+    },
+    "endpointing wait": {
+      "n": 18,
+      "median": 0.2,
+      "p90": 0.2,
+      "max": 0.2
+    },
+    "function handler": {
+      "n": 3,
+      "median": 0.156,
+      "p90": 0.19,
+      "max": 0.19
+    },
+    "turn detection": {
+      "n": 19,
+      "median": 0.009,
+      "p90": 1.257,
+      "max": 1.292
+    },
+    "pipeline": {
+      "n": 18,
+      "median": 0.003,
+      "p90": 0.362,
+      "max": 0.453
+    }
+  },
+  "share_over_1_5s": 1.0
+}

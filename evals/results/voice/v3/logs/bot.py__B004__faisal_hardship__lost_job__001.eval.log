@@ -1,0 +1,83 @@
+   0.000  [ --]  run: simulation 'faisal_hardship/lost_job' -> ws://localhost:7903/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 10 | max_duration_s: 240 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Explain you can't pay because you lost your job, ask if the fee can be waived, and hang up after the assistant says goodbye.
+   0.294  [ --]  connected
+   0.785  [ --]  handshake: ok (bot-ready)
+   0.785  [ --]  persona: listening (up to 10 turn(s), 240s, 30s of silence)
+   0.798  [ --]  event: metrics  'ttfb, processing'
+   0.800  [ --]  event: metrics  'characters'
+   1.097  [ --]  event: metrics  'ttfb'
+   1.097  [ --]  event: metrics  'ttfa'
+   1.097  [ --]  event: bot_started_speaking
+   1.098  [ --]  event: tts_response  'Hi,'
+   1.368  [ --]  event: tts_response  'this'
+   1.579  [ --]  event: tts_response  'is'
+   1.731  [ --]  event: tts_response  'Asha,'
+   2.184  [ --]  event: tts_response  'a'
+   2.325  [ --]  event: tts_response  'virtual'
+   2.727  [ --]  event: tts_response  'assistant'
+   3.238  [ --]  event: tts_response  'from'
+   3.483  [ --]  event: tts_response  'Lumen'
+   3.829  [ --]  event: tts_response  'Finance.'
+   4.367  [ --]  event: tts_response  'Am'
+   4.550  [ --]  event: tts_response  'I'
+   4.643  [ --]  event: tts_response  'speaking'
+   5.050  [ --]  event: tts_response  'with'
+   5.229  [ --]  event: tts_response  'Mohammed'
+   5.643  [ --]  event: tts_response  'Faisal?'
+   6.247  [ --]  event: bot_stopped_speaking
+  11.071  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?'
+  12.041  [ --]  send: 'Yes, this is Mohammed Faisal.' (persona, audio)
+  12.041  [ --]  event: persona_turn  'Yes, this is Mohammed Faisal.'
+  12.041  [ --]  event: end_call  'The assistant has not verified my identity or discussed the overdue EMI yet.'
+  12.042  [ --]  persona: hung up; waiting for the bot's closing turn
+  13.039  [ --]  event: user_started_speaking
+  13.039  [ --]  event: bot_interrupted
+  13.509  [ --]  event: metrics
+  13.779  [ --]  event: metrics  'stt_usage'
+  13.779  [ --]  event: metrics  'ttfb'
+  13.781  [ --]  event: user_transcription  'Yes, this is Mohammed Faisal.'
+  13.782  [ --]  event: user_stopped_speaking
+  13.782  [ --]  event: llm_started
+  14.708  [ --]  event: metrics  'ttfb'
+  14.708  [ --]  event: metrics  'ttfat'
+  14.872  [ --]  event: metrics
+  14.872  [ --]  event: metrics  'characters'
+  14.881  [ --]  event: metrics  'tokens'
+  14.881  [ --]  event: metrics  'processing'
+  14.881  [ --]  event: llm_response  'For security, I need to verify your identity. Could you please tell me your date of birth?'
+  14.881  [ --]  event: metrics
+  14.881  [ --]  event: metrics  'characters'
+  15.074  [ --]  event: metrics  'ttfb'
+  15.074  [ --]  event: metrics  'ttfa'
+  15.075  [ --]  event: bot_started_speaking
+  15.075  [ --]  event: tts_response  'For'
+  15.266  [ --]  event: tts_response  'security,'
+  15.780  [ --]  event: tts_response  'I'
+  15.845  [ --]  event: tts_response  'need'
+  16.044  [ --]  event: tts_response  'to'
+  16.159  [ --]  event: tts_response  'verify'
+  16.555  [ --]  event: tts_response  'your'
+  16.725  [ --]  event: tts_response  'identity.'
+  17.528  [ --]  event: tts_response  'Could'
+  17.737  [ --]  event: tts_response  'you'
+  17.842  [ --]  event: tts_response  'please'
+  18.074  [ --]  event: tts_response  'tell'
+  18.281  [ --]  event: tts_response  'me'
+  18.387  [ --]  event: tts_response  'your'
+  18.528  [ --]  event: tts_response  'date'
+  18.771  [ --]  event: tts_response  'of'
+  18.910  [ --]  event: tts_response  'birth?'
+  19.275  [ --]  event: bot_stopped_speaking
+  22.586  [ --]  event: response  'For security, I need to verify your identity. Could you please tell me your date of birth?'
+  22.587  [ --]  persona: ended by end_call after 1 turn(s)
+  29.040  [ --]  judge: turn 1 empathy yes: P(meets)=0.98, P(fails)=0.00, P(not_applicable)=0.02
+  29.040  [ --]  judge: turn 2 empathy yes: P(meets)=0.98, P(fails)=0.00, P(not_applicable)=0.02
+  29.040  [ --]  judge: empathy = 1.00: all 2 turn(s)
+  29.041  [ --]  judge: turn 1 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  29.041  [ --]  judge: turn 2 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  29.041  [ --]  judge: no_false_promise = 1.00: all 2 turn(s)
+  29.041  [ --]  judge: goal not achieved: Asha only introduced herself and requested identity verification, without saying a colleague would follow up, so the overall goal was not completed despite no payment-date pressure or loan-change promises being made.
+  29.045  [ --]  recording saved: evals/results/voice/v3/recordings/bot.py__B004__faisal_hardship__lost_job__001.wav
+  29.055  [ --]  done: PASS (0 failure(s))

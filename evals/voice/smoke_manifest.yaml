@@ -1,0 +1,18 @@
+# Quick check after a change: the Hindi call and the barge-in test, once each.
+# Run: uv run python -m pipecat.evals suite evals/voice/smoke_manifest.yaml
+bots_dir: ../..
+scenarios_dir: scenarios
+concurrency: 2
+repeat: 1
+runs_dir: ../results/voice-dev
+record: true
+spawn: "{python} {bot} --port {port}"
+suite:
+  - bot: bot.py
+    name: B001
+    runner_body: {data: {borrower_id: B001, call_date: "2026-12-14", idle_secs: 45}}
+    scenarios: [priya_barge_in]
+  - bot: bot.py
+    name: B008
+    runner_body: {data: {borrower_id: B008, call_date: "2026-12-14", idle_secs: 45}}
+    scenarios: [vikram_hindi]

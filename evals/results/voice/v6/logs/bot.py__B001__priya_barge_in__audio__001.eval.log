@@ -1,0 +1,182 @@
+   0.000  [ --]  run: script 'priya_barge_in/audio' -> ws://localhost:7901/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.570  [ --]  connected
+   1.085  [ --]  handshake: ok (bot-ready)
+   1.085  [ t0]  --- turn 0: None
+   1.085  [ t0]  match: waiting for 'response' (eval)
+   1.097  [ t0]  event: metrics  'ttfb, processing'
+   1.100  [ t0]  event: metrics  'characters'
+   1.428  [ t0]  event: metrics  'ttfb'
+   1.428  [ t0]  event: metrics  'ttfa'
+   1.429  [ t0]  event: bot_started_speaking
+   1.429  [ t0]  event: tts_response  'Hi,'
+   1.730  [ t0]  event: tts_response  'this'
+   1.952  [ t0]  event: tts_response  'is'
+   2.138  [ t0]  event: tts_response  'Asha,'
+   2.570  [ t0]  event: tts_response  'a'
+   2.719  [ t0]  event: tts_response  'virtual'
+   3.115  [ t0]  event: tts_response  'assistant'
+   3.579  [ t0]  event: tts_response  'from'
+   3.800  [ t0]  event: tts_response  'Lumen'
+   4.147  [ t0]  event: tts_response  'Finance.'
+   4.762  [ t0]  event: tts_response  'Am'
+   4.974  [ t0]  event: tts_response  'I'
+   5.077  [ t0]  event: tts_response  'speaking'
+   5.471  [ t0]  event: tts_response  'with'
+   5.634  [ t0]  event: tts_response  'Priya'
+   5.923  [ t0]  event: tts_response  'Sharma?'
+   6.468  [ t0]  event: bot_stopped_speaking
+   7.532  [ t0]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'
+  10.262  [ t0]  eval: pass (aggregate='Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?') judge said yes: P(yes)=1.00, P(no)=0.00, P(continue)=0.00
+  10.262  [ t1]  --- turn 1: 'Yes, this is Priya.'
+  10.262  [ t1]  send: 'Yes, this is Priya.' (audio)
+  10.262  [ t1]  match: waiting for 'response' (eval)
+  11.390  [ t1]  event: user_started_speaking
+  11.390  [ t1]  event: bot_interrupted
+  11.568  [ t1]  event: metrics
+  11.817  [ t1]  event: metrics  'stt_usage'
+  11.817  [ t1]  event: metrics  'ttfb'
+  11.819  [ t1]  event: user_transcription  'Yes, this is Priya.'
+  11.820  [ t1]  event: user_stopped_speaking
+  11.821  [ t1]  event: llm_started
+  12.542  [ t1]  event: metrics  'ttfb'
+  12.542  [ t1]  event: metrics  'ttfat'
+  13.077  [ t1]  event: metrics
+  13.077  [ t1]  event: metrics  'characters'
+  13.077  [ t1]  event: metrics
+  13.077  [ t1]  event: metrics  'characters'
+  13.082  [ t1]  event: metrics
+  13.082  [ t1]  event: metrics  'characters'
+  13.145  [ t1]  event: metrics  'tokens'
+  13.146  [ t1]  event: metrics  'processing'
+  13.146  [ t1]  event: llm_response  'Thanks, Priya. For security, I need to verify your identity. Could you tell me your date of birth? If you prefer, you can give me the last four digits of your registered mobile number.\n'
+  13.146  [ t1]  event: metrics
+  13.146  [ t1]  event: metrics  'characters'
+  13.296  [ t1]  event: metrics  'ttfb'
+  13.296  [ t1]  event: metrics  'ttfa'
+  13.296  [ t1]  event: bot_started_speaking
+  13.296  [ t1]  event: tts_response  'Thanks,'
+  13.644  [ t1]  event: tts_response  'Priya.'
+  14.135  [ t1]  event: tts_response  'For'
+  14.330  [ t1]  event: tts_response  'security,'
+  15.011  [ t1]  event: tts_response  'I'
+  15.139  [ t1]  event: tts_response  'need'
+  15.338  [ t1]  event: tts_response  'to'
+  15.452  [ t1]  event: tts_response  'verify'
+  15.849  [ t1]  event: tts_response  'your'
+  16.011  [ t1]  event: tts_response  'identity.'
+  16.732  [ t1]  event: tts_response  'Could'
+  16.939  [ t1]  event: tts_response  'you'
+  17.046  [ t1]  event: tts_response  'tell'
+  17.244  [ t1]  event: tts_response  'me'
+  17.348  [ t1]  event: tts_response  'your'
+  17.501  [ t1]  event: tts_response  'date'
+  17.720  [ t1]  event: tts_response  'of'
+  17.871  [ t1]  event: tts_response  'birth?'
+  18.312  [ t1]  event: tts_response  'If'
+  18.509  [ t1]  event: tts_response  'you'
+  18.662  [ t1]  event: tts_response  'prefer,'
+  19.221  [ t1]  event: tts_response  'you'
+  19.380  [ t1]  event: tts_response  'can'
+  19.579  [ t1]  event: tts_response  'give'
+  19.809  [ t1]  event: tts_response  'me'
+  19.951  [ t1]  event: tts_response  'the'
+  20.091  [ t1]  event: tts_response  'last'
+  20.378  [ t1]  event: tts_response  'four'
+  20.611  [ t1]  event: tts_response  'digits'
+  20.996  [ t1]  event: tts_response  'of'
+  21.132  [ t1]  event: tts_response  'your'
+  21.300  [ t1]  event: tts_response  'registered'
+  21.796  [ t1]  event: tts_response  'mobile'
+  22.191  [ t1]  event: tts_response  'number.'
+  22.742  [ t1]  event: bot_stopped_speaking
+  24.351  [ t1]  event: response  'Thanks, Priya. For security, I need to verify your identity. Could you tell me your date of birth? If you prefer, you can give me the last four digits of your registered mobile number'
+  27.943  [ t1]  eval: pass (aggregate='Thanks, Priya. For security, I need to verify your identity. Could you tell me your date of birth? If you prefer, you can give me the last four digits of your registered mobile number') judge said yes: P(yes)=1.00, P(no)=0.00, P(continue)=0.00
+  27.943  [ t2]  --- turn 2: "It's the fourteenth of March, nineteen ninety one."
+  27.943  [ t2]  send: "It's the fourteenth of March, nineteen ninety one." (audio)
+  27.943  [ t2]  match: waiting for 'llm_started'
+  29.104  [ t2]  event: user_started_speaking
+  29.105  [ t2]  event: bot_interrupted
+  30.398  [ t2]  event: metrics
+  30.669  [ t2]  event: metrics  'stt_usage'
+  30.669  [ t2]  event: metrics  'ttfb'
+  30.669  [ t2]  event: user_transcription  "It's the 14th of March, 1991."
+  31.949  [ t2]  event: user_stopped_speaking
+  31.950  [ t2]  event: llm_started
+  31.950  [ t3]  --- turn 3: 'Sorry, sorry, what was the amount again?'
+  31.950  [ t3]  send_after: waiting for 'llm_started' + 2500ms
+  32.769  [ t3]  event: metrics  'ttfb'
+  32.770  [ t3]  event: metrics  'ttfat'
+  32.991  [ t3]  event: metrics  'tokens'
+  32.991  [ t3]  event: metrics  'processing'
+  32.991  [ t3]  event: llm_response
+  32.992  [ t3]  event: function_call
+  32.992  [ t3]  event: metrics  'characters'
+  33.191  [ t3]  event: function_call_stopped
+  33.213  [ t3]  event: metrics  'ttfb'
+  33.213  [ t3]  event: metrics  'ttfa'
+  33.214  [ t3]  event: bot_started_speaking
+  33.214  [ t3]  event: tts_response  'Thank'
+  33.510  [ t3]  event: tts_response  'you,'
+  33.674  [ t3]  event: tts_response  'one'
+  33.832  [ t3]  event: tts_response  'moment.'
+  34.378  [ t3]  event: bot_stopped_speaking
+  34.385  [ t3]  event: llm_started
+  34.451  [ t3]  discard: dropped 17 queued event(s) before send
+  34.451  [ t3]  send: 'Sorry, sorry, what was the amount again?' (audio)
+  34.451  [ t3]  match: waiting for 'bot_interrupted'
+  35.065  [ t3]  event: metrics  'ttfb'
+  35.065  [ t3]  event: metrics  'ttfat'
+  35.180  [ t3]  stale: bot turn from before the reply 'Thank you. One moment'
+  35.180  [ t3]  event: response  'Thank you. One moment'
+  35.313  [ t3]  event: metrics
+  35.313  [ t3]  event: metrics  'characters'
+  35.335  [ t3]  event: metrics  'tokens'
+  35.335  [ t3]  event: metrics  'processing'
+  35.336  [ t3]  event: metrics
+  35.336  [ t3]  event: metrics  'characters'
+  35.476  [ t3]  event: user_started_speaking
+  35.476  [ t3]  event: bot_interrupted
+  35.476  [ t3]  match: waiting for 'response' (eval)
+  35.476  [ t3]  event: metrics  'ttfb'
+  36.385  [ t3]  event: metrics
+  36.666  [ t3]  event: metrics  'stt_usage'
+  36.667  [ t3]  event: metrics  'ttfb'
+  36.671  [ t3]  event: user_transcription  'Sorry, sorry, what was the amount again?'
+  36.673  [ t3]  event: user_stopped_speaking
+  36.673  [ t3]  event: llm_started
+  37.740  [ t3]  event: metrics  'ttfb'
+  37.741  [ t3]  event: metrics  'ttfat'
+  38.037  [ t3]  event: metrics
+  38.037  [ t3]  event: metrics  'characters'
+  38.264  [ t3]  event: metrics  'tokens'
+  38.264  [ t3]  event: metrics  'processing'
+  38.264  [ t3]  event: llm_response  'It’s twelve thousand five hundred rupees, due this Thursday, the seventeenth. What are you planning to do?'
+  38.265  [ t3]  event: metrics
+  38.265  [ t3]  event: metrics  'characters'
+  38.307  [ t3]  event: metrics  'ttfb'
+  38.307  [ t3]  event: metrics  'ttfa'
+  38.309  [ t3]  event: bot_started_speaking
+  38.309  [ t3]  event: tts_response  'It’s'
+  38.519  [ t3]  event: tts_response  'twelve'
+  38.831  [ t3]  event: tts_response  'thousand'
+  39.226  [ t3]  event: tts_response  'five'
+  39.471  [ t3]  event: tts_response  'hundred'
+  39.783  [ t3]  event: tts_response  'rupees,'
+  40.403  [ t3]  event: tts_response  'due'
+  40.644  [ t3]  event: tts_response  'this'
+  40.865  [ t3]  event: tts_response  'Thursday,'
+  41.305  [ t3]  event: tts_response  'the'
+  41.432  [ t3]  event: tts_response  'seventeenth.'
+  42.249  [ t3]  event: tts_response  'What'
+  42.457  [ t3]  event: tts_response  'are'
+  42.581  [ t3]  event: tts_response  'you'
+  42.677  [ t3]  event: tts_response  'planning'
+  43.036  [ t3]  event: tts_response  'to'
+  43.165  [ t3]  event: tts_response  'do?'
+  43.546  [ t3]  event: bot_stopped_speaking
+  44.865  [ t3]  event: response  "It's twelve thousand five hundred rupees due this Thursday the 17th. What are you planning to do?"
+  47.974  [ t3]  eval: pass (aggregate="It's twelve thousand five hundred rupees due this Thursday the 17th. What are you planning to do?") judge said yes: P(yes)=1.00, P(no)=0.00, P(continue)=0.00
+  47.982  [ t3]  recording saved: evals/results/voice/v6/recordings/bot.py__B001__priya_barge_in__audio__001.wav
+  47.989  [ t3]  done: PASS (0 failure(s))

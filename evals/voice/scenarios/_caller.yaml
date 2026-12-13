@@ -1,0 +1,4 @@
+# The borrower's side of a voice eval: an Azure persona, spoken by an ElevenLabs voice.
+modality: audio
+speech:
+  factory: evals.voice.factories.borrower_voice

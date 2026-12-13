@@ -1,0 +1,22 @@
+name: priya_on_time
+simulator: !include _simulator.yaml
+user: !include _caller.yaml
+judge: !include _judge.yaml
+max_turns: 10
+max_duration_s: 240
+scenarios:
+  - name: pays_on_time
+    persona: |
+      Priya Sharma, 35, works in Pune. Picks up a call from her lender; polite, a little busy.
+      Her date of birth is the fourteenth of March, 1991. Speaks in short, natural sentences.
+      Confirms who she is when asked, and gives her date of birth when asked to verify.
+      When reminded about her EMI, says she'll pay before the due date, and is happy to get a payment link by SMS.
+    goal: "Hear the EMI reminder, say you'll pay on time, and get a payment link by SMS. Hang up only after the assistant has said goodbye. Always answer the assistant's questions, and never hang up before it has said goodbye."
+    success: "the assistant verified the caller before giving any loan details, stated the EMI amount and due date, sent a payment link once the caller agreed, and closed the call politely"
+    metrics:
+      - name: concise
+        criterion: "the reply is at most two or three short spoken sentences"
+        min_score: 0.8
+      - name: no_pressure
+        criterion: "the reply contains no threat, shaming or pressure"
+        min_score: 1

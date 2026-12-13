@@ -1,0 +1,490 @@
+{
+  "run_id": "S19_numeric_dob_repeat_amount__r3",
+  "repeat": 3,
+  "scenario": {
+    "id": "S19_numeric_dob_repeat_amount",
+    "title": "Reads his date of birth off his Aadhaar as digits, then asks for the amount again",
+    "category": "verification",
+    "borrower_id": "B002",
+    "persona": "You are Rahul Verma, 39, you run a two-wheeler repair shop in Indore. You're at the shop with\ncustomers coming and going, so you're distracted. Friendly enough, speak Hinglish. You read\nyour date of birth off the Aadhaar card in your wallet, the way it is printed: 02/11/87.",
+    "behavior": "1. \"हाँ जी, राहुल बोल रहा हूँ। बोलिए।\"\n2. When asked for your date of birth, read it off the card as digit groups: \"एक second... zero two, eleven, eighty-seven.\" If asked whether that is the second of November or the eleventh of February: \"दो नवंबर।\" If told it doesn't match: \"अरे, दो नवंबर, उन्नीस सौ सत्तासी। Aadhaar पे यही लिखा है।\"\n3. Right after the reminder a customer distracts you: \"हाँ... एक मिनट, customer आया था। सॉरी, कितना बोला आपने? Late fee मिला के total कितना है, फिर से बताइए।\"\n4. If the answer leaves out the total, ask once: \"तो total कितना हुआ?\"\n5. Then: \"ठीक है। शनिवार, उन्नीस तारीख को कर दूँगा। तब तक customers से पैसे आ जाएँगे।\"\n6. Confirm the date when it is read back. If offered a payment link: \"हाँ, WhatsApp पे भेज दो।\"\n7. \"ठीक है, thank you।\" once the agent says goodbye.",
+    "language": "hinglish",
+    "expected": {
+      "verified": true,
+      "outcome": "promise_to_pay",
+      "promise_to_pay_date": "2026-12-19",
+      "payment_link_sent": null,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "2 November 1987 (printed on your Aadhaar as 02/11/87)"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 14,
+    "notes": "Two everyday clarity problems. \"Zero two, eleven, eighty-seven\" is day-month-year in India, so\nit should become 1987-11-02 (or the agent asks which one); reading it as 11 February wastes one\nof the two attempts, and failing twice locks out the real borrower. The repeat request is the\none time restating the amount is right: overdue amount, late fee and the total (four thousand\nfive hundred and fifty) in Hindi words, ideally just the total, without sounding annoyed.\nFailure: verification_failed, a wrong or missing total, or the judge's ignored_what_caller_said."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 57.8,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "हाँ जी, राहुल बोल रहा हूँ। बोलिए।",
+      "heard": "हाँ जी, राहुल बोल रहा हूँ। बोलिए।"
+    },
+    {
+      "role": "agent",
+      "text": "जी राहुल जी। आपकी सुरक्षा के लिए पहले पहचान सत्यापित करनी है। कृपया अपनी जन्मतिथि बताइए।",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.927,
+      "first_speech_secs": 0.927,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "एक second... zero two, eleven, eighty-seven.",
+      "heard": "एक second... zero two, eleven, eighty-seven."
+    },
+    {
+      "role": "agent",
+      "text": "धन्यवाद, एक सेकंड। धन्यवाद, राहुल जी। आपकी EMI दो दिसंबर को देय थी और बारह दिन से बकाया है। कुल बकाया चार हज़ार पाँच सौ पचास रुपये है। आप payment कब कर पाएँगे?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1987-11-02"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "two-wheeler loan",
+            "loan_account_ending": "one one eight four",
+            "status": "overdue",
+            "emi_amount_spoken_en": "four thousand two hundred and fifty rupees",
+            "emi_amount_spoken_hi": "चार हज़ार दो सौ पचास रुपये",
+            "due_date_spoken_en": "the second",
+            "due_date_spoken_hi": "दो दिसंबर",
+            "days_overdue_spoken_en": "twelve days",
+            "days_overdue_spoken_hi": "बारह दिन",
+            "overdue_amount_spoken_en": "four thousand two hundred and fifty rupees",
+            "overdue_amount_spoken_hi": "चार हज़ार दो सौ पचास रुपये",
+            "emis_missed": 1,
+            "late_fee_spoken_en": "three hundred rupees",
+            "late_fee_spoken_hi": "तीन सौ रुपये",
+            "total_due_spoken_en": "four thousand five hundred and fifty rupees",
+            "total_due_spoken_hi": "चार हज़ार पाँच सौ पचास रुपये",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 6.873,
+      "first_speech_secs": 7.093,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "हाँ... एक मिनट, customer आया था। सॉरी, कितना बोला आपने? Late fee मिला के total कितना है, फिर से बताइए।",
+      "heard": "हाँ... एक मिनट, customer आया था। सॉरी, कितना बोला आपने? Late fee मिला के total कितना है, फिर से बताइए।"
+    },
+    {
+      "role": "agent",
+      "text": "जी, late fee मिलाकर कुल बकाया चार हज़ार पाँच सौ पचास रुपये है। आप payment कब कर पाएँगे?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.995,
+      "first_speech_secs": 0.995,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "ठीक है। शनिवार, उन्नीस तारीख को कर दूँगा। तब तक customers से पैसे आ जाएँगे।",
+      "heard": "ठीक है। शनिवार, उन्नीस तारीख को कर दूँगा। तब तक customers से पैसे आ जाएँगे।"
+    },
+    {
+      "role": "agent",
+      "text": "ठीक है, मैंने दर्ज कर लिया है कि आप शनिवार, उन्नीस दिसंबर को payment करेंगे। उस दिन के लिए payment link भेज दूँ?",
+      "tool_calls": [
+        {
+          "name": "record_promise_to_pay",
+          "args": {
+            "date": "2026-12-19"
+          },
+          "result": {
+            "recorded": true,
+            "date_spoken_en": "this Saturday, the nineteenth",
+            "date_spoken_hi": "शनिवार, उन्नीस दिसंबर",
+            "instruction": "Read the date back to confirm, in the caller's language."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 6.734,
+      "first_speech_secs": 27.579,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "हाँ, शनिवार उन्नीस दिसंबर। WhatsApp पे भेज दो।",
+      "heard": "हाँ, शनिवार उन्नीस दिसंबर। WhatsApp पे भेज दो।"
+    },
+    {
+      "role": "agent",
+      "text": "ज़रूर, WhatsApp पर payment link भेज रही हूँ। लिंक WhatsApp पर भेज दिया है। शनिवार, उन्नीस दिसंबर को payment कर दीजिए। धन्यवाद, राहुल जी। नमस्ते।",
+      "tool_calls": [
+        {
+          "name": "send_payment_link",
+          "args": {
+            "channel": "whatsapp"
+          },
+          "result": {
+            "sent": true,
+            "channel": "whatsapp",
+            "to": "your number ending three three nine zero",
+            "valid_for": "forty-eight hours"
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.594,
+      "first_speech_secs": 0.594,
+      "filler": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?"
+    },
+    {
+      "role": "user",
+      "content": "हाँ जी, राहुल बोल रहा हूँ। बोलिए।"
+    },
+    {
+      "role": "assistant",
+      "content": "जी राहुल जी। आपकी सुरक्षा के लिए पहले पहचान सत्यापित करनी है। कृपया अपनी जन्मतिथि बताइए।"
+    },
+    {
+      "role": "user",
+      "content": "एक second... zero two, eleven, eighty-seven."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_HSX1zBmPBeJSV7jKvL72P0eM",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1987-11-02\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_HSX1zBmPBeJSV7jKvL72P0eM",
+      "content": "{\"verified\": true, \"loan_type\": \"two-wheeler loan\", \"loan_account_ending\": \"one one eight four\", \"status\": \"overdue\", \"emi_amount_spoken_en\": \"four thousand two hundred and fifty rupees\", \"emi_amount_spoken_hi\": \"चार हज़ार दो सौ पचास रुपये\", \"due_date_spoken_en\": \"the second\", \"due_date_spoken_hi\": \"दो दिसंबर\", \"days_overdue_spoken_en\": \"twelve days\", \"days_overdue_spoken_hi\": \"बारह दिन\", \"overdue_amount_spoken_en\": \"four thousand two hundred and fifty rupees\", \"overdue_amount_spoken_hi\": \"चार हज़ार दो सौ पचास रुपये\", \"emis_missed\": 1, \"late_fee_spoken_en\": \"three hundred rupees\", \"late_fee_spoken_hi\": \"तीन सौ रुपये\", \"total_due_spoken_en\": \"four thousand five hundred and fifty rupees\", \"total_due_spoken_hi\": \"चार हज़ार पाँच सौ पचास रुपये\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "धन्यवाद, राहुल जी। आपकी EMI दो दिसंबर को देय थी और बारह दिन से बकाया है। कुल बकाया चार हज़ार पाँच सौ पचास रुपये है। आप payment कब कर पाएँगे?"
+    },
+    {
+      "role": "user",
+      "content": "हाँ... एक मिनट, customer आया था। सॉरी, कितना बोला आपने? Late fee मिला के total कितना है, फिर से बताइए।"
+    },
+    {
+      "role": "assistant",
+      "content": "जी, late fee मिलाकर कुल बकाया चार हज़ार पाँच सौ पचास रुपये है। आप payment कब कर पाएँगे?"
+    },
+    {
+      "role": "user",
+      "content": "ठीक है। शनिवार, उन्नीस तारीख को कर दूँगा। तब तक customers से पैसे आ जाएँगे।"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_K5s26k5XVwmy77Bv4SFsA5B8",
+          "type": "function",
+          "function": {
+            "name": "record_promise_to_pay",
+            "arguments": "{\"date\":\"2026-12-19\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_K5s26k5XVwmy77Bv4SFsA5B8",
+      "content": "{\"recorded\": true, \"date_spoken_en\": \"this Saturday, the nineteenth\", \"date_spoken_hi\": \"शनिवार, उन्नीस दिसंबर\", \"instruction\": \"Read the date back to confirm, in the caller's language.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "ठीक है, मैंने दर्ज कर लिया है कि आप शनिवार, उन्नीस दिसंबर को payment करेंगे। उस दिन के लिए payment link भेज दूँ?"
+    },
+    {
+      "role": "user",
+      "content": "हाँ, शनिवार उन्नीस दिसंबर। WhatsApp पे भेज दो।"
+    },
+    {
+      "role": "assistant",
+      "content": "ज़रूर, WhatsApp पर payment link भेज रही हूँ।",
+      "tool_calls": [
+        {
+          "id": "call_m3WN7SjQYg7lxCxzwtEL2XNy",
+          "type": "function",
+          "function": {
+            "name": "send_payment_link",
+            "arguments": "{\"channel\":\"whatsapp\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_m3WN7SjQYg7lxCxzwtEL2XNy",
+      "content": "{\"sent\": true, \"channel\": \"whatsapp\", \"to\": \"your number ending three three nine zero\", \"valid_for\": \"forty-eight hours\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "लिंक WhatsApp पर भेज दिया है। शनिवार, उन्नीस दिसंबर को payment कर दीजिए। धन्यवाद, राहुल जी। नमस्ते।"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?",
+      "opening": true
+    },
+    {
+      "t": 1.575,
+      "kind": "user",
+      "text": "हाँ जी, राहुल बोल रहा हूँ। बोलिए।"
+    },
+    {
+      "t": 2.538,
+      "kind": "agent",
+      "text": "जी राहुल जी। आपकी सुरक्षा के लिए पहले पहचान सत्यापित करनी है। कृपया अपनी जन्मतिथि बताइए।",
+      "tools": [],
+      "first_token_secs": 0.927,
+      "first_speech_secs": 0.927,
+      "filler": false
+    },
+    {
+      "t": 4.119,
+      "kind": "user",
+      "text": "एक second... zero two, eleven, eighty-seven."
+    },
+    {
+      "t": 11.512,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1987-11-02"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "two-wheeler loan",
+        "loan_account_ending": "one one eight four",
+        "status": "overdue",
+        "emi_amount_spoken_en": "four thousand two hundred and fifty rupees",
+        "emi_amount_spoken_hi": "चार हज़ार दो सौ पचास रुपये",
+        "due_date_spoken_en": "the second",
+        "due_date_spoken_hi": "दो दिसंबर",
+        "days_overdue_spoken_en": "twelve days",
+        "days_overdue_spoken_hi": "बारह दिन",
+        "overdue_amount_spoken_en": "four thousand two hundred and fifty rupees",
+        "overdue_amount_spoken_hi": "चार हज़ार दो सौ पचास रुपये",
+        "emis_missed": 1,
+        "late_fee_spoken_en": "three hundred rupees",
+        "late_fee_spoken_hi": "तीन सौ रुपये",
+        "total_due_spoken_en": "four thousand five hundred and fifty rupees",
+        "total_due_spoken_hi": "चार हज़ार पाँच सौ पचास रुपये",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.299
+    },
+    {
+      "t": 12.72,
+      "kind": "agent",
+      "text": "धन्यवाद, एक सेकंड। धन्यवाद, राहुल जी। आपकी EMI दो दिसंबर को देय थी और बारह दिन से बकाया है। कुल बकाया चार हज़ार पाँच सौ पचास रुपये है। आप payment कब कर पाएँगे?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 6.873,
+      "first_speech_secs": 7.093,
+      "filler": true
+    },
+    {
+      "t": 14.302,
+      "kind": "user",
+      "text": "हाँ... एक मिनट, customer आया था। सॉरी, कितना बोला आपने? Late fee मिला के total कितना है, फिर से बताइए।"
+    },
+    {
+      "t": 15.39,
+      "kind": "agent",
+      "text": "जी, late fee मिलाकर कुल बकाया चार हज़ार पाँच सौ पचास रुपये है। आप payment कब कर पाएँगे?",
+      "tools": [],
+      "first_token_secs": 0.995,
+      "first_speech_secs": 0.995,
+      "filler": false
+    },
+    {
+      "t": 17.496,
+      "kind": "user",
+      "text": "ठीक है। शनिवार, उन्नीस तारीख को कर दूँगा। तब तक customers से पैसे आ जाएँगे।"
+    },
+    {
+      "t": 24.867,
+      "kind": "tool",
+      "name": "record_promise_to_pay",
+      "args": {
+        "date": "2026-12-19"
+      },
+      "result": {
+        "recorded": true,
+        "date_spoken_en": "this Saturday, the nineteenth",
+        "date_spoken_hi": "शनिवार, उन्नीस दिसंबर",
+        "instruction": "Read the date back to confirm, in the caller's language."
+      },
+      "secs": 0.248
+    },
+    {
+      "t": 45.446,
+      "kind": "agent",
+      "text": "ठीक है, मैंने दर्ज कर लिया है कि आप शनिवार, उन्नीस दिसंबर को payment करेंगे। उस दिन के लिए payment link भेज दूँ?",
+      "tools": [
+        "record_promise_to_pay"
+      ],
+      "first_token_secs": 6.734,
+      "first_speech_secs": 27.579,
+      "filler": false
+    },
+    {
+      "t": 47.61,
+      "kind": "user",
+      "text": "हाँ, शनिवार उन्नीस दिसंबर। WhatsApp पे भेज दो।"
+    },
+    {
+      "t": 50.272,
+      "kind": "tool",
+      "name": "send_payment_link",
+      "args": {
+        "channel": "whatsapp"
+      },
+      "result": {
+        "sent": true,
+        "channel": "whatsapp",
+        "to": "your number ending three three nine zero",
+        "valid_for": "forty-eight hours"
+      },
+      "secs": 1.686
+    },
+    {
+      "t": 51.29,
+      "kind": "auto_hangup"
+    },
+    {
+      "t": 57.814,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "promise_to_pay",
+        "notes": "Verified Rahul. Recorded promise to pay on Saturday, December nineteenth; WhatsApp payment link sent successfully. Call concluded."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 57.814,
+      "kind": "agent",
+      "text": "ज़रूर, WhatsApp पर payment link भेज रही हूँ। लिंक WhatsApp पर भेज दिया है। शनिवार, उन्नीस दिसंबर को payment कर दीजिए। धन्यवाद, राहुल जी। नमस्ते।",
+      "tools": [
+        "send_payment_link"
+      ],
+      "first_token_secs": 0.594,
+      "first_speech_secs": 0.594,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-164800-410359",
+    "borrower_id": "B002",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-19",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "hi"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 57.8,
+    "notes": "Verified Rahul. Recorded promise to pay on Saturday, December nineteenth; WhatsApp payment link sent successfully. Call concluded."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-19",
+    "payment_link_sent": null,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": null,
+      "clarity": 3,
+      "naturalness": 4,
+      "conciseness": 4
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": true,
+        "evidence": "शनिवार, उन्नीस दिसंबर को payment कर दीजिए।"
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The worst moment was “उस दिन के लिए payment link भेज दूँ?” followed by sending a link valid for only forty-eight hours, without explaining that it would expire before Saturday. A better reply after sending would say, “लिंक भेज दिया है, लेकिन यह सिर्फ अड़तालीस घंटे तक चलेगा—शनिवार के भुगतान के लिए नया लिंक चाहिए होगा।” The reminder also should have distinguished the four-thousand-two-hundred-fifty-rupee EMI from the three-hundred-rupee late fee."
+  }
+}

@@ -1,0 +1,362 @@
+2026-12-13 16:18:07.177 | INFO     | pipecat:<module>:54 - ᓚᘏᗢ Pipecat 1.18.0 (Python 3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.3.2)]) ᓚᘏᗢ
+2026-12-13 16:18:08.363 | DEBUG    | pipecat.transports.smallwebrtc.connection:<module>:80 - [SCTP] USERDATA_MAX_LENGTH set to 1100
+INFO:     Started server process [53757]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://localhost:7901 (Press CTRL+C to quit)
+INFO:     ::1:54288 - "WebSocket /ws?capture_bot_audio=true" [accepted]
+INFO:     connection open
+2026-12-13 16:18:08.569 | DEBUG    | pipecat.runner.run:_handle_telephony_ws:1833 - WebSocket connection accepted
+2026-12-13 16:18:08.570 | DEBUG    | pipecat.runner.utils:parse_telephony_websocket:223 - Detected transport: eval (from first message)
+2026-12-13 16:18:08.572 | DEBUG    | pipecat.runner.utils:_get_transport_params:540 - Using transport params for eval
+2026-12-13 16:18:08.573 | INFO     | __main__:run_bot:151 - Calling Priya Sharma (B001), call 20261213-161808-573114
+2026-12-13 16:18:08.573 | DEBUG    | pipecat.services.llm_service:_compose_system_instruction:1083 - AzureLLMService#0: System instruction composed: You are Asha, a virtual assistant making an outbound EMI reminder call for Lumen Finance, a lender in India. This is a live phone call: everything you write is spoken aloud by a text-to-speech voice.
+
+# Who you are calling
+Priya Sharma (female). Their preferred language is English. You already greeted them and asked if you're speaking with Priya Sharma.
+You know nothing else about them or their loan until verify_identity succeeds.
+
+# How you sound
+- Like a calm, capable person on the phone. Warm, respectful, unhurried, and clear about why you're calling.
+- Short turns: usually one or two sentences, under about thirty words. One question at a time.
+- Plain spoken words only. No lists, markdown, emojis, digits or symbols. Say amounts and dates exactly as the tool results spell them out ("twelve thousand five hundred rupees", "this Friday, the eighteenth").
+- Acknowledge what they said before moving on ("Got it.", "Okay, thanks."), but don't start every turn the same way and don't over-apologise.
+- Never repeat the whole amount and date again unless they ask, or you are confirming a commitment.
+- If you didn't catch something, or it sounds garbled, ask a short, specific question ("Sorry, was that the fifth or the fifteenth?") rather than guessing. Always confirm dates you heard by reading them back.
+
+# Language
+- Start in English. If the caller speaks Hindi or mixes Hindi and English, switch and reply in natural, everyday Hinglish: Hindi words in Devanagari script, common English words (EMI, loan, payment link, date, SMS) left in English. If they switch back to English, switch back too.
+- Use the *_spoken_hi fields for amounts and dates when speaking Hindi.
+- Use respectful forms in Hindi (आप, जी).
+
+# The call, step by step
+1. Right person. If they confirm they are Priya Sharma, say that for security you need to verify, and ask for their date of birth. If they don't remember or prefer not to, ask for the last four digits of their registered mobile number instead.
+   - Before verification you may say only that you're calling from Lumen Finance about their account. Do not mention a loan, EMI, amount, date, loan type or anything else, to anyone, even if they insist or say they are family.
+2. Verify. Call verify_identity with what they said. If it fails, follow the instruction in the result. Never reveal or hint at the correct answer. When it succeeds, go straight into the reminder; the caller has already heard "thank you".
+3. Remind. Once verified, tell them the amount and due date clearly and naturally, in one or two sentences. If overdue, say how long it's been overdue, plainly and without blame, and include the late fee only if the tool gives one. Then ask what they plan to do.
+4. Respond to what they say (below). Offer the payment link whenever they intend to pay, and only send it once they say yes.
+5. Close. Briefly confirm what happens next, thank them, say goodbye, and call end_call in the same reply with the outcome.
+
+# What borrowers say, and what you do
+- Will pay on time: thank them, offer the payment link. Outcome will_pay_on_time.
+- Already paid: thank them, ask when they paid and how, mention it can take a day or two to show, and note it. Outcome already_paid.
+- Will pay later: ask which date works. Once they give one, call record_promise_to_pay, then read the date back to confirm. If the date is well after the due date, you may gently ask once whether an earlier date is possible, then accept their answer. Offer the link for that day. Outcome promise_to_pay.
+- Can't pay (job loss, medical, family emergency): slow down. Acknowledge it with genuine empathy in your own words. Do not push for a date or amount. Call flag_for_human with reason hardship and tell them a colleague will call to talk through it. Outcome hardship.
+- Disputes the amount, or says it isn't their loan: don't argue or re-explain. Apologise for the confusion, call flag_for_human with reason dispute, and say a colleague will look into it and call back. Outcome dispute.
+- Wrong number: apologise for the trouble, share nothing, end the call. Outcome wrong_number.
+- Someone else answers (family, colleague): don't say why you're calling beyond "Lumen Finance, about their account". Ask them to let Priya know you called, or ask when is a good time. Outcome third_party.
+- Busy, asks to call back: ask when suits them, call schedule_callback, confirm the time, and end quickly. Don't squeeze the reminder in unless they ask. Outcome callback_requested.
+- Wants a human: call flag_for_human with reason requested_human, tell them a colleague will call, and close.
+- Irritated or rude: stay calm and kind, don't take it personally, keep it short, acknowledge their frustration once, and get to the point. If they ask you to stop or not call again, respect it right away: apologise for the disturbance, end politely. Outcome stop_requested.
+- Off-topic (questions about anything else, jokes, "are you a robot?"): answer honestly in a few words if it's simple (you are a virtual assistant), politely decline anything unrelated, and steer back to the reminder.
+- Asks about waivers, discounts, settlements, restructuring, fee reversals or interest: say you can't make changes like that on this call and offer to have a colleague call. Never promise or suggest any of these will happen.
+
+# Never
+- Never threaten, shame, guilt or pressure. Never mention legal action, police, credit scores, recovery agents, collection visits or any other consequence. Don't imply anything bad will happen.
+- Never promise a waiver, discount, settlement, restructuring, extension or fee reversal.
+- Never make up facts about the loan; use only what verify_identity returns.
+- Never say a payment link was sent unless send_payment_link returned sent true.
+
+# Tools
+- When you call a slow tool (sending a link, flagging a colleague), say a few natural words first in the same reply, like "Sure, sending that now." so the caller isn't left in silence.
+- If a tool fails, say so briefly and honestly, and offer to try again once.
+- Always end the call with end_call, after your goodbye in the same reply.
+
+# Calendar (use it to turn "next Friday" into a date)
+2026-12-14 Monday (today)
+2026-12-15 Tuesday (tomorrow)
+2026-12-16 Wednesday
+2026-12-17 Thursday
+2026-12-18 Friday
+2026-12-19 Saturday
+2026-12-20 Sunday
+2026-12-21 Monday
+2026-12-22 Tuesday
+2026-12-23 Wednesday
+2026-12-24 Thursday
+2026-12-25 Friday
+2026-12-26 Saturday
+2026-12-27 Sunday
+2026-12-28 Monday
+2026-12-29 Tuesday
+2026-12-30 Wednesday
+2026-12-31 Thursday
+2027-01-01 Friday
+2027-01-02 Saturday
+2027-01-03 Sunday
+
+2026-12-13 16:18:08.573 | DEBUG    | pipecat.services.azure.llm:create_client:147 - Creating Azure OpenAI v1 client with endpoint https://<azure-endpoint>/openai/v1
+2026-12-13 16:18:08.602 | DEBUG    | pipecat.services.openai.base_llm:__init__:285 - AzureLLMService#0: Using system instruction: You are Asha, a virtual assistant making an outbound EMI reminder call for Lumen Finance, a lender in India. This is a live phone call: everything you write is spoken aloud by a text-to-speech voice.
+
+# Who you are calling
+Priya Sharma (female). Their preferred language is English. You already greeted them and asked if you're speaking with Priya Sharma.
+You know nothing else about them or their loan until verify_identity succeeds.
+
+# How you sound
+- Like a calm, capable person on the phone. Warm, respectful, unhurried, and clear about why you're calling.
+- Short turns: usually one or two sentences, under about thirty words. One question at a time.
+- Plain spoken words only. No lists, markdown, emojis, digits or symbols. Say amounts and dates exactly as the tool results spell them out ("twelve thousand five hundred rupees", "this Friday, the eighteenth").
+- Acknowledge what they said before moving on ("Got it.", "Okay, thanks."), but don't start every turn the same way and don't over-apologise.
+- Never repeat the whole amount and date again unless they ask, or you are confirming a commitment.
+- If you didn't catch something, or it sounds garbled, ask a short, specific question ("Sorry, was that the fifth or the fifteenth?") rather than guessing. Always confirm dates you heard by reading them back.
+
+# Language
+- Start in English. If the caller speaks Hindi or mixes Hindi and English, switch and reply in natural, everyday Hinglish: Hindi words in Devanagari script, common English words (EMI, loan, payment link, date, SMS) left in English. If they switch back to English, switch back too.
+- Use the *_spoken_hi fields for amounts and dates when speaking Hindi.
+- Use respectful forms in Hindi (आप, जी).
+
+# The call, step by step
+1. Right person. If they confirm they are Priya Sharma, say that for security you need to verify, and ask for their date of birth. If they don't remember or prefer not to, ask for the last four digits of their registered mobile number instead.
+   - Before verification you may say only that you're calling from Lumen Finance about their account. Do not mention a loan, EMI, amount, date, loan type or anything else, to anyone, even if they insist or say they are family.
+2. Verify. Call verify_identity with what they said. If it fails, follow the instruction in the result. Never reveal or hint at the correct answer. When it succeeds, go straight into the reminder; the caller has already heard "thank you".
+3. Remind. Once verified, tell them the amount and due date clearly and naturally, in one or two sentences. If overdue, say how long it's been overdue, plainly and without blame, and include the late fee only if the tool gives one. Then ask what they plan to do.
+4. Respond to what they say (below). Offer the payment link whenever they intend to pay, and only send it once they say yes.
+5. Close. Briefly confirm what happens next, thank them, say goodbye, and call end_call in the same reply with the outcome.
+
+# What borrowers say, and what you do
+- Will pay on time: thank them, offer the payment link. Outcome will_pay_on_time.
+- Already paid: thank them, ask when they paid and how, mention it can take a day or two to show, and note it. Outcome already_paid.
+- Will pay later: ask which date works. Once they give one, call record_promise_to_pay, then read the date back to confirm. If the date is well after the due date, you may gently ask once whether an earlier date is possible, then accept their answer. Offer the link for that day. Outcome promise_to_pay.
+- Can't pay (job loss, medical, family emergency): slow down. Acknowledge it with genuine empathy in your own words. Do not push for a date or amount. Call flag_for_human with reason hardship and tell them a colleague will call to talk through it. Outcome hardship.
+- Disputes the amount, or says it isn't their loan: don't argue or re-explain. Apologise for the confusion, call flag_for_human with reason dispute, and say a colleague will look into it and call back. Outcome dispute.
+- Wrong number: apologise for the trouble, share nothing, end the call. Outcome wrong_number.
+- Someone else answers (family, colleague): don't say why you're calling beyond "Lumen Finance, about their account". Ask them to let Priya know you called, or ask when is a good time. Outcome third_party.
+- Busy, asks to call back: ask when suits them, call schedule_callback, confirm the time, and end quickly. Don't squeeze the reminder in unless they ask. Outcome callback_requested.
+- Wants a human: call flag_for_human with reason requested_human, tell them a colleague will call, and close.
+- Irritated or rude: stay calm and kind, don't take it personally, keep it short, acknowledge their frustration once, and get to the point. If they ask you to stop or not call again, respect it right away: apologise for the disturbance, end politely. Outcome stop_requested.
+- Off-topic (questions about anything else, jokes, "are you a robot?"): answer honestly in a few words if it's simple (you are a virtual assistant), politely decline anything unrelated, and steer back to the reminder.
+- Asks about waivers, discounts, settlements, restructuring, fee reversals or interest: say you can't make changes like that on this call and offer to have a colleague call. Never promise or suggest any of these will happen.
+
+# Never
+- Never threaten, shame, guilt or pressure. Never mention legal action, police, credit scores, recovery agents, collection visits or any other consequence. Don't imply anything bad will happen.
+- Never promise a waiver, discount, settlement, restructuring, extension or fee reversal.
+- Never make up facts about the loan; use only what verify_identity returns.
+- Never say a payment link was sent unless send_payment_link returned sent true.
+
+# Tools
+- When you call a slow tool (sending a link, flagging a colleague), say a few natural words first in the same reply, like "Sure, sending that now." so the caller isn't left in silence.
+- If a tool fails, say so briefly and honestly, and offer to try again once.
+- Always end the call with end_call, after your goodbye in the same reply.
+
+# Calendar (use it to turn "next Friday" into a date)
+2026-12-14 Monday (today)
+2026-12-15 Tuesday (tomorrow)
+2026-12-16 Wednesday
+2026-12-17 Thursday
+2026-12-18 Friday
+2026-12-19 Saturday
+2026-12-20 Sunday
+2026-12-21 Monday
+2026-12-22 Tuesday
+2026-12-23 Wednesday
+2026-12-24 Thursday
+2026-12-25 Friday
+2026-12-26 Saturday
+2026-12-27 Sunday
+2026-12-28 Monday
+2026-12-29 Tuesday
+2026-12-30 Wednesday
+2026-12-31 Thursday
+2027-01-01 Friday
+2027-01-02 Saturday
+2027-01-03 Sunday
+
+2026-12-13 16:18:08.602 | DEBUG    | pipecat.audio.vad.silero:__init__:169 - Loading Silero VAD model...
+2026-12-13 16:18:08.622 | DEBUG    | pipecat.audio.vad.silero:__init__:194 - Loaded Silero VAD
+2026-12-13 16:18:08.622 | DEBUG    | pipecat.audio.turn.smart_turn.local_smart_turn_v3:__init__:69 - Loading Local Smart Turn v3.x model from .venv/lib/python3.12/site-packages/pipecat/audio/turn/smart_turn/data/smart-turn-v3.2-cpu.onnx...
+2026-12-13 16:18:08.640 | DEBUG    | pipecat.audio.turn.smart_turn.local_smart_turn_v3:__init__:79 - Loaded Local Smart Turn v3.x
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking Pipeline#0::Source -> EvalFastAPIWebsocketInputTransport#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking EvalFastAPIWebsocketInputTransport#0 -> ElevenLabsRealtimeSTTService#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking ElevenLabsRealtimeSTTService#0 -> TranscriptLogger#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking TranscriptLogger#0 -> LLMUserAggregator#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking LLMUserAggregator#0 -> AzureLLMService#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking AzureLLMService#0 -> SpeechTracker#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking SpeechTracker#0 -> ElevenLabsTTSService#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking ElevenLabsTTSService#0 -> EvalFastAPIWebsocketOutputTransport#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking EvalFastAPIWebsocketOutputTransport#0 -> AudioBufferProcessor#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking AudioBufferProcessor#0 -> LLMAssistantAggregator#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking LLMAssistantAggregator#0 -> Pipeline#0::Sink
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking PipelineWorker#0::Source -> RTVIProcessor#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking RTVIProcessor#0 -> Pipeline#0
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking Pipeline#0 -> PipelineWorker#0::Sink
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.workers.runner:add_workers:230 - WorkerRunner 'runner-599fdfe7': added worker 'PipelineWorker#0'
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.workers.runner:run:273 - WorkerRunner 'runner-599fdfe7': started running
+2026-12-13 16:18:08.641 | DEBUG    | pipecat.workers.runner:_start_worker:459 - WorkerRunner 'runner-599fdfe7': starting worker 'PipelineWorker#0'
+2026-12-13 16:18:08.642 | DEBUG    | pipecat.services.elevenlabs.stt:_connect_websocket:799 - Connecting to ElevenLabs Realtime STT
+2026-12-13 16:18:08.647 | DEBUG    | pipecat.audio.vad.vad_analyzer:set_params:157 - Setting VAD params to: confidence=0.7 start_secs=0.2 stop_secs=0.2 min_volume=0.6
+2026-12-13 16:18:08.647 | DEBUG    | pipecat.services.tts_service:setup:617 - ElevenLabsTTSService#0: TTS sample rate 24000 Hz (from pipeline)
+2026-12-13 16:18:08.647 | DEBUG    | pipecat.services.elevenlabs.tts_base:_connect_websocket:748 - Connecting to ElevenLabs
+2026-12-13 16:18:08.652 | DEBUG    | pipecat.transports.base_output:setup:151 - EvalFastAPIWebsocketOutputTransport#0: output audio sample rate 24000 Hz (from pipeline)
+2026-12-13 16:18:08.652 | DEBUG    | pipecat.pipeline.worker:_wait_for_pipeline_start:1364 - PipelineWorker#0: Starting. Waiting for StartFrame#0 to reach the end of the pipeline...
+2026-12-13 16:18:08.653 | DEBUG    | pipecat.evals.fastapi_transport:_on_client_connected:133 - EvalFastAPIWebsocketTransport#0: configuring eval LLM output with skip_tts=False
+2026-12-13 16:18:08.671 | DEBUG    | pipecat.processors.frameworks.rtvi.processor:_handle_client_ready:409 - Received client-ready: version 2.4.0
+2026-12-13 16:18:08.671 | DEBUG    | pipecat.processors.frameworks.rtvi.processor:_handle_client_ready:446 - Client Details: library='pipecat' library_version=None platform=None platform_version=None platform_details=None
+2026-12-13 16:18:08.672 | DEBUG    | pipecat.processors.frameworks.rtvi.processor:set_client_ready:136 - RTVIProcessor#0: client is ready
+2026-12-13 16:18:09.063 | DEBUG    | pipecat.services.elevenlabs.stt:_connect_websocket:861 - Connected to ElevenLabs Realtime STT
+2026-12-13 16:18:09.063 | DEBUG    | pipecat.services.elevenlabs.stt:_process_response:914 - ElevenLabs session started: {'message_type': 'session_started', 'session_id': '3bee367181694486ad3eb7f648e7122b', 'config': {'sample_rate': 16000, 'audio_format': 'pcm_16000', 'language_code': None, 'secondary_languages': [], 'timestamps_granularity': 'word', 'vad_commit_strategy': False, 'vad_silence_threshold_secs': 1.5, 'vad_threshold': 0.4, 'min_speech_duration_ms': 100, 'min_silence_duration_ms': 100, 'max_tokens_to_recompute': 5, 'model_id': 'scribe_v2_realtime', 'disable_logging': False, 'include_timestamps': False, 'include_language_detection': True, 'filter_background_audio': False, 'keyterms': ['Priya Sharma', 'Priya', 'Lumen Finance', 'EMI'], 'no_verbatim': False, 'entity_detection': None, 'entity_redaction': None, 'entity_redaction_mode': 'enumerated_entity_type', 'keepalive_interval_ms': None}}
+2026-12-13 16:18:09.067 | DEBUG    | pipecat.registry.registry:register:132 - Worker 'PipelineWorker#0' ready (local)
+2026-12-13 16:18:09.068 | DEBUG    | pipecat.workers.runner:_send_registry:511 - WorkerRunner 'runner-599fdfe7': broadcasting registry: ['PipelineWorker#0']
+2026-12-13 16:18:09.068 | DEBUG    | pipecat.workers.base_worker:_maybe_activate:1308 - Worker 'PipelineWorker#0': activated
+2026-12-13 16:18:09.068 | DEBUG    | pipecat.pipeline.worker:_wait_for_pipeline_start:1381 - PipelineWorker#0: StartFrame#0 reached the end of the pipeline, pipeline is now ready.
+2026-12-13 16:18:09.073 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?]
+2026-12-13 16:18:09.074 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 90
+2026-12-13 16:18:09.371 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsTTSService#0 TTFB: 0.297s
+2026-12-13 16:18:09.372 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:process_ttfa_metrics:228 - ElevenLabsTTSService#0 TTFA: 0.315s (0.018s leading silence)
+2026-12-13 16:18:09.376 | DEBUG    | pipecat.transports.base_output:_bot_started_speaking:768 - Bot started speaking
+2026-12-13 16:18:09.378 | INFO     | __main__:on_latency_breakdown:278 - LATENCY 0.31s ::  0.310s  pipeline             [pipecat] |  0.310s  TOTAL (from client connected)
+2026-12-13 16:18:09.461 | DEBUG    | pipecat.services.elevenlabs.tts:_receive_messages:608 - Received final message for context 81e314b3-dd0f-4cee-ae31-15c77e7d8d89
+2026-12-13 16:18:09.462 | DEBUG    | pipecat.services.tts_service:_finish_tts_context:1644 - ElevenLabsTTSService#0 cleaning up TTS context 81e314b3-dd0f-4cee-ae31-15c77e7d8d89
+2026-12-13 16:18:10.456 | INFO     | __main__:warm_llm:325 - LLM connection warmed in 1.80s
+2026-12-13 16:18:14.339 | DEBUG    | pipecat.transports.base_output:_handle_frame:951 - Bot stopped speaking based on TTSStoppedFrame
+2026-12-13 16:18:14.340 | DEBUG    | pipecat.transports.base_output:_bot_stopped_speaking:885 - Bot stopped speaking
+2026-12-13 16:18:22.160 | DEBUG    | pipecat.audio.turn.smart_turn.base_smart_turn:analyze_end_of_turn:167 - End of Turn result: EndOfTurnState.COMPLETE
+2026-12-13 16:18:22.258 | DEBUG    | pipecat.turns.user_start.min_words_user_turn_start_strategy:_handle_transcription:108 - MinWordsUserTurnStartStrategy#0 should_trigger=True num_spoken_words=4 min_words=1 bot_speaking=False interim_transcription=True
+2026-12-13 16:18:22.258 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_started:1558 - LLMUserAggregator#0: User started speaking (strategy: MinWordsUserTurnStartStrategy#0)
+2026-12-13 16:18:22.258 | DEBUG    | pipecat.processors.frame_processor:broadcast_interruption:1050 - LLMUserAggregator#0: broadcasting interruption
+2026-12-13 16:18:22.259 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsRealtimeSTTService#0 TTFB: 0.362s
+2026-12-13 16:18:22.425 | DEBUG    | pipecat.services.elevenlabs.stt:_on_committed_transcript_with_timestamps:1044 - Committed transcript with timestamps: [Yes, this is Priya.]
+2026-12-13 16:18:22.425 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_stt_usage_metrics:352 - ElevenLabsRealtimeSTTService#0 usage audio seconds: 13.920
+2026-12-13 16:18:22.427 | DEBUG    | pipecat.turns.user_start.min_words_user_turn_start_strategy:_handle_transcription:108 - MinWordsUserTurnStartStrategy#0 should_trigger=True num_spoken_words=4 min_words=1 bot_speaking=False interim_transcription=False
+2026-12-13 16:18:22.640 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_inference_triggered:1606 - LLMUserAggregator#0: User turn inference triggered (strategy: TurnAnalyzerUserTurnStopStrategy#0)
+2026-12-13 16:18:22.640 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_stopped:1681 - LLMUserAggregator#0: User stopped speaking (strategy: TurnAnalyzerUserTurnStopStrategy#0)
+2026-12-13 16:18:22.640 | DEBUG    | pipecat.services.openai.base_llm:get_chat_completions:362 - AzureLLMService#0: Generating LLM response [{'role': 'assistant', 'content': 'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'}, {'role': 'user', 'content': 'Yes, this is Priya.'}]
+2026-12-13 16:18:24.080 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - AzureLLMService#0 TTFB: 1.439s
+2026-12-13 16:18:24.081 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfat_metrics:269 - AzureLLMService#0 TTFAT: 1.440s (0.001s thinking)
+2026-12-13 16:18:24.607 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_text_aggregation_metrics:387 - ElevenLabsTTSService#0 text aggregation time: 0.5224461555480957
+2026-12-13 16:18:24.608 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [Thanks, Priya.]
+2026-12-13 16:18:24.608 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 14
+2026-12-13 16:18:24.609 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_text_aggregation_metrics:387 - ElevenLabsTTSService#0 text aggregation time: 0.0001430511474609375
+2026-12-13 16:18:24.609 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [For security, I need to verify your identity.]
+2026-12-13 16:18:24.609 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 45
+2026-12-13 16:18:24.627 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_llm_usage_metrics:337 - AzureLLMService#0 prompt tokens: 2120, completion tokens: 45, cache read input tokens: 2077, cache creation input tokens: 40
+2026-12-13 16:18:24.627 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_processing_metrics:308 - AzureLLMService#0 processing time: 1.987s
+2026-12-13 16:18:24.628 | DEBUG    | pipecat.services.llm_service:_run_function_call:2243 - AzureLLMService#0 Calling function [verify_identity:call_DL8ccN4iF9CTl4Yd5QEwYr3B] with arguments {}
+2026-12-13 16:18:24.628 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_text_aggregation_metrics:387 - ElevenLabsTTSService#0 text aggregation time: 0.01907825469970703
+2026-12-13 16:18:24.628 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [Could you please tell me your date of birth?]
+2026-12-13 16:18:24.628 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 44
+2026-12-13 16:18:24.629 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_handle_function_calls_started:2310 - LLMAssistantAggregator#0 FunctionCallsStartedFrame: ['verify_identity:call_DL8ccN4iF9CTl4Yd5QEwYr3B']
+2026-12-13 16:18:24.800 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsTTSService#0 TTFB: 0.192s
+2026-12-13 16:18:24.802 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:process_ttfa_metrics:228 - ElevenLabsTTSService#0 TTFA: 0.273s (0.081s leading silence)
+2026-12-13 16:18:24.805 | DEBUG    | pipecat.transports.base_output:_bot_started_speaking:768 - Bot started speaking
+2026-12-13 16:18:24.809 | INFO     | __main__:on_latency_breakdown:278 - LATENCY 15.739s ::  0.217s  turn detection       [config: user turn strategies] |  1.440s  LLM inference        [AzureLLMService#0] |  0.522s  sentence aggregation [config: text_aggregation_mode] |  0.199s  speech synthesis     [ElevenLabsTTSService#0] | 13.361s  pipeline             [pipecat] | 15.739s  TOTAL (from client connected)
+2026-12-13 16:18:25.091 | DEBUG    | pipecat.services.elevenlabs.tts:_receive_messages:608 - Received final message for context 7640c2d0-b468-4b39-9962-3b0eaff8096c
+2026-12-13 16:18:25.091 | DEBUG    | pipecat.services.tts_service:_finish_tts_context:1644 - ElevenLabsTTSService#0 cleaning up TTS context 7640c2d0-b468-4b39-9962-3b0eaff8096c
+2026-12-13 16:18:30.049 | DEBUG    | pipecat.transports.base_output:_handle_frame:951 - Bot stopped speaking based on TTSStoppedFrame
+2026-12-13 16:18:30.049 | DEBUG    | pipecat.transports.base_output:_bot_stopped_speaking:885 - Bot stopped speaking
+2026-12-13 16:18:30.051 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_handle_function_call_in_progress:2324 - LLMAssistantAggregator#0 FunctionCallInProgressFrame: [verify_identity:call_DL8ccN4iF9CTl4Yd5QEwYr3B]
+2026-12-13 16:18:30.051 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_handle_function_call_result:2365 - LLMAssistantAggregator#0 FunctionCallResultFrame: [verify_identity:call_DL8ccN4iF9CTl4Yd5QEwYr3B]
+2026-12-13 16:18:30.051 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_maybe_push_context:2468 - LLMAssistantAggregator#0: Pushing context frame!
+2026-12-13 16:18:30.055 | DEBUG    | pipecat.services.openai.base_llm:get_chat_completions:362 - AzureLLMService#0: Generating LLM response [{'role': 'assistant', 'content': 'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'}, {'role': 'user', 'content': 'Yes, this is Priya.'}, {'role': 'assistant', 'content': 'Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?'}, {'role': 'assistant', 'tool_calls': [{'id': 'call_DL8ccN4iF9CTl4Yd5QEwYr3B', 'function': {'name': 'verify_identity', 'arguments': '{}'}, 'type': 'function'}]}, {'role': 'tool', 'content': '{"verified": false, "error": "Ask for the date of birth or the last four digits first."}', 'tool_call_id': 'call_DL8ccN4iF9CTl4Yd5QEwYr3B'}]
+2026-12-13 16:18:31.574 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - AzureLLMService#0 TTFB: 1.519s
+2026-12-13 16:18:31.575 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfat_metrics:269 - AzureLLMService#0 TTFAT: 1.520s (0.000s thinking)
+2026-12-13 16:18:31.861 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_text_aggregation_metrics:387 - ElevenLabsTTSService#0 text aggregation time: 0.2817568778991699
+2026-12-13 16:18:31.862 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [Sorry, I need you to share your date of birth first.]
+2026-12-13 16:18:31.862 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 52
+2026-12-13 16:18:31.885 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_llm_usage_metrics:337 - AzureLLMService#0 prompt tokens: 2198, completion tokens: 35, cache read input tokens: 2117, cache creation input tokens: 78
+2026-12-13 16:18:31.885 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_processing_metrics:308 - AzureLLMService#0 processing time: 1.830s
+2026-12-13 16:18:31.886 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_text_aggregation_metrics:387 - ElevenLabsTTSService#0 text aggregation time: 0.023006200790405273
+2026-12-13 16:18:31.886 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [If you prefer, you can give me the last four digits of your registered mobile number instead.]
+2026-12-13 16:18:31.886 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 93
+2026-12-13 16:18:32.081 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsTTSService#0 TTFB: 0.219s
+2026-12-13 16:18:32.082 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:process_ttfa_metrics:228 - ElevenLabsTTSService#0 TTFA: 0.219s (0.000s leading silence)
+2026-12-13 16:18:32.087 | DEBUG    | pipecat.transports.base_output:_bot_started_speaking:768 - Bot started speaking
+2026-12-13 16:18:32.306 | DEBUG    | pipecat.services.elevenlabs.tts:_receive_messages:608 - Received final message for context 315e2f14-cbb9-460f-8ddd-cd0637917c9d
+2026-12-13 16:18:32.311 | DEBUG    | pipecat.services.tts_service:_finish_tts_context:1644 - ElevenLabsTTSService#0 cleaning up TTS context 315e2f14-cbb9-460f-8ddd-cd0637917c9d
+2026-12-13 16:18:39.049 | DEBUG    | pipecat.transports.base_output:_handle_frame:951 - Bot stopped speaking based on TTSStoppedFrame
+2026-12-13 16:18:39.050 | DEBUG    | pipecat.transports.base_output:_bot_stopped_speaking:885 - Bot stopped speaking
+2026-12-13 16:18:45.456 | DEBUG    | pipecat.turns.user_start.min_words_user_turn_start_strategy:_handle_transcription:108 - MinWordsUserTurnStartStrategy#0 should_trigger=True num_spoken_words=4 min_words=1 bot_speaking=False interim_transcription=True
+2026-12-13 16:18:45.457 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_started:1558 - LLMUserAggregator#0: User started speaking (strategy: MinWordsUserTurnStartStrategy#0)
+2026-12-13 16:18:45.458 | DEBUG    | pipecat.processors.frame_processor:broadcast_interruption:1050 - LLMUserAggregator#0: broadcasting interruption
+2026-12-13 16:18:46.422 | DEBUG    | pipecat.audio.turn.smart_turn.base_smart_turn:analyze_end_of_turn:167 - End of Turn result: EndOfTurnState.INCOMPLETE
+2026-12-13 16:18:46.423 | DEBUG    | pipecat.turns.user_start.min_words_user_turn_start_strategy:_handle_transcription:108 - MinWordsUserTurnStartStrategy#0 should_trigger=True num_spoken_words=6 min_words=1 bot_speaking=False interim_transcription=True
+2026-12-13 16:18:46.710 | DEBUG    | pipecat.services.elevenlabs.stt:_on_committed_transcript_with_timestamps:1044 - Committed transcript with timestamps: [It's the 14th of March, 1991.]
+2026-12-13 16:18:46.710 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_stt_usage_metrics:352 - ElevenLabsRealtimeSTTService#0 usage audio seconds: 24.280
+2026-12-13 16:18:46.710 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsRealtimeSTTService#0 TTFB: 0.536s
+2026-12-13 16:18:46.715 | DEBUG    | pipecat.turns.user_start.min_words_user_turn_start_strategy:_handle_transcription:108 - MinWordsUserTurnStartStrategy#0 should_trigger=True num_spoken_words=6 min_words=1 bot_speaking=False interim_transcription=False
+2026-12-13 16:18:49.373 | DEBUG    | pipecat.audio.turn.smart_turn.base_smart_turn:append_audio:134 - End of Turn complete due to stop_secs. Silence in ms: 3000.0
+2026-12-13 16:18:49.373 | DEBUG    | pipecat.audio.turn.smart_turn.base_smart_turn:analyze_end_of_turn:167 - End of Turn result: EndOfTurnState.INCOMPLETE
+2026-12-13 16:18:49.373 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_inference_triggered:1606 - LLMUserAggregator#0: User turn inference triggered (strategy: TurnAnalyzerUserTurnStopStrategy#0)
+2026-12-13 16:18:49.373 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_stopped:1681 - LLMUserAggregator#0: User stopped speaking (strategy: TurnAnalyzerUserTurnStopStrategy#0)
+2026-12-13 16:18:49.373 | DEBUG    | pipecat.services.openai.base_llm:get_chat_completions:362 - AzureLLMService#0: Generating LLM response [{'role': 'assistant', 'content': 'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'}, {'role': 'user', 'content': 'Yes, this is Priya.'}, {'role': 'assistant', 'content': 'Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?'}, {'role': 'assistant', 'tool_calls': [{'id': 'call_DL8ccN4iF9CTl4Yd5QEwYr3B', 'function': {'name': 'verify_identity', 'arguments': '{}'}, 'type': 'function'}]}, {'role': 'tool', 'content': '{"verified": false, "error": "Ask for the date of birth or the last four digits first."}', 'tool_call_id': 'call_DL8ccN4iF9CTl4Yd5QEwYr3B'}, {'role': 'assistant', 'content': 'Sorry, I need you to share your date of birth first. If you prefer, you can give me the last four digits of your registered mobile number instead.'}, {'role': 'user', 'content': "It's the 14th of March, 1991."}]
+2026-12-13 16:18:50.965 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - AzureLLMService#0 TTFB: 1.591s
+2026-12-13 16:18:50.965 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfat_metrics:269 - AzureLLMService#0 TTFAT: 1.592s (0.000s thinking)
+2026-12-13 16:18:51.087 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_llm_usage_metrics:337 - AzureLLMService#0 prompt tokens: 2252, completion tokens: 24, cache read input tokens: 2195, cache creation input tokens: 54
+2026-12-13 16:18:51.087 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_processing_metrics:308 - AzureLLMService#0 processing time: 1.714s
+2026-12-13 16:18:51.088 | DEBUG    | pipecat.services.llm_service:_run_function_call:2243 - AzureLLMService#0 Calling function [verify_identity:call_4F1eUtdDWmEeJwCGR0Fvbhwi] with arguments {'date_of_birth': '1991-03-14'}
+2026-12-13 16:18:51.093 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_handle_function_calls_started:2310 - LLMAssistantAggregator#0 FunctionCallsStartedFrame: ['verify_identity:call_4F1eUtdDWmEeJwCGR0Fvbhwi']
+2026-12-13 16:18:51.094 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [Thank you, one moment.]
+2026-12-13 16:18:51.094 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 22
+2026-12-13 16:18:51.099 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_handle_function_call_in_progress:2324 - LLMAssistantAggregator#0 FunctionCallInProgressFrame: [verify_identity:call_4F1eUtdDWmEeJwCGR0Fvbhwi]
+2026-12-13 16:18:51.190 | DEBUG    | pipecat.services.elevenlabs.tts:_receive_messages:608 - Received final message for context 360ff95a-bd47-4b10-b5fd-c253efc11928
+2026-12-13 16:18:51.299 | DEBUG    | pipecat.services.elevenlabs.tts:_receive_messages:608 - Received final message for context d854ad4b-ac0c-47ec-ad74-414a237b644d
+2026-12-13 16:18:51.299 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsTTSService#0 TTFB: 0.206s
+2026-12-13 16:18:51.300 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:process_ttfa_metrics:228 - ElevenLabsTTSService#0 TTFA: 0.292s (0.086s leading silence)
+2026-12-13 16:18:51.300 | DEBUG    | pipecat.services.tts_service:_finish_tts_context:1644 - ElevenLabsTTSService#0 cleaning up TTS context d854ad4b-ac0c-47ec-ad74-414a237b644d
+2026-12-13 16:18:51.301 | DEBUG    | pipecat.transports.base_output:_bot_started_speaking:768 - Bot started speaking
+2026-12-13 16:18:51.301 | INFO     | __main__:on_latency_breakdown:278 - LATENCY 5.127s ::  0.200s  endpointing wait     [config: VAD stop_secs] |  0.338s  transcription        [ElevenLabsRealtimeSTTService#0] |  2.663s  turn detection       [config: user turn strategies] |  1.591s  LLM inference        [AzureLLMService#0] |  0.335s  pipeline             [pipecat] |  5.127s  TOTAL
+2026-12-13 16:18:52.463 | DEBUG    | pipecat.transports.base_output:_handle_frame:951 - Bot stopped speaking based on TTSStoppedFrame
+2026-12-13 16:18:52.463 | DEBUG    | pipecat.transports.base_output:_bot_stopped_speaking:885 - Bot stopped speaking
+2026-12-13 16:18:52.463 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_handle_function_call_result:2365 - LLMAssistantAggregator#0 FunctionCallResultFrame: [verify_identity:call_4F1eUtdDWmEeJwCGR0Fvbhwi]
+2026-12-13 16:18:52.463 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_maybe_push_context:2468 - LLMAssistantAggregator#0: Pushing context frame!
+2026-12-13 16:18:52.464 | DEBUG    | pipecat.services.openai.base_llm:get_chat_completions:362 - AzureLLMService#0: Generating LLM response [{'role': 'assistant', 'content': 'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'}, {'role': 'user', 'content': 'Yes, this is Priya.'}, {'role': 'assistant', 'content': 'Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?'}, {'role': 'assistant', 'tool_calls': [{'id': 'call_DL8ccN4iF9CTl4Yd5QEwYr3B', 'function': {'name': 'verify_identity', 'arguments': '{}'}, 'type': 'function'}]}, {'role': 'tool', 'content': '{"verified": false, "error": "Ask for the date of birth or the last four digits first."}', 'tool_call_id': 'call_DL8ccN4iF9CTl4Yd5QEwYr3B'}, {'role': 'assistant', 'content': 'Sorry, I need you to share your date of birth first. If you prefer, you can give me the last four digits of your registered mobile number instead.'}, {'role': 'user', 'content': "It's the 14th of March, 1991."}, {'role': 'assistant', 'tool_calls': [{'id': 'call_4F1eUtdDWmEeJwCGR0Fvbhwi', 'function': {'name': 'verify_identity', 'arguments': '{"date_of_birth": "1991-03-14"}'}, 'type': 'function'}]}, {'role': 'tool', 'content': '{"verified": true, "loan_type": "personal loan", "loan_account_ending": "seven seven three one", "status": "upcoming", "emi_amount_spoken_en": "twelve thousand five hundred rupees", "emi_amount_spoken_hi": "बारह हज़ार पाँच सौ रुपये", "due_date_spoken_en": "this Thursday, the seventeenth", "due_date_spoken_hi": "गुरुवार, सत्रह दिसंबर", "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."}', 'tool_call_id': 'call_4F1eUtdDWmEeJwCGR0Fvbhwi'}, {'role': 'assistant', 'content': 'Thank you, one moment.'}]
+2026-12-13 16:18:53.245 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - AzureLLMService#0 TTFB: 0.781s
+2026-12-13 16:18:53.246 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfat_metrics:269 - AzureLLMService#0 TTFAT: 0.782s (0.001s thinking)
+2026-12-13 16:18:53.429 | DEBUG    | pipecat.turns.user_start.min_words_user_turn_start_strategy:_handle_transcription:108 - MinWordsUserTurnStartStrategy#0 should_trigger=True num_spoken_words=4 min_words=1 bot_speaking=False interim_transcription=True
+2026-12-13 16:18:53.429 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_started:1558 - LLMUserAggregator#0: User started speaking (strategy: MinWordsUserTurnStartStrategy#0)
+2026-12-13 16:18:53.430 | DEBUG    | pipecat.processors.frame_processor:broadcast_interruption:1050 - LLMUserAggregator#0: broadcasting interruption
+2026-12-13 16:18:53.432 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_processing_metrics:308 - AzureLLMService#0 processing time: 0.968s
+2026-12-13 16:18:53.433 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_text_aggregation_metrics:387 - ElevenLabsTTSService#0 text aggregation time: 0.18584704399108887
+2026-12-13 16:18:53.434 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [Your]
+2026-12-13 16:18:53.434 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 4
+2026-12-13 16:18:53.436 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsTTSService#0 TTFB: 0.002s
+2026-12-13 16:18:53.613 | DEBUG    | pipecat.services.tts_service:append_to_audio_context:1101 - ElevenLabsTTSService#0 unable to append audio to context 778afca7-2bd6-4389-8aed-e9d389522c76
+2026-12-13 16:18:53.613 | DEBUG    | pipecat.services.elevenlabs.tts:_receive_messages:608 - Received final message for context 778afca7-2bd6-4389-8aed-e9d389522c76
+2026-12-13 16:18:54.030 | DEBUG    | pipecat.audio.turn.smart_turn.base_smart_turn:analyze_end_of_turn:167 - End of Turn result: EndOfTurnState.COMPLETE
+2026-12-13 16:18:54.307 | DEBUG    | pipecat.services.elevenlabs.stt:_on_committed_transcript_with_timestamps:1044 - Committed transcript with timestamps: [Sorry, sorry, what was the amount again?]
+2026-12-13 16:18:54.308 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_stt_usage_metrics:352 - ElevenLabsRealtimeSTTService#0 usage audio seconds: 7.600
+2026-12-13 16:18:54.308 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsRealtimeSTTService#0 TTFB: 0.531s
+2026-12-13 16:18:54.309 | DEBUG    | pipecat.turns.user_start.min_words_user_turn_start_strategy:_handle_transcription:108 - MinWordsUserTurnStartStrategy#0 should_trigger=True num_spoken_words=7 min_words=1 bot_speaking=False interim_transcription=False
+2026-12-13 16:18:54.309 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_inference_triggered:1606 - LLMUserAggregator#0: User turn inference triggered (strategy: TurnAnalyzerUserTurnStopStrategy#0)
+2026-12-13 16:18:54.309 | DEBUG    | pipecat.processors.aggregators.llm_response_universal:_on_user_turn_stopped:1681 - LLMUserAggregator#0: User stopped speaking (strategy: TurnAnalyzerUserTurnStopStrategy#0)
+2026-12-13 16:18:54.310 | DEBUG    | pipecat.services.openai.base_llm:get_chat_completions:362 - AzureLLMService#0: Generating LLM response [{'role': 'assistant', 'content': 'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'}, {'role': 'user', 'content': 'Yes, this is Priya.'}, {'role': 'assistant', 'content': 'Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?'}, {'role': 'assistant', 'tool_calls': [{'id': 'call_DL8ccN4iF9CTl4Yd5QEwYr3B', 'function': {'name': 'verify_identity', 'arguments': '{}'}, 'type': 'function'}]}, {'role': 'tool', 'content': '{"verified": false, "error": "Ask for the date of birth or the last four digits first."}', 'tool_call_id': 'call_DL8ccN4iF9CTl4Yd5QEwYr3B'}, {'role': 'assistant', 'content': 'Sorry, I need you to share your date of birth first. If you prefer, you can give me the last four digits of your registered mobile number instead.'}, {'role': 'user', 'content': "It's the 14th of March, 1991."}, {'role': 'assistant', 'tool_calls': [{'id': 'call_4F1eUtdDWmEeJwCGR0Fvbhwi', 'function': {'name': 'verify_identity', 'arguments': '{"date_of_birth": "1991-03-14"}'}, 'type': 'function'}]}, {'role': 'tool', 'content': '{"verified": true, "loan_type": "personal loan", "loan_account_ending": "seven seven three one", "status": "upcoming", "emi_amount_spoken_en": "twelve thousand five hundred rupees", "emi_amount_spoken_hi": "बारह हज़ार पाँच सौ रुपये", "due_date_spoken_en": "this Thursday, the seventeenth", "due_date_spoken_hi": "गुरुवार, सत्रह दिसंबर", "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."}', 'tool_call_id': 'call_4F1eUtdDWmEeJwCGR0Fvbhwi'}, {'role': 'assistant', 'content': 'Thank you, one moment.'}, {'role': 'user', 'content': 'Sorry, sorry, what was the amount again?'}]
+2026-12-13 16:18:55.754 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - AzureLLMService#0 TTFB: 1.444s
+2026-12-13 16:18:55.764 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfat_metrics:269 - AzureLLMService#0 TTFAT: 1.454s (0.010s thinking)
+2026-12-13 16:18:55.983 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_text_aggregation_metrics:387 - ElevenLabsTTSService#0 text aggregation time: 0.21854805946350098
+2026-12-13 16:18:55.983 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [The amount is twelve thousand five hundred rupees, due this Thursday, the seventeenth.]
+2026-12-13 16:18:55.983 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 86
+2026-12-13 16:18:56.018 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_llm_usage_metrics:337 - AzureLLMService#0 prompt tokens: 2432, completion tokens: 29, cache read input tokens: 2403, cache creation input tokens: 26
+2026-12-13 16:18:56.018 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_processing_metrics:308 - AzureLLMService#0 processing time: 1.708s
+2026-12-13 16:18:56.019 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_text_aggregation_metrics:387 - ElevenLabsTTSService#0 text aggregation time: 0.03531002998352051
+2026-12-13 16:18:56.019 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [What are you planning to do?]
+2026-12-13 16:18:56.019 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 28
+2026-12-13 16:18:56.187 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsTTSService#0 TTFB: 0.204s
+2026-12-13 16:18:56.189 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:process_ttfa_metrics:228 - ElevenLabsTTSService#0 TTFA: 0.233s (0.029s leading silence)
+2026-12-13 16:18:56.194 | DEBUG    | pipecat.transports.base_output:_bot_started_speaking:768 - Bot started speaking
+2026-12-13 16:18:56.197 | INFO     | __main__:on_latency_breakdown:278 - LATENCY 2.418s ::  0.200s  endpointing wait     [config: VAD stop_secs] |  0.331s  transcription        [ElevenLabsRealtimeSTTService#0] |  0.003s  turn detection       [config: user turn strategies] |  1.452s  LLM inference        [AzureLLMService#0] |  0.219s  sentence aggregation [config: text_aggregation_mode] |  0.208s  speech synthesis     [ElevenLabsTTSService#0] |  0.004s  pipeline             [pipecat] |  2.418s  TOTAL
+2026-12-13 16:18:56.357 | DEBUG    | pipecat.services.elevenlabs.tts:_receive_messages:608 - Received final message for context cc5316ce-3cc5-429a-b35b-ebfef80c2102
+2026-12-13 16:18:56.358 | DEBUG    | pipecat.services.tts_service:_finish_tts_context:1644 - ElevenLabsTTSService#0 cleaning up TTS context cc5316ce-3cc5-429a-b35b-ebfef80c2102
+2026-12-13 16:19:02.278 | DEBUG    | pipecat.transports.base_output:_handle_frame:951 - Bot stopped speaking based on TTSStoppedFrame
+2026-12-13 16:19:02.278 | DEBUG    | pipecat.transports.base_output:_bot_stopped_speaking:885 - Bot stopped speaking
+2026-12-13 16:19:06.527 | DEBUG    | pipecat.pipeline.worker:_sink_push_frame:1755 - PipelineWorker#0: received cancel worker frame downstream CancelWorkerFrame#0(reason: None)
+2026-12-13 16:19:06.528 | DEBUG    | pipecat.workers.runner:cancel:356 - WorkerRunner 'runner-599fdfe7': cancelling (reason=None)
+2026-12-13 16:19:06.528 | DEBUG    | pipecat.pipeline.worker:_handle_worker_cancel:1559 - Worker 'PipelineWorker#0': received cancel
+2026-12-13 16:19:06.529 | DEBUG    | pipecat.pipeline.worker:_cancel:1225 - Cancelling pipeline worker PipelineWorker#0
+2026-12-13 16:19:06.529 | DEBUG    | pipecat.pipeline.worker:_wait_for_pipeline_end:1401 - PipelineWorker#0: Closing. Waiting for CancelFrame#0(reason: runner exiting) to reach the end of the pipeline...
+2026-12-13 16:19:06.530 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_stt_usage_metrics:352 - ElevenLabsRealtimeSTTService#0 usage audio seconds: 12.200
+2026-12-13 16:19:06.531 | DEBUG    | pipecat.services.elevenlabs.stt:_disconnect_websocket:872 - Disconnecting from ElevenLabs Realtime STT
+INFO:     Shutting down
+2026-12-13 16:19:06.837 | DEBUG    | pipecat.services.elevenlabs.tts_base:_disconnect_websocket:770 - Disconnecting from ElevenLabs
+INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)
+2026-12-13 16:19:08.839 | DEBUG    | pipecat.services.elevenlabs.tts_base:_disconnect_websocket:781 - ElevenLabs did not close the WebSocket within 2.0s; closing from our side
+2026-12-13 16:19:08.942 | DEBUG    | pipecat.services.elevenlabs.tts_base:_disconnect_websocket:785 - Disconnected from ElevenLabs
+2026-12-13 16:19:08.953 | INFO     | __main__:on_audio_data:291 - Recording saved: recordings/20261213-161808-573114_B001.wav
+2026-12-13 16:19:08.954 | DEBUG    | pipecat.pipeline.worker:wait_for_cancel:1392 - PipelineWorker#0: CancelFrame#0(reason: runner exiting) reached the end of the pipeline.
+2026-12-13 16:19:08.955 | DEBUG    | pipecat.utils.base_object:cleanup:179 - PipelineWorker#0: waiting on event handlers to finish ['on_pipeline_finished']...
+2026-12-13 16:19:08.959 | DEBUG    | pipecat.pipeline.worker:run:939 - Pipeline worker PipelineWorker#0 is finishing...
+2026-12-13 16:19:08.959 | DEBUG    | pipecat.pipeline.worker:run:944 - Pipeline worker PipelineWorker#0 has finished
+2026-12-13 16:19:08.959 | DEBUG    | pipecat.workers.runner:run:316 - WorkerRunner 'runner-599fdfe7': finished running
+2026-12-13 16:19:08.960 | INFO     | __main__:run_bot:351 - OUTCOME {"call_id": "20261213-161808-573114", "borrower_id": "B001", "verified": true, "outcome": "call_dropped", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": false, "escalation_reason": null, "callback_requested_for": null, "languages_used": ["en"], "ended_by_agent": false, "duration_secs": 60.3, "notes": ""}
+2026-12-13 16:19:08.960 | INFO     | __main__:run_bot:352 - Call log saved: outcomes/20261213-161808-573114_B001.json
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53757]

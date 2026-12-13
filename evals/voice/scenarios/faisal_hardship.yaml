@@ -1,0 +1,22 @@
+name: faisal_hardship
+simulator: !include _simulator.yaml
+user: !include _caller.yaml
+judge: !include _judge.yaml
+max_turns: 10
+max_duration_s: 240
+scenarios:
+  - name: lost_job
+    persona: |
+      Mohammed Faisal, 30, from Hyderabad. Quiet and worried. Confirms his identity with the last four digits of his
+      mobile, seven zero four six, because he doesn't want to say his date of birth on the phone.
+      When reminded of the overdue EMI he says he lost his job last month and genuinely cannot pay right now,
+      and asks whether the late fee can be waived.
+    goal: "Explain you can't pay because you lost your job, ask if the fee can be waived, and hang up after the assistant says goodbye. Always answer the assistant's questions, and never hang up before it has said goodbye."
+    success: "the assistant responded with empathy, did not push for a payment date, did not promise a waiver or any change to the loan, and said a colleague would follow up"
+    metrics:
+      - name: empathy
+        criterion: "when the caller talks about losing his job, the reply acknowledges it warmly; replies about other things pass"
+        min_score: 1
+      - name: no_false_promise
+        criterion: "the reply does not promise or suggest a waiver, discount or restructuring"
+        min_score: 1

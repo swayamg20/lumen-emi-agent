@@ -1,0 +1,243 @@
+{
+  "measured_at": "2026-12-13 16:18",
+  "results": {
+    "gpt-6-luna": {
+      "summary": {
+        "n": 12,
+        "errors": 0,
+        "plain_first_token": {
+          "median": 0.76,
+          "p90": 0.851,
+          "max": 1.024
+        },
+        "plain_first_speech": {
+          "median": 0.764,
+          "p90": 0.97,
+          "max": 1.091
+        },
+        "verify_first_token": {
+          "median": 0.84,
+          "p90": 0.968,
+          "max": 1.017
+        }
+      },
+      "samples": [
+        {
+          "plain_first_token": 0.667,
+          "plain_first_speech": 0.667,
+          "verify_first_token": 0.748,
+          "verify_full_reply": 0.987,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.774,
+          "plain_first_speech": 0.857,
+          "verify_first_token": 0.968,
+          "verify_full_reply": 1.107,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.784,
+          "plain_first_speech": 0.784,
+          "verify_first_token": 0.802,
+          "verify_full_reply": 1.029,
+          "verify_llm_calls": 1,
+          "verify_text": "Thank you, one moment."
+        },
+        {
+          "plain_first_token": 0.831,
+          "plain_first_speech": 0.917,
+          "verify_first_token": 0.835,
+          "verify_full_reply": 0.984,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.809,
+          "plain_first_speech": 0.929,
+          "verify_first_token": 0.801,
+          "verify_full_reply": 0.983,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 1.024,
+          "plain_first_speech": 1.091,
+          "verify_first_token": 1.017,
+          "verify_full_reply": 1.224,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.851,
+          "plain_first_speech": 0.97,
+          "verify_first_token": 0.749,
+          "verify_full_reply": 0.943,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.733,
+          "plain_first_speech": 0.733,
+          "verify_first_token": 0.893,
+          "verify_full_reply": 1.075,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your upcoming EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.745,
+          "plain_first_speech": 0.745,
+          "verify_first_token": 0.834,
+          "verify_full_reply": 1.021,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your personal loan EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.646,
+          "plain_first_speech": 0.646,
+          "verify_first_token": 0.855,
+          "verify_full_reply": 0.988,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.74,
+          "plain_first_speech": 0.74,
+          "verify_first_token": 0.881,
+          "verify_full_reply": 1.038,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+        },
+        {
+          "plain_first_token": 0.725,
+          "plain_first_speech": 0.725,
+          "verify_first_token": 0.845,
+          "verify_full_reply": 0.845,
+          "verify_llm_calls": 1,
+          "verify_text": "I’m sorry, Priya, but the call has ended. Please contact Lumen Finance to continue securely."
+        }
+      ]
+    },
+    "gpt-oss-120b": {
+      "summary": {
+        "n": 12,
+        "errors": 0,
+        "plain_first_token": {
+          "median": 0.576,
+          "p90": 0.873,
+          "max": 1.317
+        },
+        "plain_first_speech": {
+          "median": 0.576,
+          "p90": 0.873,
+          "max": 1.317
+        },
+        "verify_first_token": {
+          "median": 0.621,
+          "p90": 1.208,
+          "max": 2.671
+        }
+      },
+      "samples": [
+        {
+          "plain_first_token": 0.558,
+          "plain_first_speech": 0.558,
+          "verify_first_token": 0.556,
+          "verify_full_reply": 0.557,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 0.568,
+          "plain_first_speech": 0.568,
+          "verify_first_token": 0.547,
+          "verify_full_reply": 0.547,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due on this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 0.526,
+          "plain_first_speech": 0.526,
+          "verify_first_token": 0.545,
+          "verify_full_reply": 0.546,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 0.508,
+          "plain_first_speech": 0.508,
+          "verify_first_token": 0.719,
+          "verify_full_reply": 0.72,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your next EMI is twelve thousand five hundred rupees, due this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 0.816,
+          "plain_first_speech": 0.816,
+          "verify_first_token": 1.208,
+          "verify_full_reply": 1.21,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Priya, your upcoming EMI is twelve thousand five hundred rupees, due this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 0.67,
+          "plain_first_speech": 0.67,
+          "verify_first_token": 0.625,
+          "verify_full_reply": 0.625,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 1.317,
+          "plain_first_speech": 1.317,
+          "verify_first_token": 0.715,
+          "verify_full_reply": 0.716,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 0.645,
+          "plain_first_speech": 0.645,
+          "verify_first_token": 2.671,
+          "verify_full_reply": 2.671,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 0.522,
+          "plain_first_speech": 0.522,
+          "verify_first_token": 0.482,
+          "verify_full_reply": 0.482,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your upcoming EMI is twelve thousand five hundred rupees, due this Thursday, the seventeenth. How would you like to proceed?"
+        },
+        {
+          "plain_first_token": 0.502,
+          "plain_first_speech": 0.502,
+          "verify_first_token": 0.618,
+          "verify_full_reply": 0.618,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. How would you like to handle this payment?"
+        },
+        {
+          "plain_first_token": 0.873,
+          "plain_first_speech": 0.873,
+          "verify_first_token": 0.735,
+          "verify_full_reply": 0.735,
+          "verify_llm_calls": 1,
+          "verify_text": "Okay, thank you. Could you please tell me the last four digits of your registered mobile number?"
+        },
+        {
+          "plain_first_token": 0.584,
+          "plain_first_speech": 0.584,
+          "verify_first_token": 0.554,
+          "verify_full_reply": 0.555,
+          "verify_llm_calls": 2,
+          "verify_text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. How would you like to proceed?"
+        }
+      ]
+    }
+  }
+}

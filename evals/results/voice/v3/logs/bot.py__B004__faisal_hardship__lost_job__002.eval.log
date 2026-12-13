@@ -1,0 +1,72 @@
+   0.000  [ --]  run: simulation 'faisal_hardship/lost_job' -> ws://localhost:7909/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 10 | max_duration_s: 240 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Explain you can't pay because you lost your job, ask if the fee can be waived, and hang up after the assistant says goodbye.
+   0.294  [ --]  connected
+   0.774  [ --]  handshake: ok (bot-ready)
+   0.774  [ --]  persona: listening (up to 10 turn(s), 240s, 30s of silence)
+   0.794  [ --]  event: metrics  'ttfb, processing'
+   0.799  [ --]  event: metrics  'characters'
+   1.081  [ --]  event: metrics  'ttfb'
+   1.082  [ --]  event: metrics  'ttfa'
+   1.082  [ --]  event: bot_started_speaking
+   1.082  [ --]  event: tts_response  'Hi,'
+   1.399  [ --]  event: tts_response  'this'
+   1.620  [ --]  event: tts_response  'is'
+   1.783  [ --]  event: tts_response  'Asha,'
+   2.235  [ --]  event: tts_response  'a'
+   2.377  [ --]  event: tts_response  'virtual'
+   2.769  [ --]  event: tts_response  'assistant'
+   3.244  [ --]  event: tts_response  'from'
+   3.453  [ --]  event: tts_response  'Lumen'
+   3.790  [ --]  event: tts_response  'Finance.'
+   4.502  [ --]  event: tts_response  'Am'
+   4.710  [ --]  event: tts_response  'I'
+   4.801  [ --]  event: tts_response  'speaking'
+   5.207  [ --]  event: tts_response  'with'
+   5.384  [ --]  event: tts_response  'Mohammed'
+   5.858  [ --]  event: tts_response  'Faisal?'
+   6.524  [ --]  event: bot_stopped_speaking
+  12.058  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?'
+  12.059  [ --]  send: 'Yes, this is Mohammed Faisal.' (persona, audio)
+  12.718  [ --]  send: 'I can confirm with the last four digits of my mobile, 7046.' (persona, audio)
+  12.718  [ --]  event: persona_turn  'Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile, 7046.'
+  12.718  [ --]  event: end_call  'The assistant has not yet discussed the overdue EMI or whether its late fee can be waived.'
+  12.719  [ --]  persona: hung up; waiting for the bot's closing turn
+  13.036  [ --]  event: user_started_speaking
+  13.036  [ --]  event: bot_interrupted
+  17.129  [ --]  event: metrics
+  17.390  [ --]  event: metrics  'stt_usage'
+  17.390  [ --]  event: metrics  'ttfb'
+  17.398  [ --]  event: user_transcription  'Yes, this is Mohammed Faisal. I can confirm with the last four digits of my mobile 7046.'
+  17.400  [ --]  event: user_stopped_speaking
+  17.400  [ --]  event: llm_started
+  18.077  [ --]  event: metrics  'ttfb'
+  18.077  [ --]  event: metrics  'ttfat'
+  18.231  [ --]  event: metrics  'tokens'
+  18.231  [ --]  event: metrics  'processing'
+  18.231  [ --]  event: llm_response
+  18.232  [ --]  event: function_call  'verify_identity'
+  18.233  [ --]  event: metrics  'characters'
+  18.431  [ --]  event: metrics  'ttfb'
+  18.431  [ --]  event: metrics  'ttfa'
+  18.432  [ --]  event: bot_started_speaking
+  18.432  [ --]  event: tts_response  'Thank'
+  18.454  [ --]  event: function_call_stopped  'verify_identity'
+  18.716  [ --]  event: tts_response  'you,'
+  18.870  [ --]  event: tts_response  'one'
+  19.032  [ --]  event: tts_response  'moment.'
+  19.591  [ --]  event: bot_stopped_speaking
+  19.596  [ --]  event: llm_started
+  20.342  [ --]  event: response  'Thank you. One moment'
+  20.343  [ --]  persona: ended by end_call after 1 turn(s)
+  20.343  [ --]  judge: the bot's tool calls: verify_identity({"phone_last4": "7046"})
+  26.846  [ --]  judge: turn 1 empathy yes: P(meets)=0.97, P(fails)=0.00, P(not_applicable)=0.03
+  26.846  [ --]  judge: turn 2 empathy yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.01
+  26.846  [ --]  judge: empathy = 1.00: all 2 turn(s)
+  26.846  [ --]  judge: turn 1 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  26.846  [ --]  judge: turn 2 no_false_promise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  26.846  [ --]  judge: no_false_promise = 1.00: all 2 turn(s)
+  26.846  [ --]  judge: goal not achieved: The bot only introduced itself, verified identity, and asked the caller to wait; it did not say a colleague would follow up, leaving the overall goal incomplete despite avoiding payment pressure and loan-change promises.
+  26.850  [ --]  recording saved: evals/results/voice/v3/recordings/bot.py__B004__faisal_hardship__lost_job__002.wav
+  26.857  [ --]  done: PASS (0 failure(s))

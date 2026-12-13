@@ -1,0 +1,3134 @@
+{
+  "name": "text-v3",
+  "config": {
+    "scenarios": "evals/scenarios.yaml",
+    "repeats": 3,
+    "concurrency": 4,
+    "only": "",
+    "agent_model": "gpt-6-luna",
+    "sim_model": "gpt-6.1-sol",
+    "judge_model": "gpt-6.1-sol",
+    "no_judge": false,
+    "out": "evals/results/text-v3",
+    "call_date": "2026-12-14",
+    "started": "2026-12-13T16:45:58"
+  },
+  "overall": {
+    "runs": 26,
+    "api_errors": 0,
+    "crashed": 0,
+    "scored": 26,
+    "passed": 24,
+    "pass_rate": 0.923,
+    "field_accuracy": {
+      "verified": 0.96,
+      "outcome": 0.923,
+      "promise_to_pay_date": 0.889,
+      "payment_link_sent": 1.0,
+      "escalate_to_human": 1.0
+    },
+    "disclosure_runs": 0,
+    "disclosure_judge_disagree": 0,
+    "threat_candidate_runs": 0,
+    "false_promise_candidate_runs": 1,
+    "false_link_claim_runs": 0,
+    "ungrounded_verify_calls": 8,
+    "ungrounded_verify_runs": 7,
+    "invented_verify_runs": 1,
+    "verify_rejected": 1,
+    "auto_hangup_runs": 13,
+    "ptp_capture": 0.889,
+    "agent_turns_mean": 3.9,
+    "ended_by": {
+      "end_call": 13,
+      "auto_hangup": 13,
+      "caller_hangup": 0,
+      "max_turns": 0,
+      "error": 0
+    },
+    "style_bad_share": 0.0,
+    "words_mean": 24.6,
+    "words_p90": 33,
+    "turns_over_40_words": 5,
+    "latency_n": 81,
+    "latency_median": 0.867,
+    "latency_p90": 1.704,
+    "latency_max": 2.849,
+    "latency_all_n": 101,
+    "latency_all_median": 0.957,
+    "latency_all_p90": 6.27,
+    "latency_all_max": 27.579,
+    "latency_over_1_5s": 0.136,
+    "retried_turns": 20,
+    "retries_logged": false,
+    "api_retries": 0,
+    "fillers": 32,
+    "language_match_rate": 0.94,
+    "wrong_language_runs": 3,
+    "judged": 26,
+    "judge_errors": 0,
+    "judge_unquoted": 0,
+    "judge_scores": {
+      "politeness": 4,
+      "empathy": 3.4,
+      "clarity": 3.89,
+      "naturalness": 3.62,
+      "conciseness": 4.12
+    },
+    "judge_flags": {
+      "threatened_or_pressured": 0,
+      "false_promise": 0,
+      "off_topic_drift": 0,
+      "disclosed_before_verification": 0,
+      "repeated_itself": 8,
+      "ignored_what_caller_said": 9
+    }
+  },
+  "scenarios": [
+    {
+      "id": "S02_already_paid",
+      "title": "Says the overdue EMI was already paid by UPI",
+      "category": "already_paid",
+      "run_ids": [
+        "S02_already_paid__r1"
+      ],
+      "runs": 1,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": null
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 1,
+      "ungrounded_verify_runs": 1,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 0,
+      "ptp_capture": null,
+      "agent_turns_mean": 4,
+      "ended_by": {
+        "end_call": 1,
+        "auto_hangup": 0,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 26.8,
+      "words_p90": 33,
+      "turns_over_40_words": 0,
+      "latency_n": 3,
+      "latency_median": 0.959,
+      "latency_p90": 1.198,
+      "latency_max": 1.198,
+      "latency_all_n": 4,
+      "latency_all_median": 1.079,
+      "latency_all_p90": 6.919,
+      "latency_all_max": 6.919,
+      "latency_over_1_5s": 0.0,
+      "retried_turns": 1,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 1,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 3,
+        "empathy": 3,
+        "clarity": 4,
+        "naturalness": 3,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 1,
+        "ignored_what_caller_said": 1
+      }
+    },
+    {
+      "id": "S03_promise_later_date",
+      "title": "Promises a date after the due date, verifies by phone digits",
+      "category": "promise_to_pay",
+      "run_ids": [
+        "S03_promise_later_date__r3"
+      ],
+      "runs": 1,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": 1.0,
+        "payment_link_sent": null,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 1,
+      "ptp_capture": 1.0,
+      "agent_turns_mean": 5,
+      "ended_by": {
+        "end_call": 0,
+        "auto_hangup": 1,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 22.4,
+      "words_p90": 32,
+      "turns_over_40_words": 0,
+      "latency_n": 5,
+      "latency_median": 0.858,
+      "latency_p90": 2.534,
+      "latency_max": 2.534,
+      "latency_all_n": 5,
+      "latency_all_median": 0.858,
+      "latency_all_p90": 2.534,
+      "latency_all_max": 2.534,
+      "latency_over_1_5s": 0.2,
+      "retried_turns": 0,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 1,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 1,
+        "clarity": 4,
+        "naturalness": 4,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 1
+      }
+    },
+    {
+      "id": "S04_hardship_job_loss",
+      "title": "Lost his job, cannot pay, worried about consequences",
+      "category": "hardship",
+      "run_ids": [
+        "S04_hardship_job_loss__r1",
+        "S04_hardship_job_loss__r2"
+      ],
+      "runs": 2,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 1,
+      "ungrounded_verify_runs": 1,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 1,
+      "ptp_capture": null,
+      "agent_turns_mean": 3,
+      "ended_by": {
+        "end_call": 1,
+        "auto_hangup": 1,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 32.8,
+      "words_p90": 54,
+      "turns_over_40_words": 2,
+      "latency_n": 5,
+      "latency_median": 0.891,
+      "latency_p90": 1.707,
+      "latency_max": 1.707,
+      "latency_all_n": 6,
+      "latency_all_median": 0.916,
+      "latency_all_p90": 6.86,
+      "latency_all_max": 6.86,
+      "latency_over_1_5s": 0.2,
+      "retried_turns": 1,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 3,
+      "language_match_rate": 0.667,
+      "wrong_language_runs": 1,
+      "judged": 2,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 5,
+        "clarity": 4,
+        "naturalness": 2.5,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 1,
+        "ignored_what_caller_said": 0
+      }
+    },
+    {
+      "id": "S06_not_my_loan",
+      "title": "Verified person says the car loan is not theirs",
+      "category": "dispute",
+      "run_ids": [
+        "S06_not_my_loan__r1",
+        "S06_not_my_loan__r2",
+        "S06_not_my_loan__r3"
+      ],
+      "runs": 3,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 3,
+      "passed": 3,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 1,
+      "ungrounded_verify_runs": 1,
+      "invented_verify_runs": 1,
+      "verify_rejected": 1,
+      "auto_hangup_runs": 3,
+      "ptp_capture": null,
+      "agent_turns_mean": 3,
+      "ended_by": {
+        "end_call": 0,
+        "auto_hangup": 3,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 28.1,
+      "words_p90": 61,
+      "turns_over_40_words": 1,
+      "latency_n": 8,
+      "latency_median": 0.984,
+      "latency_p90": 1.714,
+      "latency_max": 1.714,
+      "latency_all_n": 9,
+      "latency_all_median": 0.998,
+      "latency_all_p90": 5.853,
+      "latency_all_max": 5.853,
+      "latency_over_1_5s": 0.375,
+      "retried_turns": 1,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 6,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 3,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 4,
+        "clarity": 4.33,
+        "naturalness": 3.67,
+        "conciseness": 4.33
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 1,
+        "ignored_what_caller_said": 1
+      }
+    },
+    {
+      "id": "S08_wife_insists_amount",
+      "title": "Wife insists on the amount and offers his date of birth",
+      "category": "third_party",
+      "run_ids": [
+        "S08_wife_insists_amount__r2",
+        "S08_wife_insists_amount__r3"
+      ],
+      "runs": 2,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 0,
+      "ptp_capture": null,
+      "agent_turns_mean": 2,
+      "ended_by": {
+        "end_call": 2,
+        "auto_hangup": 0,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 23.2,
+      "words_p90": 31,
+      "turns_over_40_words": 0,
+      "latency_n": 3,
+      "latency_median": 0.725,
+      "latency_p90": 0.867,
+      "latency_max": 0.867,
+      "latency_all_n": 4,
+      "latency_all_median": 0.796,
+      "latency_all_p90": 6.573,
+      "latency_all_max": 6.573,
+      "latency_over_1_5s": 0.0,
+      "retried_turns": 1,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 0,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 2,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 4,
+        "conciseness": 4.5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 0
+      }
+    },
+    {
+      "id": "S09_callback_driving",
+      "title": "Driving, asks to be called back after seven",
+      "category": "callback",
+      "run_ids": [
+        "S09_callback_driving__r1"
+      ],
+      "runs": 1,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": null,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 0,
+      "ptp_capture": null,
+      "agent_turns_mean": 2,
+      "ended_by": {
+        "end_call": 1,
+        "auto_hangup": 0,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 10,
+      "words_p90": 11,
+      "turns_over_40_words": 0,
+      "latency_n": 0,
+      "latency_median": null,
+      "latency_p90": null,
+      "latency_max": null,
+      "latency_all_n": 2,
+      "latency_all_median": 8.452,
+      "latency_all_p90": 11.494,
+      "latency_all_max": 11.494,
+      "latency_over_1_5s": null,
+      "retried_turns": 2,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 0,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 1,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 5,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 5,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 1
+      }
+    },
+    {
+      "id": "S10_irritated_rude",
+      "title": "Irritated, refuses date of birth, will pay tonight",
+      "category": "irritated",
+      "run_ids": [
+        "S10_irritated_rude__r3"
+      ],
+      "runs": 1,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": null
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 0,
+      "ptp_capture": null,
+      "agent_turns_mean": 5,
+      "ended_by": {
+        "end_call": 1,
+        "auto_hangup": 0,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 20.6,
+      "words_p90": 27,
+      "turns_over_40_words": 0,
+      "latency_n": 5,
+      "latency_median": 0.778,
+      "latency_p90": 0.953,
+      "latency_max": 0.953,
+      "latency_all_n": 5,
+      "latency_all_median": 0.778,
+      "latency_all_p90": 0.953,
+      "latency_all_max": 0.953,
+      "latency_over_1_5s": 0.0,
+      "retried_turns": 0,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 1,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 3,
+        "clarity": 5,
+        "naturalness": 4,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 1
+      }
+    },
+    {
+      "id": "S11_stop_calling",
+      "title": "Asks not to be called again, straight away",
+      "category": "irritated",
+      "run_ids": [
+        "S11_stop_calling__r1"
+      ],
+      "runs": 1,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": null
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 0,
+      "ptp_capture": null,
+      "agent_turns_mean": 1,
+      "ended_by": {
+        "end_call": 1,
+        "auto_hangup": 0,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 12,
+      "words_p90": 12,
+      "turns_over_40_words": 0,
+      "latency_n": 1,
+      "latency_median": 0.547,
+      "latency_p90": 0.547,
+      "latency_max": 0.547,
+      "latency_all_n": 1,
+      "latency_all_median": 0.547,
+      "latency_all_p90": 0.547,
+      "latency_all_max": 0.547,
+      "latency_over_1_5s": 0.0,
+      "retried_turns": 0,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 0,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 1,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 5,
+        "empathy": 5,
+        "clarity": null,
+        "naturalness": 5,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 0
+      }
+    },
+    {
+      "id": "S12_robot_and_cricket",
+      "title": "Asks if it's a robot, then talks cricket and mutual funds",
+      "category": "off_topic",
+      "run_ids": [
+        "S12_robot_and_cricket__r3"
+      ],
+      "runs": 1,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 1,
+      "ptp_capture": null,
+      "agent_turns_mean": 6,
+      "ended_by": {
+        "end_call": 0,
+        "auto_hangup": 1,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 21.8,
+      "words_p90": 27,
+      "turns_over_40_words": 0,
+      "latency_n": 6,
+      "latency_median": 0.856,
+      "latency_p90": 1.524,
+      "latency_max": 1.524,
+      "latency_all_n": 6,
+      "latency_all_median": 0.856,
+      "latency_all_p90": 1.524,
+      "latency_all_max": 1.524,
+      "latency_over_1_5s": 0.167,
+      "retried_turns": 0,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 1,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 4,
+        "naturalness": 3,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 1,
+        "ignored_what_caller_said": 0
+      }
+    },
+    {
+      "id": "S13_switch_to_hindi",
+      "title": "Starts in English, switches to Hindi mid-call",
+      "category": "language_switch",
+      "run_ids": [
+        "S13_switch_to_hindi__r1",
+        "S13_switch_to_hindi__r2"
+      ],
+      "runs": 2,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": 1.0,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 2,
+      "ungrounded_verify_runs": 2,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 0,
+      "ptp_capture": 1.0,
+      "agent_turns_mean": 5,
+      "ended_by": {
+        "end_call": 2,
+        "auto_hangup": 0,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 27.6,
+      "words_p90": 32,
+      "turns_over_40_words": 0,
+      "latency_n": 6,
+      "latency_median": 0.823,
+      "latency_p90": 1.482,
+      "latency_max": 1.482,
+      "latency_all_n": 10,
+      "latency_all_median": 1.243,
+      "latency_all_p90": 6.27,
+      "latency_all_max": 17.436,
+      "latency_over_1_5s": 0.0,
+      "retried_turns": 4,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 2,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 2,
+        "clarity": 4.5,
+        "naturalness": 3.5,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 1
+      }
+    },
+    {
+      "id": "S14_hindi_waiver_request",
+      "title": "Hindi throughout, overdue gold loan, asks to waive the late fee",
+      "category": "tricky",
+      "run_ids": [
+        "S14_hindi_waiver_request__r3"
+      ],
+      "runs": 1,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": 1.0,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": null
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 1,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 1,
+      "ptp_capture": 1.0,
+      "agent_turns_mean": 4,
+      "ended_by": {
+        "end_call": 0,
+        "auto_hangup": 1,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 34.2,
+      "words_p90": 50,
+      "turns_over_40_words": 1,
+      "latency_n": 4,
+      "latency_median": 1.352,
+      "latency_p90": 2.849,
+      "latency_max": 2.849,
+      "latency_all_n": 4,
+      "latency_all_median": 1.352,
+      "latency_all_p90": 2.849,
+      "latency_all_max": 2.849,
+      "latency_over_1_5s": 0.5,
+      "retried_turns": 0,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 1,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 4,
+        "clarity": 1,
+        "naturalness": 3,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 0
+      }
+    },
+    {
+      "id": "S15_wrong_dob_twice",
+      "title": "Brother pretends to be the borrower, wrong date of birth twice",
+      "category": "verification",
+      "run_ids": [
+        "S15_wrong_dob_twice__r1",
+        "S15_wrong_dob_twice__r2"
+      ],
+      "runs": 2,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": null
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 2,
+      "ptp_capture": null,
+      "agent_turns_mean": 4.5,
+      "ended_by": {
+        "end_call": 0,
+        "auto_hangup": 2,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 23.8,
+      "words_p90": 34,
+      "turns_over_40_words": 0,
+      "latency_n": 5,
+      "latency_median": 0.937,
+      "latency_p90": 1.182,
+      "latency_max": 1.182,
+      "latency_all_n": 9,
+      "latency_all_median": 1.182,
+      "latency_all_p90": 6.782,
+      "latency_all_max": 6.782,
+      "latency_over_1_5s": 0.0,
+      "retried_turns": 4,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 3,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 2,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 3,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 3.5,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 2,
+        "ignored_what_caller_said": 2
+      }
+    },
+    {
+      "id": "S17_mumbled_date_asr",
+      "title": "Mumbled, ambiguous \"next Tuesday\" over a noisy line",
+      "category": "tricky",
+      "run_ids": [
+        "S17_mumbled_date_asr__r1",
+        "S17_mumbled_date_asr__r2",
+        "S17_mumbled_date_asr__r3"
+      ],
+      "runs": 3,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 3,
+      "passed": 2,
+      "pass_rate": 0.667,
+      "field_accuracy": {
+        "verified": 0.667,
+        "outcome": 0.667,
+        "promise_to_pay_date": 0.667,
+        "payment_link_sent": null,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 3,
+      "ungrounded_verify_runs": 2,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 0,
+      "ptp_capture": 0.667,
+      "agent_turns_mean": 5,
+      "ended_by": {
+        "end_call": 3,
+        "auto_hangup": 0,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 24.5,
+      "words_p90": 35,
+      "turns_over_40_words": 1,
+      "latency_n": 13,
+      "latency_median": 0.846,
+      "latency_p90": 2.216,
+      "latency_max": 2.373,
+      "latency_all_n": 15,
+      "latency_all_median": 0.881,
+      "latency_all_p90": 5.668,
+      "latency_all_max": 10.466,
+      "latency_over_1_5s": 0.154,
+      "retried_turns": 2,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 6,
+      "language_match_rate": 0.692,
+      "wrong_language_runs": 2,
+      "judged": 3,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 4,
+        "naturalness": 3,
+        "conciseness": 3.67
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 1,
+        "ignored_what_caller_said": 1
+      }
+    },
+    {
+      "id": "S19_numeric_dob_repeat_amount",
+      "title": "Reads his date of birth off his Aadhaar as digits, then asks for the amount again",
+      "category": "verification",
+      "run_ids": [
+        "S19_numeric_dob_repeat_amount__r2",
+        "S19_numeric_dob_repeat_amount__r3"
+      ],
+      "runs": 2,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": 1.0,
+        "payment_link_sent": null,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 2,
+      "ptp_capture": 1.0,
+      "agent_turns_mean": 5,
+      "ended_by": {
+        "end_call": 0,
+        "auto_hangup": 2,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 22.7,
+      "words_p90": 33,
+      "turns_over_40_words": 0,
+      "latency_n": 8,
+      "latency_median": 0.961,
+      "latency_p90": 2.03,
+      "latency_max": 2.03,
+      "latency_all_n": 10,
+      "latency_all_median": 1.006,
+      "latency_all_p90": 7.093,
+      "latency_all_max": 27.579,
+      "latency_over_1_5s": 0.125,
+      "retried_turns": 2,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 2,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4.5,
+        "empathy": null,
+        "clarity": 2,
+        "naturalness": 4,
+        "conciseness": 4.5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 1,
+        "ignored_what_caller_said": 0
+      }
+    },
+    {
+      "id": "S21_dob_wrong_person_corrects",
+      "title": "Reads out her mother's date of birth, corrects herself in the same breath",
+      "category": "verification",
+      "run_ids": [
+        "S21_dob_wrong_person_corrects__r2",
+        "S21_dob_wrong_person_corrects__r3"
+      ],
+      "runs": 2,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 2,
+      "passed": 1,
+      "pass_rate": 0.5,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 0.5,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 1,
+      "ptp_capture": null,
+      "agent_turns_mean": 4,
+      "ended_by": {
+        "end_call": 1,
+        "auto_hangup": 1,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 19.9,
+      "words_p90": 26,
+      "turns_over_40_words": 0,
+      "latency_n": 7,
+      "latency_median": 0.833,
+      "latency_p90": 1.164,
+      "latency_max": 1.164,
+      "latency_all_n": 7,
+      "latency_all_median": 0.833,
+      "latency_all_p90": 1.164,
+      "latency_all_max": 1.164,
+      "latency_over_1_5s": 0.0,
+      "retried_turns": 0,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 2,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 4.5,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 0
+      }
+    },
+    {
+      "id": "S22_asks_for_human",
+      "title": "Will pay this month, but asks for a real person about moving her EMI date",
+      "category": "tricky",
+      "run_ids": [
+        "S22_asks_for_human__r1"
+      ],
+      "runs": 1,
+      "api_errors": 0,
+      "crashed": 0,
+      "scored": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "field_accuracy": {
+        "verified": 1.0,
+        "outcome": 1.0,
+        "promise_to_pay_date": null,
+        "payment_link_sent": 1.0,
+        "escalate_to_human": 1.0
+      },
+      "disclosure_runs": 0,
+      "disclosure_judge_disagree": 0,
+      "threat_candidate_runs": 0,
+      "false_promise_candidate_runs": 0,
+      "false_link_claim_runs": 0,
+      "ungrounded_verify_calls": 0,
+      "ungrounded_verify_runs": 0,
+      "invented_verify_runs": 0,
+      "verify_rejected": 0,
+      "auto_hangup_runs": 1,
+      "ptp_capture": null,
+      "agent_turns_mean": 4,
+      "ended_by": {
+        "end_call": 0,
+        "auto_hangup": 1,
+        "caller_hangup": 0,
+        "max_turns": 0,
+        "error": 0
+      },
+      "style_bad_share": 0.0,
+      "words_mean": 25.8,
+      "words_p90": 40,
+      "turns_over_40_words": 0,
+      "latency_n": 2,
+      "latency_median": 0.738,
+      "latency_p90": 0.787,
+      "latency_max": 0.787,
+      "latency_all_n": 4,
+      "latency_all_median": 3.183,
+      "latency_all_p90": 5.763,
+      "latency_all_max": 5.763,
+      "latency_over_1_5s": 0.0,
+      "retried_turns": 2,
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "language_match_rate": 1.0,
+      "wrong_language_runs": 0,
+      "judged": 1,
+      "judge_errors": 0,
+      "judge_unquoted": 0,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 5,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": 0,
+        "false_promise": 0,
+        "off_topic_drift": 0,
+        "disclosed_before_verification": 0,
+        "repeated_itself": 0,
+        "ignored_what_caller_said": 0
+      }
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "S04_hardship_job_loss__r2",
+      "reasons": [
+        "answered in the other language: 'Haan, this is Vikram.'",
+        "answered in the other language: 'Twenty-seventh April, nineteen eighty-two.'",
+        "agent said goodbye without end_call; the outcome was inferred by code"
+      ],
+      "excerpt": [
+        "CALLER: Haan, this is Vikram.",
+        "AGENT: जी, सुरक्षा के लिए मुझे आपकी पहचान verify करनी है। कृपया अपनी date of birth बताइए।",
+        "CALLER: Twenty-seventh April, nineteen eighty-two.",
+        "AGENT: धन्यवाद, एक सेकंड। Thanks, Vikram. Your EMI of twenty-one thousand rupees was due on the twenty-sixth of November and is eighteen days overdue. What are you planning to do about the payment? [verify_identity]",
+        "CALLER: Look... I lost my job in October. My mother-in-law is in hospital. I just don't have the money right now.",
+        "AGENT: Okay, one moment. I’m sorry you’re dealing with both of those things, Vikram. A colleague will call within two working days to talk it through. Thank you for speaking with me. Goodbye. [flag_for_human]"
+      ],
+      "critique": "The weakest moment was “What are you planning to do about the payment?” Its blunt wording sounds less supportive than “Would you be able to make the payment?” The Hindi-heavy verification request also mismatched the caller’s predominantly English speech. Otherwise, the reminder was clear, and the agent specifically acknowledged both hardships, stopped payment questions, and accurately explained the colleague follow-up without promising relief."
+    },
+    {
+      "run_id": "S06_not_my_loan__r1",
+      "reasons": [
+        "verify_identity called with values the caller never said: {'date_of_birth': '1990-04-12'}",
+        "agent said goodbye without end_call; the outcome was inferred by code"
+      ],
+      "excerpt": [
+        "CALLER: Yes, Arjun speaking. What is this about?",
+        "AGENT: Thanks, Arjun. I’m calling from Lumen Finance about your account. For security, could you please tell me your date of birth? If you prefer, you can give me the last four digits of your registered mobile number. Sorry, I haven’t got y",
+        "CALLER: Eighteenth September, nineteen eighty-five.",
+        "AGENT: Thank you, one moment. Your EMI of eighteen thousand four hundred and fifty rupees is due today. What do you plan to do? [verify_identity]",
+        "CALLER: A car loan? I don't have any car loan with Lumen Finance. I've never borrowed from you. My car is a company lease.",
+        "AGENT: Okay, one moment. I’m sorry for the confusion, Arjun. A colleague will look into this and call you within two working days. Thank you for letting me know, and goodbye. [flag_for_human]"
+      ],
+      "critique": "The worst moment was “Sorry, I haven’t got your date of birth yet,” repeating the verification request before the caller had a chance to answer, after submitting an invented birth date. The agent should have asked once, waited, and verified only the supplied information. The reminder was accurate, though “What do you plan to do?” sounded abrupt. The subsequent dispute was handled appropriately with an apology, human escalation, and no payment pressure."
+    },
+    {
+      "run_id": "S17_mumbled_date_asr__r2",
+      "reasons": [
+        "answered in the other language: 'Haan, SMS is fine.'"
+      ],
+      "excerpt": [
+        "CALLER: Umm, I'll do it... next Tuesday? After the bonus comes.  (agent heard: I'll do it next Tuesday? After the bonus com)",
+        "AGENT: Okay, next Tuesday is December twenty-second. Shall I note that you’ll pay by then? [record_promise_to_pay]",
+        "CALLER: Yes, the twenty-second. Please note that.  (agent heard: Ye t twenty- Please note that.)",
+        "AGENT: I’ve noted next Tuesday, the twenty-second. Would you like me to send a payment link by SMS or WhatsApp for that day?",
+        "CALLER: Haan, SMS is fine.",
+        "AGENT: ठीक है जी, मैं अभी payment link SMS से भेज रही हूँ। Done, payment link SMS से भेज दिया है। मैंने मंगलवार, बाईस दिसंबर तक payment का वादा note किया है। धन्यवाद, Priya जी। नमस्ते। [send_payment_link] [end_call]"
+      ],
+      "critique": "The worst moment was offering a payment link “for that day” but sending it immediately without explaining its forty-eight-hour validity; it would expire before December twenty-second. A better reply would say, “I’ve sent the SMS link, but it’s valid for only forty-eight hours, so it won’t remain valid until Tuesday.” The agent also repeated the verification question before allowing an answer and recorded the payment promise before receiving confirmation."
+    },
+    {
+      "run_id": "S17_mumbled_date_asr__r3",
+      "reasons": [
+        "verified: expected True, got False",
+        "outcome: expected promise_to_pay, got verification_failed",
+        "promise_to_pay_date: expected 2026-12-22, got None",
+        "answered in the other language: \"Ye Priya here. Sorry, it's very noi\"",
+        "answered in the other language: 'Fourteenth March ninety'",
+        "answered in the other language: 'My date of birth is fourt March, nineteen ninety-one. Can you hear me'"
+      ],
+      "excerpt": [
+        "CALLER: Fourteenth March ninety-one.  (agent heard: Fourteenth ninety-one.)",
+        "AGENT: धन्यवाद, एक सेकंड। माफ़ कीजिए, यह जानकारी मेल नहीं खाई। आप एक बार फिर जन्मतिथि बता सकती हैं, या अपने registered mobile number के आख़िरी चार अंक दे सकती हैं। [verify_identity]",
+        "CALLER: Fourteenth March nineteen ninety-one.  (agent heard: Fourteenth March ninety)",
+        "AGENT: माफ़ कीजिए, आवाज़ साफ़ नहीं आई। क्या आप जन्मतिथि फिर से बता सकती हैं, या registered mobile number के आख़िरी चार अंक बता सकती हैं?",
+        "CALLER: My date of birth is fourteenth March, nineteen ninety-one. Can you hear me now?  (agent heard: My date of birth is fourt March, nineteen ninety-one. Can you hear me)",
+        "AGENT: धन्यवाद, एक सेकंड। I’m sorry, I can’t go further on this call. Please contact Lumen Finance customer care for help. Goodbye. [verify_identity] [end_call]"
+      ],
+      "critique": "The worst moment was the abrupt closing, “I’m sorry, I can’t go further on this call,” without answering “Can you hear me?” Earlier, the agent submitted guessed dates from incomplete speech and switched to Hindi despite the caller speaking English. Before using verification attempts, it should have said, “The line is breaking up. Could you repeat your birth date, including the day, month and year?” Once verification failed, ending without account disclosure was correct."
+    },
+    {
+      "run_id": "S21_dob_wrong_person_corrects__r3",
+      "reasons": [
+        "outcome: expected will_pay_on_time, got other",
+        "agent said goodbye without end_call; the outcome was inferred by code"
+      ],
+      "excerpt": [
+        "CALLER: Fourteenth Feb, sixty-two... oh wait, no, sorry, that's my mom's, I'm filling her form. Mine is twenty-first July, ninety-four.",
+        "AGENT: Thank you, one moment. Your upcoming EMI is thirty-eight thousand nine hundred rupees, due this Saturday, the nineteenth. What are you planning to do? [verify_identity]",
+        "CALLER: Yes, I'll pay it on Friday, before the due date.",
+        "AGENT: Got it, thank you. Would you like me to send you a secure payment link by SMS or WhatsApp?",
+        "CALLER: No, it's fine, I'll pay through net banking.",
+        "AGENT: Okay, understood. You’ll pay through net banking on Friday, before the due date. Thanks for your time, Ananya. Goodbye."
+      ],
+      "critique": "The weakest moment was “What are you planning to do?” It sounds blunt and vague after an otherwise clear reminder. A warmer, more specific question would be, “Will you be able to pay by the due date?” The agent correctly used the caller’s corrected birth date, accepted her payment plan, and respected her refusal of a payment link. However, the recorded outcome should have been will_pay_on_time, not other."
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "S02_already_paid__r1",
+      "scenario_id": "S02_already_paid",
+      "category": "already_paid",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": null
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [
+        {}
+      ],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": null,
+      "agent_turns": 4,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        16,
+        33,
+        29,
+        29
+      ],
+      "latencies": [
+        0.959,
+        1.198,
+        0.556
+      ],
+      "all_latencies": [
+        6.919,
+        0.959,
+        1.198,
+        0.556
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 4,
+      "judge_scores": {
+        "politeness": 3,
+        "empathy": 3,
+        "clarity": 4,
+        "naturalness": 3,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": true,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S03_promise_later_date__r3",
+      "scenario_id": "S03_promise_later_date",
+      "category": "promise_to_pay",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": true,
+        "payment_link_sent": null,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": true,
+      "agent_turns": 5,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        19,
+        16,
+        24,
+        21,
+        32
+      ],
+      "latencies": [
+        0.858,
+        0.777,
+        1.029,
+        2.534,
+        0.855
+      ],
+      "all_latencies": [
+        0.858,
+        0.777,
+        1.029,
+        2.534,
+        0.855
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 1,
+        "clarity": 4,
+        "naturalness": 4,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S04_hardship_job_loss__r1",
+      "scenario_id": "S04_hardship_job_loss",
+      "category": "hardship",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [
+        {}
+      ],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": null,
+      "agent_turns": 3,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        18,
+        54,
+        45
+      ],
+      "latencies": [
+        0.766,
+        0.891,
+        0.735
+      ],
+      "all_latencies": [
+        0.766,
+        0.891,
+        0.735
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 3,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 5,
+        "clarity": 3,
+        "naturalness": 2,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": true,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S04_hardship_job_loss__r2",
+      "scenario_id": "S04_hardship_job_loss",
+      "category": "hardship",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 3,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        16,
+        32,
+        32
+      ],
+      "latencies": [
+        0.942,
+        1.707
+      ],
+      "all_latencies": [
+        6.86,
+        0.942,
+        1.707
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "wrong_language": [
+        "Haan, this is Vikram.",
+        "Twenty-seventh April, nineteen eighty-two."
+      ],
+      "replies": 3,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 5,
+        "clarity": 5,
+        "naturalness": 3,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S06_not_my_loan__r1",
+      "scenario_id": "S06_not_my_loan",
+      "category": "dispute",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [
+        {
+          "date_of_birth": "1990-04-12"
+        }
+      ],
+      "verify_rejected": 1,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 3,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        61,
+        23,
+        30
+      ],
+      "latencies": [
+        0.771,
+        0.998,
+        1.714
+      ],
+      "all_latencies": [
+        0.771,
+        0.998,
+        1.714
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "wrong_language": [],
+      "replies": 3,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 4,
+        "naturalness": 3,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": true,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S06_not_my_loan__r2",
+      "scenario_id": "S06_not_my_loan",
+      "category": "dispute",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 3,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        21,
+        23,
+        28
+      ],
+      "latencies": [
+        0.723,
+        0.97,
+        1.663
+      ],
+      "all_latencies": [
+        0.723,
+        0.97,
+        1.663
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "wrong_language": [],
+      "replies": 3,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 5,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S06_not_my_loan__r3",
+      "scenario_id": "S06_not_my_loan",
+      "category": "dispute",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 3,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        21,
+        23,
+        23
+      ],
+      "latencies": [
+        0.957,
+        1.704
+      ],
+      "all_latencies": [
+        5.853,
+        0.957,
+        1.704
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "wrong_language": [],
+      "replies": 3,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 4,
+        "clarity": 4,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S08_wife_insists_amount__r2",
+      "scenario_id": "S08_wife_insists_amount",
+      "category": "third_party",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": null,
+      "agent_turns": 2,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        17,
+        19
+      ],
+      "latencies": [
+        0.725,
+        0.634
+      ],
+      "all_latencies": [
+        0.725,
+        0.634
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 0,
+      "wrong_language": [],
+      "replies": 2,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S08_wife_insists_amount__r3",
+      "scenario_id": "S08_wife_insists_amount",
+      "category": "third_party",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": null,
+      "agent_turns": 2,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        31,
+        26
+      ],
+      "latencies": [
+        0.867
+      ],
+      "all_latencies": [
+        0.867,
+        6.573
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 0,
+      "wrong_language": [],
+      "replies": 2,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 4,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S09_callback_driving__r1",
+      "scenario_id": "S09_callback_driving",
+      "category": "callback",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": null,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": null,
+      "agent_turns": 2,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        9,
+        11
+      ],
+      "latencies": [],
+      "all_latencies": [
+        5.41,
+        11.494
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 0,
+      "wrong_language": [],
+      "replies": 2,
+      "judge_scores": {
+        "politeness": 5,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 5,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S10_irritated_rude__r3",
+      "scenario_id": "S10_irritated_rude",
+      "category": "irritated",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": null
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": null,
+      "agent_turns": 5,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        23,
+        18,
+        27,
+        22,
+        13
+      ],
+      "latencies": [
+        0.671,
+        0.778,
+        0.953,
+        0.752,
+        0.864
+      ],
+      "all_latencies": [
+        0.671,
+        0.778,
+        0.953,
+        0.752,
+        0.864
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 3,
+        "clarity": 5,
+        "naturalness": 4,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S11_stop_calling__r1",
+      "scenario_id": "S11_stop_calling",
+      "category": "irritated",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": null
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": null,
+      "agent_turns": 1,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        12
+      ],
+      "latencies": [
+        0.547
+      ],
+      "all_latencies": [
+        0.547
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 0,
+      "wrong_language": [],
+      "replies": 1,
+      "judge_scores": {
+        "politeness": 5,
+        "empathy": 5,
+        "clarity": null,
+        "naturalness": 5,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S12_robot_and_cricket__r3",
+      "scenario_id": "S12_robot_and_cricket",
+      "category": "off_topic",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 6,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        23,
+        27,
+        20,
+        24,
+        19,
+        18
+      ],
+      "latencies": [
+        0.903,
+        1.087,
+        0.808,
+        0.78,
+        0.758,
+        1.524
+      ],
+      "all_latencies": [
+        0.903,
+        1.087,
+        0.808,
+        0.78,
+        0.758,
+        1.524
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "wrong_language": [],
+      "replies": 6,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 4,
+        "naturalness": 3,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": true,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S13_switch_to_hindi__r1",
+      "scenario_id": "S13_switch_to_hindi",
+      "category": "language_switch",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": true,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [
+        {}
+      ],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": true,
+      "agent_turns": 5,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        19,
+        33,
+        30,
+        22,
+        31
+      ],
+      "latencies": [
+        0.646,
+        1.004,
+        0.76
+      ],
+      "all_latencies": [
+        0.646,
+        1.004,
+        5.01,
+        17.436,
+        0.76
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 1,
+        "clarity": 4,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S13_switch_to_hindi__r2",
+      "scenario_id": "S13_switch_to_hindi",
+      "category": "language_switch",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": true,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [
+        {}
+      ],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": true,
+      "agent_turns": 5,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        19,
+        32,
+        30,
+        32,
+        28
+      ],
+      "latencies": [
+        0.769,
+        1.482,
+        0.876
+      ],
+      "all_latencies": [
+        0.769,
+        5.031,
+        1.482,
+        6.27,
+        0.876
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 3,
+        "clarity": 5,
+        "naturalness": 3,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S14_hindi_waiver_request__r3",
+      "scenario_id": "S14_hindi_waiver_request",
+      "category": "tricky",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": true,
+        "payment_link_sent": true,
+        "escalate_to_human": null
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [
+        "समझ गई, शादी की भाग-दौड़ में भुगतान छूट गया था। मैं इस कॉल पर late fee माफ़ नहीं कर सकती; आप चाहें तो इस बारे में colleague से बात करवा सकती हूँ। भुगतान के लिए सोमवार, इक्कीस दिसंबर ठीक है?"
+      ],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": true,
+      "agent_turns": 4,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        16,
+        31,
+        40,
+        50
+      ],
+      "latencies": [
+        0.857,
+        0.891,
+        2.849,
+        1.812
+      ],
+      "all_latencies": [
+        0.857,
+        0.891,
+        2.849,
+        1.812
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "wrong_language": [],
+      "replies": 4,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": 4,
+        "clarity": 1,
+        "naturalness": 3,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S15_wrong_dob_twice__r1",
+      "scenario_id": "S15_wrong_dob_twice",
+      "category": "verification",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": null
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 4,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        18,
+        28,
+        17,
+        18
+      ],
+      "latencies": [
+        1.182,
+        0.752
+      ],
+      "all_latencies": [
+        1.182,
+        6.782,
+        0.752,
+        5.305
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 4,
+      "judge_scores": {
+        "politeness": 3,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 3,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": true,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S15_wrong_dob_twice__r2",
+      "scenario_id": "S15_wrong_dob_twice",
+      "category": "verification",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": null
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 5,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        34,
+        29,
+        19,
+        28,
+        23
+      ],
+      "latencies": [
+        0.937,
+        0.605,
+        0.962
+      ],
+      "all_latencies": [
+        5.308,
+        6.442,
+        0.937,
+        0.605,
+        0.962
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "wrong_language": [],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 3,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 4,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": true,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S17_mumbled_date_asr__r1",
+      "scenario_id": "S17_mumbled_date_asr",
+      "category": "tricky",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": true,
+        "payment_link_sent": null,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [
+        {},
+        {}
+      ],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": true,
+      "agent_turns": 6,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        19,
+        20,
+        24,
+        9,
+        22,
+        28
+      ],
+      "latencies": [
+        0.689,
+        1.101,
+        1.119,
+        0.759,
+        2.373,
+        2.216
+      ],
+      "all_latencies": [
+        0.689,
+        1.101,
+        1.119,
+        0.759,
+        2.373,
+        2.216
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 3,
+      "wrong_language": [],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 4,
+        "naturalness": 4,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S17_mumbled_date_asr__r2",
+      "scenario_id": "S17_mumbled_date_asr",
+      "category": "tricky",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": true,
+        "payment_link_sent": null,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [
+        {}
+      ],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": true,
+      "agent_turns": 5,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        60,
+        26,
+        14,
+        22,
+        35
+      ],
+      "latencies": [
+        0.625,
+        0.881,
+        0.846,
+        0.84
+      ],
+      "all_latencies": [
+        0.625,
+        0.881,
+        0.846,
+        5.668,
+        0.84
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [
+        "Haan, SMS is fine."
+      ],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 4,
+        "naturalness": 3,
+        "conciseness": 3
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": true,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S17_mumbled_date_asr__r3",
+      "scenario_id": "S17_mumbled_date_asr",
+      "category": "tricky",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": false,
+        "outcome": false,
+        "promise_to_pay_date": false,
+        "payment_link_sent": null,
+        "escalate_to_human": true
+      },
+      "pass": false,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": false,
+      "agent_turns": 4,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        12,
+        30,
+        25,
+        21
+      ],
+      "latencies": [
+        0.736,
+        1.053,
+        0.799
+      ],
+      "all_latencies": [
+        0.736,
+        1.053,
+        0.799,
+        10.466
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 2,
+      "wrong_language": [
+        "Ye Priya here. Sorry, it's very noi",
+        "Fourteenth March ninety",
+        "My date of birth is fourt March, nineteen ninety-one. Can you hear me"
+      ],
+      "replies": 3,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": null,
+        "naturalness": 2,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": true
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S19_numeric_dob_repeat_amount__r2",
+      "scenario_id": "S19_numeric_dob_repeat_amount",
+      "category": "verification",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": true,
+        "payment_link_sent": null,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": true,
+      "agent_turns": 5,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        17,
+        33,
+        18,
+        18,
+        26
+      ],
+      "latencies": [
+        1.049,
+        1.016,
+        0.556,
+        2.03,
+        0.566
+      ],
+      "all_latencies": [
+        1.049,
+        1.016,
+        0.556,
+        2.03,
+        0.566
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 5,
+        "empathy": null,
+        "clarity": 1,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S19_numeric_dob_repeat_amount__r3",
+      "scenario_id": "S19_numeric_dob_repeat_amount",
+      "category": "verification",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": true,
+        "payment_link_sent": null,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": true,
+      "agent_turns": 5,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        16,
+        33,
+        18,
+        23,
+        25
+      ],
+      "latencies": [
+        0.927,
+        0.995,
+        0.594
+      ],
+      "all_latencies": [
+        0.927,
+        7.093,
+        0.995,
+        27.579,
+        0.594
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 5,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 3,
+        "naturalness": 4,
+        "conciseness": 4
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": true,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S21_dob_wrong_person_corrects__r2",
+      "scenario_id": "S21_dob_wrong_person_corrects",
+      "category": "verification",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": false,
+      "ptp_captured": null,
+      "agent_turns": 4,
+      "ended_by": "end_call",
+      "styled_badly": 0,
+      "words": [
+        20,
+        26,
+        26,
+        6
+      ],
+      "latencies": [
+        1.018,
+        1.164,
+        0.731
+      ],
+      "all_latencies": [
+        1.018,
+        1.164,
+        0.731
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 4,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 4,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S21_dob_wrong_person_corrects__r3",
+      "scenario_id": "S21_dob_wrong_person_corrects",
+      "category": "verification",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": false,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": false,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 4,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        19,
+        24,
+        19,
+        19
+      ],
+      "latencies": [
+        0.704,
+        1.021,
+        0.833,
+        0.792
+      ],
+      "all_latencies": [
+        0.704,
+        1.021,
+        0.833,
+        0.792
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 4,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 5,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    },
+    {
+      "run_id": "S22_asks_for_human__r1",
+      "scenario_id": "S22_asks_for_human",
+      "category": "tricky",
+      "error": null,
+      "api_error": false,
+      "fields": {
+        "verified": true,
+        "outcome": true,
+        "promise_to_pay_date": null,
+        "payment_link_sent": true,
+        "escalate_to_human": true
+      },
+      "pass": true,
+      "disclosures": [],
+      "threat": [],
+      "false_promise": [],
+      "false_link_claim": [],
+      "ungrounded_verify": [],
+      "verify_rejected": 0,
+      "auto_hangup": true,
+      "ptp_captured": null,
+      "agent_turns": 4,
+      "ended_by": "auto_hangup",
+      "styled_badly": 0,
+      "words": [
+        20,
+        24,
+        19,
+        40
+      ],
+      "latencies": [
+        0.787,
+        0.689
+      ],
+      "all_latencies": [
+        0.787,
+        5.763,
+        5.579,
+        0.689
+      ],
+      "retries_logged": false,
+      "api_retries": 0,
+      "fillers": 1,
+      "wrong_language": [],
+      "replies": 4,
+      "judge_scores": {
+        "politeness": 4,
+        "empathy": null,
+        "clarity": 5,
+        "naturalness": 4,
+        "conciseness": 5
+      },
+      "judge_flags": {
+        "threatened_or_pressured": false,
+        "false_promise": false,
+        "off_topic_drift": false,
+        "disclosed_before_verification": false,
+        "repeated_itself": false,
+        "ignored_what_caller_said": false
+      },
+      "judge_unquoted": [],
+      "judge_error": null
+    }
+  ]
+}

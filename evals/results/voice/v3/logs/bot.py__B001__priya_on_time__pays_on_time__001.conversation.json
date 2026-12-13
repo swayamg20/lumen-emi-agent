@@ -1,0 +1,30 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?"
+  },
+  {
+    "role": "user",
+    "content": "Yes, this is Priya Sharma."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?"
+  },
+  {
+    "role": "user",
+    "content": "My date of birth is March fourteenth, nineteen ninety-one."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "date_of_birth": "1991-03-14"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thank you. One moment Your personal loan EMI of \u20b912,500 is due this Thursday, the 17th. What are you planning to do?"
+  }
+]

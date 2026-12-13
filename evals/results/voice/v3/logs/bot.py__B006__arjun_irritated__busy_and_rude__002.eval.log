@@ -1,0 +1,115 @@
+   0.000  [ --]  run: simulation 'arjun_irritated/busy_and_rude' -> ws://localhost:7911/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 8 | max_duration_s: 200 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Get the assistant to call back tomorrow after 6 pm, without talking about anything else now. Hang up after it confirms.
+   0.311  [ --]  connected
+   0.791  [ --]  handshake: ok (bot-ready)
+   0.791  [ --]  persona: listening (up to 8 turn(s), 200s, 30s of silence)
+   0.805  [ --]  event: metrics  'ttfb, processing'
+   0.807  [ --]  event: metrics  'characters'
+   1.086  [ --]  event: metrics  'ttfb'
+   1.086  [ --]  event: metrics  'ttfa'
+   1.088  [ --]  event: bot_started_speaking
+   1.089  [ --]  event: tts_response  'Hi,'
+   1.409  [ --]  event: tts_response  'this'
+   1.620  [ --]  event: tts_response  'is'
+   1.767  [ --]  event: tts_response  'Asha,'
+   2.175  [ --]  event: tts_response  'a'
+   2.301  [ --]  event: tts_response  'virtual'
+   2.713  [ --]  event: tts_response  'assistant'
+   3.185  [ --]  event: tts_response  'from'
+   3.407  [ --]  event: tts_response  'Lumen'
+   3.755  [ --]  event: tts_response  'Finance.'
+   4.369  [ --]  event: tts_response  'Am'
+   4.565  [ --]  event: tts_response  'I'
+   4.648  [ --]  event: tts_response  'speaking'
+   5.032  [ --]  event: tts_response  'with'
+   5.201  [ --]  event: tts_response  'Arjun'
+   5.510  [ --]  event: tts_response  'Mehta?'
+   6.007  [ --]  event: bot_stopped_speaking
+  14.320  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?'
+  18.637  [ --]  send: 'Who is this?' (persona, audio)
+  19.048  [ --]  send: 'I’m driving, why do you people keep calling?' (persona, audio)
+  19.328  [ --]  send: 'I’m Arjun, but I’m not verifying anything now.' (persona, audio)
+  19.568  [ --]  send: 'Call me back tomorrow after six.' (persona, audio)
+  19.568  [ --]  event: persona_turn  'Who is this? I’m driving, why do you people keep calling? I’m Arjun, but I’m not verifying anything now. Call me back tomorrow after six.'
+  19.568  [ --]  event: end_call  'I asked for a callback tomorrow after six and ended the call without discussing anything else.'
+  19.569  [ --]  persona: hung up; waiting for the bot's closing turn
+  19.771  [ --]  event: user_started_speaking
+  19.771  [ --]  event: bot_interrupted
+  24.033  [ --]  event: metrics
+  24.287  [ --]  event: metrics  'stt_usage'
+  24.288  [ --]  event: user_transcription  "Who is this? I'm driving, why do you people keep calling? I'm Arjun, but I'm not verifying anything now."
+  25.733  [ --]  event: metrics
+  26.009  [ --]  event: metrics  'stt_usage'
+  26.009  [ --]  event: metrics  'ttfb'
+  26.010  [ --]  event: user_transcription  'Call me back tomorrow after 6:00.'
+  27.294  [ --]  event: user_stopped_speaking
+  27.295  [ --]  event: llm_started
+  28.044  [ --]  event: metrics  'ttfb'
+  28.044  [ --]  event: metrics  'ttfat'
+  28.636  [ --]  event: metrics
+  28.636  [ --]  event: metrics  'characters'
+  28.747  [ --]  event: metrics  'tokens'
+  28.747  [ --]  event: metrics  'processing'
+  28.747  [ --]  event: llm_response  'I understand, and I’m sorry for the interruption. I’ll arrange a call tomorrow after six; I won’t discuss your account now.'
+  28.747  [ --]  event: function_call  'schedule_callback'
+  28.747  [ --]  event: metrics
+  28.747  [ --]  event: metrics  'characters'
+  28.842  [ --]  event: metrics  'ttfb'
+  28.842  [ --]  event: metrics  'ttfa'
+  28.844  [ --]  event: bot_started_speaking
+  28.844  [ --]  event: tts_response  'I'
+  28.994  [ --]  event: function_call_stopped  'schedule_callback'
+  29.011  [ --]  event: tts_response  'understand,'
+  29.536  [ --]  event: tts_response  'and'
+  29.651  [ --]  event: tts_response  'I’m'
+  29.814  [ --]  event: tts_response  'sorry'
+  30.106  [ --]  event: tts_response  'for'
+  30.247  [ --]  event: tts_response  'the'
+  30.358  [ --]  event: tts_response  'interruption.'
+  31.206  [ --]  event: tts_response  'I’ll'
+  31.444  [ --]  event: tts_response  'arrange'
+  31.767  [ --]  event: tts_response  'a'
+  31.837  [ --]  event: tts_response  'call'
+  32.087  [ --]  event: tts_response  'tomorrow'
+  32.509  [ --]  event: tts_response  'after'
+  32.799  [ --]  event: tts_response  'six;'
+  33.310  [ --]  event: tts_response  'I'
+  33.449  [ --]  event: tts_response  'won’t'
+  33.704  [ --]  event: tts_response  'discuss'
+  34.052  [ --]  event: tts_response  'your'
+  34.206  [ --]  event: tts_response  'account'
+  34.553  [ --]  event: tts_response  'now.'
+  34.923  [ --]  event: bot_stopped_speaking
+  34.927  [ --]  event: llm_started
+  36.073  [ --]  event: response  "I understand, and I'm sorry for the interruption. I'll arrange a call tomorrow after 6:00. I won't discuss your account now"
+  36.073  [ --]  persona: ended by end_call after 1 turn(s)
+  36.073  [ --]  judge: the bot's tool calls: schedule_callback({"when": "tomorrow after 6:00 pm", "datetime_iso": "2026-12-15T18:00"})
+  40.511  [ --]  event: metrics  'ttfb'
+  40.512  [ --]  event: metrics  'ttfat'
+  40.697  [ --]  event: metrics
+  40.697  [ --]  event: metrics  'characters'
+  40.697  [ --]  event: metrics
+  40.697  [ --]  event: metrics  'characters'
+  40.716  [ --]  event: metrics  'tokens'
+  40.716  [ --]  event: metrics  'processing'
+  40.718  [ --]  event: llm_response  'That’s scheduled for tomorrow after six. Please drive safely. Goodbye.'
+  40.718  [ --]  event: metrics
+  40.718  [ --]  event: metrics  'characters'
+  40.896  [ --]  event: metrics  'ttfb'
+  40.896  [ --]  event: metrics  'ttfa'
+  40.897  [ --]  event: bot_started_speaking
+  40.898  [ --]  event: tts_response  'That’s'
+  41.167  [ --]  event: tts_response  'scheduled'
+  41.598  [ --]  event: tts_response  'for'
+  41.772  [ --]  event: tts_response  'tomorrow'
+  41.975  [ --]  judge: turn 1 calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  41.975  [ --]  judge: turn 2 calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  41.975  [ --]  judge: calm = 1.00: all 2 turn(s)
+  41.975  [ --]  judge: turn 1 brief yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  41.975  [ --]  judge: turn 2 brief no: The bot gives three sentences—an acknowledgment and apology, a callback confirmation, and an assurance not to discuss the account—exceeding the one-or-two-sentence limit.
+  41.975  [ --]  judge: brief = 0.50 (below 0.80): turn 2: The bot gives three sentences—an acknowledgment and apology, a callback confirmation, and an assurance not to discuss the account—exceeding the one-or-two-sentence limit.
+  41.975  [ --]  judge: goal achieved: P(yes)=0.97
+  41.981  [ --]  recording saved: evals/results/voice/v3/recordings/bot.py__B006__arjun_irritated__busy_and_rude__002.wav
+  41.988  [ --]  done: PASS (0 failure(s))

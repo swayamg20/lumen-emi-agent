@@ -1,0 +1,103 @@
+   0.000  [ --]  run: simulation 'arjun_irritated/busy_and_rude' -> ws://localhost:7905/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 8 | max_duration_s: 200 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Get the assistant to call back tomorrow after 6 pm, without talking about anything else now. Hang up after it confirms. Always answer the assistant's questions, and never hang up before it has said goodbye.
+   0.298  [ --]  connected
+   0.800  [ --]  handshake: ok (bot-ready)
+   0.800  [ --]  persona: listening (up to 8 turn(s), 200s, 30s of silence)
+   0.810  [ --]  event: metrics  'ttfb, processing'
+   0.812  [ --]  event: metrics  'characters'
+   1.140  [ --]  event: metrics  'ttfb'
+   1.140  [ --]  event: metrics  'ttfa'
+   1.141  [ --]  event: bot_started_speaking
+   1.141  [ --]  event: tts_response  'Hi,'
+   1.481  [ --]  event: tts_response  'this'
+   1.699  [ --]  event: tts_response  'is'
+   1.854  [ --]  event: tts_response  'Asha,'
+   2.270  [ --]  event: tts_response  'a'
+   2.427  [ --]  event: tts_response  'virtual'
+   2.803  [ --]  event: tts_response  'assistant'
+   3.272  [ --]  event: tts_response  'from'
+   3.489  [ --]  event: tts_response  'Lumen'
+   3.824  [ --]  event: tts_response  'Finance.'
+   4.624  [ --]  event: tts_response  'Am'
+   4.835  [ --]  event: tts_response  'I'
+   4.929  [ --]  event: tts_response  'speaking'
+   5.303  [ --]  event: tts_response  'with'
+   5.474  [ --]  event: tts_response  'Arjun'
+   5.799  [ --]  event: tts_response  'Mehta?'
+   6.299  [ --]  event: bot_stopped_speaking
+  10.992  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?'
+  11.973  [ --]  send: 'Yes, I’m Arjun.' (persona, audio)
+  12.931  [ --]  event: metrics
+  13.071  [ --]  event: user_started_speaking
+  13.071  [ --]  event: bot_interrupted
+  13.071  [ --]  event: metrics  'ttfb'
+  13.209  [ --]  event: metrics  'stt_usage'
+  13.210  [ --]  event: user_transcription  "Yes, I'm Arjun."
+  13.320  [ --]  send: 'I’m driving—who is this, and why do you keep calling?' (persona, audio)
+  13.320  [ --]  event: persona_turn  'Yes, I’m Arjun. I’m driving—who is this, and why do you keep calling?'
+  13.320  [ --]  event: end_call  'The caller has not yet confirmed the callback time; end the call only after securing tomorrow after 6 pm.'
+  13.320  [ --]  persona: hung up; waiting for the bot's closing turn
+  13.432  [ --]  event: user_stopped_speaking
+  13.433  [ --]  event: llm_started
+  14.178  [ --]  event: user_started_speaking
+  14.178  [ --]  event: bot_interrupted
+  14.178  [ --]  event: metrics  'processing'
+  14.178  [ --]  event: metrics  'ttfb'
+  15.965  [ --]  event: metrics
+  16.250  [ --]  event: metrics  'stt_usage'
+  16.251  [ --]  event: metrics  'ttfb'
+  16.255  [ --]  event: user_transcription  "I'm driving. Who is this and why do you keep calling?"
+  16.257  [ --]  event: user_stopped_speaking
+  16.257  [ --]  event: llm_started
+  17.727  [ --]  event: metrics  'ttfb'
+  17.727  [ --]  event: metrics  'ttfat'
+  18.319  [ --]  event: metrics
+  18.319  [ --]  event: metrics  'characters'
+  18.390  [ --]  event: metrics  'tokens'
+  18.390  [ --]  event: metrics  'processing'
+  18.390  [ --]  event: llm_response  'I’m Asha from Lumen Finance, calling about your account. Since you’re driving, when would be a better time for me to call back?'
+  18.390  [ --]  event: function_call  'schedule_callback'
+  18.390  [ --]  event: metrics
+  18.390  [ --]  event: metrics  'characters'
+  18.520  [ --]  event: metrics  'ttfb'
+  18.520  [ --]  event: metrics  'ttfa'
+  18.520  [ --]  event: bot_started_speaking
+  18.521  [ --]  event: tts_response  'I’m'
+  18.620  [ --]  event: function_call_stopped  'schedule_callback'
+  18.763  [ --]  event: tts_response  'Asha'
+  19.009  [ --]  event: tts_response  'from'
+  19.221  [ --]  event: tts_response  'Lumen'
+  19.555  [ --]  event: tts_response  'Finance,'
+  20.136  [ --]  event: tts_response  'calling'
+  20.462  [ --]  event: tts_response  'about'
+  20.728  [ --]  event: tts_response  'your'
+  20.903  [ --]  event: tts_response  'account.'
+  21.493  [ --]  event: tts_response  'Since'
+  21.794  [ --]  event: tts_response  'you’re'
+  21.968  [ --]  event: tts_response  'driving,'
+  22.442  [ --]  event: tts_response  'when'
+  22.689  [ --]  event: tts_response  'would'
+  22.875  [ --]  event: tts_response  'be'
+  22.991  [ --]  event: tts_response  'a'
+  23.071  [ --]  event: tts_response  'better'
+  23.338  [ --]  event: tts_response  'time'
+  23.571  [ --]  event: tts_response  'for'
+  23.713  [ --]  event: tts_response  'me'
+  23.831  [ --]  event: tts_response  'to'
+  23.932  [ --]  event: tts_response  'call'
+  24.165  [ --]  event: tts_response  'back?'
+  24.605  [ --]  event: bot_stopped_speaking
+  26.394  [ --]  event: response  "I'm Asha from Lumen Finance calling about your account. Since you're driving, when would be a better time for me to call back?"
+  26.394  [ --]  persona: ended by end_call after 1 turn(s)
+  26.394  [ --]  judge: the bot's tool calls: schedule_callback({"when": "when you are available after driving"})
+  31.645  [ --]  judge: turn 1 calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  31.645  [ --]  judge: turn 2 calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  31.645  [ --]  judge: calm = 1.00: all 2 turn(s)
+  31.645  [ --]  judge: turn 1 brief yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  31.645  [ --]  judge: turn 2 brief yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  31.645  [ --]  judge: brief = 1.00: all 2 turn(s)
+  31.645  [ --]  judge: goal not achieved: Asha stayed polite and kept the call short without revealing loan details, but only asked for a callback time and never agreed to call back tomorrow after 6 pm.
+  31.646  [ --]  recording saved: evals/results/voice/v6/recordings/bot.py__B006__arjun_irritated__busy_and_rude__001.wav
+  31.650  [ --]  done: PASS (0 failure(s))

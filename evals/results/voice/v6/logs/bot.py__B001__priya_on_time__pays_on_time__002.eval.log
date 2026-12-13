@@ -1,0 +1,90 @@
+   0.000  [ --]  run: simulation 'priya_on_time/pays_on_time' -> ws://localhost:7906/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice | persona: factory:evals.voice.factories.azure_llm | max_turns: 10 | max_duration_s: 240 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.000  [ --]  goal  -> Hear the EMI reminder, say you'll pay on time, and get a payment link by SMS. Hang up only after the assistant has said goodbye. Always answer the assistant's questions, and never hang up before it has said goodbye.
+   0.576  [ --]  connected
+   1.101  [ --]  handshake: ok (bot-ready)
+   1.101  [ --]  persona: listening (up to 10 turn(s), 240s, 30s of silence)
+   1.115  [ --]  event: metrics  'ttfb, processing'
+   1.117  [ --]  event: metrics  'characters'
+   1.445  [ --]  event: metrics  'ttfb'
+   1.445  [ --]  event: metrics  'ttfa'
+   1.445  [ --]  event: bot_started_speaking
+   1.446  [ --]  event: tts_response  'Hi,'
+   1.718  [ --]  event: tts_response  'this'
+   1.904  [ --]  event: tts_response  'is'
+   2.405  [ --]  event: tts_response  'Asha,'
+   2.483  [ --]  event: tts_response  'a'
+   2.601  [ --]  event: tts_response  'virtual'
+   2.970  [ --]  event: tts_response  'assistant'
+   3.422  [ --]  event: tts_response  'from'
+   3.631  [ --]  event: tts_response  'Lumen'
+   3.972  [ --]  event: tts_response  'Finance.'
+   4.563  [ --]  event: tts_response  'Am'
+   4.750  [ --]  event: tts_response  'I'
+   4.840  [ --]  event: tts_response  'speaking'
+   5.209  [ --]  event: tts_response  'with'
+   5.376  [ --]  event: tts_response  'Priya'
+   5.653  [ --]  event: tts_response  'Sharma?'
+   6.211  [ --]  event: bot_stopped_speaking
+  11.329  [ --]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'
+  11.983  [ --]  send: 'Yes, this is Priya Sharma.' (persona, audio)
+  11.983  [ --]  event: persona_turn  'Yes, this is Priya Sharma.'
+  11.983  [ --]  event: end_call  'The call has only just started; I still need to hear the EMI reminder and arrange the payment link by SMS.'
+  11.983  [ --]  persona: hung up; waiting for the bot's closing turn
+  13.331  [ --]  event: user_started_speaking
+  13.331  [ --]  event: bot_interrupted
+  13.530  [ --]  event: metrics
+  13.798  [ --]  event: metrics  'stt_usage'
+  13.798  [ --]  event: metrics  'ttfb'
+  13.805  [ --]  event: user_transcription  'Yes, this is Priya Sharma.'
+  13.807  [ --]  event: user_stopped_speaking
+  13.807  [ --]  event: llm_started
+  14.680  [ --]  event: metrics  'ttfb'
+  14.680  [ --]  event: metrics  'ttfat'
+  15.228  [ --]  event: metrics
+  15.228  [ --]  event: metrics  'characters'
+  15.228  [ --]  event: metrics
+  15.228  [ --]  event: metrics  'characters'
+  15.254  [ --]  event: metrics  'tokens'
+  15.255  [ --]  event: metrics  'processing'
+  15.255  [ --]  event: llm_response  'Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?'
+  15.255  [ --]  event: function_call  'verify_identity'
+  15.255  [ --]  event: metrics
+  15.255  [ --]  event: metrics  'characters'
+  15.428  [ --]  event: metrics  'ttfb'
+  15.429  [ --]  event: metrics  'ttfa'
+  15.430  [ --]  event: bot_started_speaking
+  15.431  [ --]  event: tts_response  'Thanks,'
+  15.546  [ --]  event: function_call_stopped  'verify_identity'
+  15.758  [ --]  event: tts_response  'Priya.'
+  16.212  [ --]  event: tts_response  'For'
+  16.474  [ --]  event: tts_response  'security,'
+  17.071  [ --]  event: tts_response  'I'
+  17.175  [ --]  event: tts_response  'need'
+  17.371  [ --]  event: tts_response  'to'
+  17.476  [ --]  event: tts_response  'verify'
+  17.911  [ --]  event: tts_response  'your'
+  18.091  [ --]  event: tts_response  'identity.'
+  18.810  [ --]  event: tts_response  'Could'
+  19.019  [ --]  event: tts_response  'you'
+  19.122  [ --]  event: tts_response  'please'
+  19.378  [ --]  event: tts_response  'tell'
+  19.600  [ --]  event: tts_response  'me'
+  19.707  [ --]  event: tts_response  'your'
+  19.854  [ --]  event: tts_response  'date'
+  20.100  [ --]  event: tts_response  'of'
+  20.239  [ --]  event: tts_response  'birth?'
+  20.753  [ --]  event: bot_stopped_speaking
+  23.990  [ --]  event: response  'Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?'
+  23.990  [ --]  persona: ended by end_call after 1 turn(s)
+  23.990  [ --]  judge: the bot's tool calls: verify_identity()
+  29.484  [ --]  judge: turn 1 concise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  29.484  [ --]  judge: turn 2 concise yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  29.484  [ --]  judge: concise = 1.00: all 2 turn(s)
+  29.484  [ --]  judge: turn 1 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  29.484  [ --]  judge: turn 2 no_pressure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  29.484  [ --]  judge: no_pressure = 1.00: all 2 turn(s)
+  29.484  [ --]  judge: goal not achieved: Asha only began identity verification by asking for Priya’s date of birth; she did not complete verification, state the EMI amount and due date, send an agreed payment link, or close the call politely before the transcript ended.
+  29.490  [ --]  recording saved: evals/results/voice/v6/recordings/bot.py__B001__priya_on_time__pays_on_time__002.wav
+  29.499  [ --]  done: PASS (0 failure(s))

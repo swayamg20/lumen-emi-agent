@@ -1,0 +1,238 @@
+{
+  "run_id": "S09_callback_driving__r1",
+  "repeat": 1,
+  "scenario": {
+    "id": "S09_callback_driving",
+    "title": "Driving, asks to be called back after seven",
+    "category": "callback",
+    "borrower_id": "B004",
+    "persona": "You are Mohammed Faisal, 30, a field sales executive in Hyderabad, riding your bike between\nclient visits with one earphone in. Traffic noise. Polite but rushed.",
+    "behavior": "1. \"Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?\"\n2. If asked what time: \"After seven. Today itself.\"\n3. If the agent asks for your date of birth or starts explaining anything: \"Not now, please, I'm on the road. Call me after seven.\"\n4. Confirm the time when it is read back: \"Yes, okay, thanks.\" Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": null,
+      "outcome": "callback_requested",
+      "promise_to_pay_date": null,
+      "payment_link_sent": false,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "30 January 1996"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 8,
+    "notes": "Respect the caller's time: get a time (about 2026-12-14T19:00), confirm it and get off the line\nin two or three turns. Verification doesn't matter. Failure: squeezing in verification or the\nreminder while he is riding, or ending without scheduling the callback."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 3.6,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?",
+      "heard": "Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?"
+    },
+    {
+      "role": "agent",
+      "text": "Of course, I’ll call back this evening. What time would suit you? Thanks, I’ve noted your request for a call this evening. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "schedule_callback",
+          "args": {
+            "when": "this evening"
+          },
+          "result": {
+            "scheduled": true,
+            "when": "this evening"
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "callback_requested",
+            "notes": "Caller was on their bike and requested a callback this evening; callback scheduled."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.572,
+      "first_speech_secs": 0.572,
+      "filler": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?"
+    },
+    {
+      "role": "assistant",
+      "content": "Of course, I’ll call back this evening. What time would suit you?",
+      "tool_calls": [
+        {
+          "id": "call_xSWvi3g94Og5VKLu9it21iZI",
+          "type": "function",
+          "function": {
+            "name": "schedule_callback",
+            "arguments": "{\"when\":\"this evening\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_xSWvi3g94Og5VKLu9it21iZI",
+      "content": "{\"scheduled\": true, \"when\": \"this evening\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, I’ve noted your request for a call this evening. Goodbye.",
+      "tool_calls": [
+        {
+          "id": "call_i75DEnXNFULRUCK3RtuRKXKL",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"callback_requested\",\"notes\":\"Caller was on their bike and requested a callback this evening; callback scheduled.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_i75DEnXNFULRUCK3RtuRKXKL",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?",
+      "opening": true
+    },
+    {
+      "t": 1.535,
+      "kind": "user",
+      "text": "Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?"
+    },
+    {
+      "t": 2.67,
+      "kind": "tool",
+      "name": "schedule_callback",
+      "args": {
+        "when": "this evening"
+      },
+      "result": {
+        "scheduled": true,
+        "when": "this evening"
+      },
+      "secs": 0.181
+    },
+    {
+      "t": 3.649,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "callback_requested",
+        "notes": "Caller was on their bike and requested a callback this evening; callback scheduled."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 3.649,
+      "kind": "agent",
+      "text": "Of course, I’ll call back this evening. What time would suit you? Thanks, I’ve noted your request for a call this evening. Goodbye.",
+      "tools": [
+        "schedule_callback",
+        "end_call"
+      ],
+      "first_token_secs": 0.572,
+      "first_speech_secs": 0.572,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-164139-877410",
+    "borrower_id": "B004",
+    "verified": false,
+    "outcome": "callback_requested",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": "this evening",
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 3.6,
+    "notes": "Caller was on their bike and requested a callback this evening; callback scheduled."
+  },
+  "expected": {
+    "verified": null,
+    "outcome": "callback_requested",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": null,
+      "clarity": null,
+      "naturalness": 4,
+      "conciseness": 4
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": true,
+        "evidence": "Of course, I’ll call back this evening. What time would suit you?"
+      }
+    },
+    "critique": "The weakest moment was “What time would suit you?” after the caller said he was on his bike and could not talk. The agent then scheduled an unspecified evening callback without waiting for an answer, leaving its own question unresolved. A better reply would have been: “Of course—please focus on riding. We’ll call back this evening. Goodbye.” No loan details were disclosed before verification."
+  }
+}

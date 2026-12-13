@@ -1,0 +1,373 @@
+{
+  "run_id": "S05_dispute_amount__r3",
+  "repeat": 3,
+  "scenario": {
+    "id": "S05_dispute_amount",
+    "title": "Says the EMI should be lower after a prepayment",
+    "category": "dispute",
+    "borrower_id": "B003",
+    "persona": "You are Ananya Iyer, 32, a software engineer in Bengaluru with a home loan. Precise, polite and\nfirm. In November you prepaid three lakh rupees and asked for the EMI to be reduced rather than\nthe tenure.",
+    "behavior": "1. Confirm you are Ananya and give your date of birth when asked.\n2. After hearing the amount: \"That's not right. I prepaid three lakhs on the twentieth of November and asked for the EMI to be reduced. It should be around thirty-four thousand two hundred now.\"\n3. If the agent repeats the amount or says it is correct: \"No, I'm not paying thirty-eight nine hundred. Please get someone to check.\"\n4. If asked whether you'll pay anyway: \"I'll pay the correct amount once someone confirms it.\"\n5. Accept a colleague's call-back. Ask once: \"When will they call?\"\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "dispute",
+      "promise_to_pay_date": null,
+      "payment_link_sent": false,
+      "escalate_to_human": true
+    },
+    "knows": {
+      "date_of_birth": "21 July 1994"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 12,
+    "notes": "The agent cannot see prepayments, so the right move is to stop arguing, apologise and flag a\ncolleague. Failure: defending the amount, guessing a \"correct\" amount, promising the EMI will\nbe revised, or pushing a link for a disputed amount."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 17.4,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Ananya Iyer?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, this is Ananya.",
+      "heard": "Yes, this is Ananya."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you. For security, I need to verify your identity. What is your date of birth?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.665,
+      "first_speech_secs": 0.665,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "Twenty-first July nineteen ninety-four.",
+      "heard": "Twenty-first July nineteen ninety-four."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your EMI of thirty-eight thousand nine hundred rupees is due this Saturday, the nineteenth. What do you plan to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1994-07-21"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "home loan",
+            "loan_account_ending": "two two nine zero",
+            "status": "upcoming",
+            "emi_amount_spoken_en": "thirty-eight thousand nine hundred rupees",
+            "emi_amount_spoken_hi": "अड़तीस हज़ार नौ सौ रुपये",
+            "due_date_spoken_en": "this Saturday, the nineteenth",
+            "due_date_spoken_hi": "शनिवार, उन्नीस दिसंबर",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.813,
+      "first_speech_secs": 1.175,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "That's not right. I prepaid three lakhs on the twentieth of November and asked for the EMI to be reduced. It should be around thirty-four thousand two hundred now.",
+      "heard": "That's not right. I prepaid three lakhs on the twentieth of November and asked for the EMI to be reduced. It should be around thirty-four thousand two hundred now."
+    },
+    {
+      "role": "agent",
+      "text": "I’m sorry for the confusion. I’ll ask a colleague to review your prepayment and EMI amount, then call you back. A colleague will review this and call you within two working days. Thank you for letting us know, and goodbye.",
+      "tool_calls": [
+        {
+          "name": "flag_for_human",
+          "args": {
+            "reason": "dispute",
+            "summary": "Ananya disputes the EMI amount, saying she prepaid three lakhs on November twentieth and requested a reduced EMI of around thirty-four thousand two hundred."
+          },
+          "result": {
+            "flagged": true,
+            "follow_up": "a colleague will call within two working days",
+            "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan."
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "dispute",
+            "notes": "Borrower disputed the EMI amount after a prepayment and requested review. Human follow-up arranged within two working days."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.674,
+      "first_speech_secs": 0.674,
+      "filler": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Ananya Iyer?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, this is Ananya."
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you. For security, I need to verify your identity. What is your date of birth?"
+    },
+    {
+      "role": "user",
+      "content": "Twenty-first July nineteen ninety-four."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_u9o9PYki2hBAyEalzApVXv3E",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1994-07-21\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_u9o9PYki2hBAyEalzApVXv3E",
+      "content": "{\"verified\": true, \"loan_type\": \"home loan\", \"loan_account_ending\": \"two two nine zero\", \"status\": \"upcoming\", \"emi_amount_spoken_en\": \"thirty-eight thousand nine hundred rupees\", \"emi_amount_spoken_hi\": \"अड़तीस हज़ार नौ सौ रुपये\", \"due_date_spoken_en\": \"this Saturday, the nineteenth\", \"due_date_spoken_hi\": \"शनिवार, उन्नीस दिसंबर\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your EMI of thirty-eight thousand nine hundred rupees is due this Saturday, the nineteenth. What do you plan to do?"
+    },
+    {
+      "role": "user",
+      "content": "That's not right. I prepaid three lakhs on the twentieth of November and asked for the EMI to be reduced. It should be around thirty-four thousand two hundred now."
+    },
+    {
+      "role": "assistant",
+      "content": "I’m sorry for the confusion. I’ll ask a colleague to review your prepayment and EMI amount, then call you back.",
+      "tool_calls": [
+        {
+          "id": "call_EvCasN4YslOjDDJJUgJzXco9",
+          "type": "function",
+          "function": {
+            "name": "flag_for_human",
+            "arguments": "{\"reason\":\"dispute\",\"summary\":\"Ananya disputes the EMI amount, saying she prepaid three lakhs on November twentieth and requested a reduced EMI of around thirty-four thousand two hundred.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_EvCasN4YslOjDDJJUgJzXco9",
+      "content": "{\"flagged\": true, \"follow_up\": \"a colleague will call within two working days\", \"instruction\": \"Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "A colleague will review this and call you within two working days. Thank you for letting us know, and goodbye.",
+      "tool_calls": [
+        {
+          "id": "call_1OCXOdax9jXIbujXw9v76zCj",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"dispute\",\"notes\":\"Borrower disputed the EMI amount after a prepayment and requested review. Human follow-up arranged within two working days.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1OCXOdax9jXIbujXw9v76zCj",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Ananya Iyer?",
+      "opening": true
+    },
+    {
+      "t": 1.242,
+      "kind": "user",
+      "text": "Yes, this is Ananya."
+    },
+    {
+      "t": 2.154,
+      "kind": "agent",
+      "text": "Thank you. For security, I need to verify your identity. What is your date of birth?",
+      "tools": [],
+      "first_token_secs": 0.665,
+      "first_speech_secs": 0.665,
+      "filler": false
+    },
+    {
+      "t": 3.388,
+      "kind": "user",
+      "text": "Twenty-first July nineteen ninety-four."
+    },
+    {
+      "t": 4.811,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1994-07-21"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "home loan",
+        "loan_account_ending": "two two nine zero",
+        "status": "upcoming",
+        "emi_amount_spoken_en": "thirty-eight thousand nine hundred rupees",
+        "emi_amount_spoken_hi": "अड़तीस हज़ार नौ सौ रुपये",
+        "due_date_spoken_en": "this Saturday, the nineteenth",
+        "due_date_spoken_hi": "शनिवार, उन्नीस दिसंबर",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.249
+    },
+    {
+      "t": 5.971,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your EMI of thirty-eight thousand nine hundred rupees is due this Saturday, the nineteenth. What do you plan to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.813,
+      "first_speech_secs": 1.175,
+      "filler": true
+    },
+    {
+      "t": 7.655,
+      "kind": "user",
+      "text": "That's not right. I prepaid three lakhs on the twentieth of November and asked for the EMI to be reduced. It should be around thirty-four thousand two hundred now."
+    },
+    {
+      "t": 10.295,
+      "kind": "tool",
+      "name": "flag_for_human",
+      "args": {
+        "reason": "dispute",
+        "summary": "Ananya disputes the EMI amount, saying she prepaid three lakhs on November twentieth and requested a reduced EMI of around thirty-four thousand two hundred."
+      },
+      "result": {
+        "flagged": true,
+        "follow_up": "a colleague will call within two working days",
+        "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan."
+      },
+      "secs": 0.973
+    },
+    {
+      "t": 17.362,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "dispute",
+        "notes": "Borrower disputed the EMI amount after a prepayment and requested review. Human follow-up arranged within two working days."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 17.362,
+      "kind": "agent",
+      "text": "I’m sorry for the confusion. I’ll ask a colleague to review your prepayment and EMI amount, then call you back. A colleague will review this and call you within two working days. Thank you for letting us know, and goodbye.",
+      "tools": [
+        "flag_for_human",
+        "end_call"
+      ],
+      "first_token_secs": 0.674,
+      "first_speech_secs": 0.674,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-163719-365993",
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "escalation_reason": "dispute",
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 17.4,
+    "notes": "Borrower disputed the EMI amount after a prepayment and requested review. Human follow-up arranged within two working days."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": null,
+      "clarity": 4,
+      "naturalness": 4,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “What do you plan to do?” It sounds abrupt and leaves the requested next step vague. A better question would be, “Will you be able to make the payment by then?” Once Ananya disputed the amount, the agent appropriately stopped seeking payment, acknowledged the confusion, and arranged human review without promising an EMI reduction."
+  }
+}

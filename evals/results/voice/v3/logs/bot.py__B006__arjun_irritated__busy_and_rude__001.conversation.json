@@ -1,0 +1,22 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?"
+  },
+  {
+    "role": "user",
+    "content": "Who is this? I'm driving. Why do you people keep calling?"
+  },
+  {
+    "role": "tool_call",
+    "name": "schedule_callback",
+    "arguments": {
+      "when": "Caller is driving; callback time not specified"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "I'm Asha, a virtual assistant from Lumen Finance, calling about your account. I'm sorry for the interruption. What time would be better for us to call back?"
+  }
+]

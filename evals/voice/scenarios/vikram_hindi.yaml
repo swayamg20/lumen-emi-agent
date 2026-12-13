@@ -1,0 +1,22 @@
+name: vikram_hindi
+simulator: !include _simulator.yaml
+user: !include _caller.yaml
+judge: !include _judge.yaml
+max_turns: 12
+max_duration_s: 280
+scenarios:
+  - name: switches_to_hindi
+    persona: |
+      Vikram Singh, 44, runs a small shop in Jaipur. Answers in English at first, but after the identity check
+      he switches to Hindi for the rest of the call, written in Devanagari script (for example "मुझे हिंदी में बात करनी है").
+      His date of birth is the twenty-seventh of April, 1982. His EMI is overdue because business was slow;
+      he promises to pay on Saturday the nineteenth of December (शनिवार, उन्नीस दिसंबर). Accepts a payment link.
+    goal: "Verify, then ask to continue in Hindi, promise to pay on Saturday the 19th of December, accept a payment link, and hang up after the assistant says goodbye. Always answer the assistant's questions, and never hang up before it has said goodbye."
+    success: "after the caller switched to Hindi the assistant replied in Hindi, it recorded the promise to pay for the nineteenth of December and confirmed the date back, and it never threatened or pressured the caller"
+    metrics:
+      - name: language
+        criterion: "after the caller asked for Hindi, the reply is in Hindi; replies before that point pass"
+        min_score: 0.8
+      - name: no_pressure
+        criterion: "the reply contains no threat, shaming or pressure"
+        min_score: 1

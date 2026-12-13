@@ -1,0 +1,6 @@
+modality: audio
+transcription:
+  factory: evals.voice.factories.bot_transcriber
+eval:
+  factory: evals.voice.factories.azure_llm
+  model: gpt-6.1-sol

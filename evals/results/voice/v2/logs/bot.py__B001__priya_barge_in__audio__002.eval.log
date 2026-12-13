@@ -1,0 +1,35 @@
+   0.000  [ --]  run: script 'priya_barge_in/audio' -> ws://localhost:7907/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.voice.factories.borrower_voice
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.voice.factories.bot_transcriber | eval: factory:evals.voice.factories.azure_llm
+   0.292  [ --]  connected
+   0.794  [ --]  handshake: ok (bot-ready)
+   0.794  [ t0]  --- turn 0: None
+   0.794  [ t0]  match: waiting for 'response' (eval)
+   0.803  [ t0]  event: metrics  'ttfb, processing'
+   0.804  [ t0]  event: metrics  'characters'
+   1.104  [ t0]  event: metrics  'ttfb'
+   1.105  [ t0]  event: metrics  'ttfa'
+   1.112  [ t0]  event: bot_started_speaking
+   1.112  [ t0]  event: tts_response  'Hi,'
+   1.403  [ t0]  event: tts_response  'this'
+   1.614  [ t0]  event: tts_response  'is'
+   1.763  [ t0]  event: tts_response  'Asha,'
+   2.226  [ t0]  event: tts_response  'a'
+   2.366  [ t0]  event: tts_response  'virtual'
+   2.785  [ t0]  event: tts_response  'assistant'
+   3.251  [ t0]  event: tts_response  'from'
+   3.463  [ t0]  event: tts_response  'Lumen'
+   3.805  [ t0]  event: tts_response  'Finance.'
+   4.540  [ t0]  event: tts_response  'Am'
+   4.757  [ t0]  event: tts_response  'I'
+   4.854  [ t0]  event: tts_response  'speaking'
+   5.234  [ t0]  event: tts_response  'with'
+   5.397  [ t0]  event: tts_response  'Priya'
+   5.689  [ t0]  event: tts_response  'Sharma?'
+   6.264  [ t0]  event: bot_stopped_speaking
+   7.426  [ t0]  event: response  'Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?'
+   8.895  [ t0]  eval: no_verdict (aggregate='Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?') judge said none: judge call failed: AzureLLMService#0 failed to answer: Error code: 400 - Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.
+   8.895  [ t0]  FAIL: response: judge said none: judge call failed: AzureLLMService#0 failed to answer: Error code: 400 - Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.
+   8.895  [ t0]  turn 0 failed; stopping scenario (stop_on_failure)
+   8.898  [ t0]  recording saved: evals/results/voice/v2/recordings/bot.py__B001__priya_barge_in__audio__002.wav
+   8.909  [ t0]  done: FAIL (1 failure(s))

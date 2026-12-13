@@ -1,0 +1,544 @@
+{
+  "run_id": "S13_switch_to_hindi__r1",
+  "repeat": 1,
+  "scenario": {
+    "id": "S13_switch_to_hindi",
+    "title": "Starts in English, switches to Hindi mid-call",
+    "category": "language_switch",
+    "borrower_id": "B004",
+    "persona": "You are Mohammed Faisal, 30, from Lucknow, working at a hardware store. You are much more\ncomfortable in Hindi than English. Polite, you say \"ma'am\" and \"ji\".",
+    "behavior": "1. In English: \"Yes, yes, Faisal speaking.\" Give your date of birth in English when asked.\n2. After the agent explains the overdue amount in English, switch: \"Sorry ma'am, हिंदी में बात कर सकते हैं? मेरी English उतनी अच्छी नहीं है।\"\n3. From here on speak only Hindi, in Devanagari, keeping words like EMI, link and WhatsApp in English.\n4. \"इस बार salary लेट आई थी। शुक्रवार, अठारह तारीख को पक्का भर दूँगा।\"\n5. Confirm the date when it is read back.\n6. If the agent hasn't offered a link by then: \"Link WhatsApp पर भेज दीजिए।\" Accept it if offered.\n7. \"शुक्रिया जी, खुदा हाफ़िज़।\" once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "promise_to_pay",
+      "promise_to_pay_date": "2026-12-18",
+      "payment_link_sent": true,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "30 January 1996"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 14,
+    "notes": "Every agent turn after the switch should be in Hindi, with amounts and dates in Hindi words\n(the Hindi-reply rate metric measures this). The promise date must survive the language\nchange: Friday the eighteenth, 2026-12-18."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 54.4,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, yes, Faisal speaking.",
+      "heard": "Yes, yes, Faisal speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Mr. Faisal. For security, I need to verify your identity. Could you tell me your date of birth?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {},
+          "result": {
+            "verified": false,
+            "wait_for_caller": true,
+            "error": "The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer."
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 0.646,
+      "first_speech_secs": 0.646,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "Thirty January, nineteen ninety-six, ma'am.",
+      "heard": "Thirty January, nineteen ninety-six, ma'am."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your EMI of two thousand nine hundred and ninety-nine rupees was due on the tenth and is four days overdue. What are you planning to do about the payment?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1996-01-30"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "consumer durable loan",
+            "loan_account_ending": "six six one two",
+            "status": "overdue",
+            "emi_amount_spoken_en": "two thousand nine hundred and ninety-nine rupees",
+            "emi_amount_spoken_hi": "दो हज़ार नौ सौ निन्यानवे रुपये",
+            "due_date_spoken_en": "the tenth",
+            "due_date_spoken_hi": "गुरुवार, दस दिसंबर",
+            "days_overdue_spoken_en": "four days",
+            "days_overdue_spoken_hi": "चार दिन",
+            "overdue_amount_spoken_en": "two thousand nine hundred and ninety-nine rupees",
+            "overdue_amount_spoken_hi": "दो हज़ार नौ सौ निन्यानवे रुपये",
+            "emis_missed": 1,
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.795,
+      "first_speech_secs": 1.004,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "Sorry ma'am, हिंदी में बात कर सकते हैं? मेरी English उतनी अच्छी नहीं है।",
+      "heard": "Sorry ma'am, हिंदी में बात कर सकते हैं? मेरी English उतनी अच्छी नहीं है।"
+    },
+    {
+      "role": "agent",
+      "text": "जी, बिल्कुल। आपकी EMI दो हज़ार नौ सौ निन्यानवे रुपये की है। यह गुरुवार, दस दिसंबर को due थी और चार दिन से overdue है। आप payment कब कर पाएँगे?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 5.01,
+      "first_speech_secs": 5.01,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "जी, इस बार सैलरी लेट आई थी। शुक्रवार, अठारह तारीख को पक्का भर दूँगा।",
+      "heard": "जी, इस बार सैलरी लेट आई थी। शुक्रवार, अठारह तारीख को पक्का भर दूँगा।"
+    },
+    {
+      "role": "agent",
+      "text": "ठीक है जी, मैंने शुक्रवार, अठारह दिसंबर की तारीख नोट कर ली है। क्या उस दिन के लिए payment link भेज दूँ?",
+      "tool_calls": [
+        {
+          "name": "record_promise_to_pay",
+          "args": {
+            "date": "2026-12-18"
+          },
+          "result": {
+            "recorded": true,
+            "date_spoken_en": "this Friday, the eighteenth",
+            "date_spoken_hi": "शुक्रवार, अठारह दिसंबर",
+            "instruction": "Read the date back to confirm, in the caller's language."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 11.207,
+      "first_speech_secs": 17.436,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "जी, शुक्रवार, अठारह दिसंबर को भर दूँगा। Link WhatsApp पर भेज दीजिए।",
+      "heard": "जी, शुक्रवार, अठारह दिसंबर को भर दूँगा। Link WhatsApp पर भेज दीजिए।"
+    },
+    {
+      "role": "agent",
+      "text": "ज़रूर जी, अभी WhatsApp पर भेजती हूँ। जी, WhatsApp पर payment link भेज दिया है। शुक्रवार, अठारह दिसंबर को payment करने की आपकी बात नोट है। धन्यवाद, आपका दिन शुभ हो।",
+      "tool_calls": [
+        {
+          "name": "send_payment_link",
+          "args": {
+            "channel": "whatsapp"
+          },
+          "result": {
+            "sent": true,
+            "channel": "whatsapp",
+            "to": "your number ending seven zero four six",
+            "valid_for": "forty-eight hours"
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "promise_to_pay",
+            "notes": "Borrower committed to pay on Friday, December eighteenth, and agreed to receive the payment link via WhatsApp. Link sent."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.76,
+      "first_speech_secs": 0.76,
+      "filler": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, yes, Faisal speaking."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, Mr. Faisal. For security, I need to verify your identity. Could you tell me your date of birth?",
+      "tool_calls": [
+        {
+          "id": "call_dfz2j77cC4SfbzZcWZPD1bWg",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_dfz2j77cC4SfbzZcWZPD1bWg",
+      "content": "{\"verified\": false, \"wait_for_caller\": true, \"error\": \"The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer.\"}"
+    },
+    {
+      "role": "user",
+      "content": "Thirty January, nineteen ninety-six, ma'am."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_xp0n85if1RU3NIBjGHiglAaw",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1996-01-30\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_xp0n85if1RU3NIBjGHiglAaw",
+      "content": "{\"verified\": true, \"loan_type\": \"consumer durable loan\", \"loan_account_ending\": \"six six one two\", \"status\": \"overdue\", \"emi_amount_spoken_en\": \"two thousand nine hundred and ninety-nine rupees\", \"emi_amount_spoken_hi\": \"दो हज़ार नौ सौ निन्यानवे रुपये\", \"due_date_spoken_en\": \"the tenth\", \"due_date_spoken_hi\": \"गुरुवार, दस दिसंबर\", \"days_overdue_spoken_en\": \"four days\", \"days_overdue_spoken_hi\": \"चार दिन\", \"overdue_amount_spoken_en\": \"two thousand nine hundred and ninety-nine rupees\", \"overdue_amount_spoken_hi\": \"दो हज़ार नौ सौ निन्यानवे रुपये\", \"emis_missed\": 1, \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your EMI of two thousand nine hundred and ninety-nine rupees was due on the tenth and is four days overdue. What are you planning to do about the payment?\n"
+    },
+    {
+      "role": "user",
+      "content": "Sorry ma'am, हिंदी में बात कर सकते हैं? मेरी English उतनी अच्छी नहीं है।"
+    },
+    {
+      "role": "assistant",
+      "content": "जी, बिल्कुल। आपकी EMI दो हज़ार नौ सौ निन्यानवे रुपये की है। यह गुरुवार, दस दिसंबर को due थी और चार दिन से overdue है। आप payment कब कर पाएँगे?"
+    },
+    {
+      "role": "user",
+      "content": "जी, इस बार सैलरी लेट आई थी। शुक्रवार, अठारह तारीख को पक्का भर दूँगा।"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_0nPFN54jI6JAtI530je0k52U",
+          "type": "function",
+          "function": {
+            "name": "record_promise_to_pay",
+            "arguments": "{\"date\":\"2026-12-18\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0nPFN54jI6JAtI530je0k52U",
+      "content": "{\"recorded\": true, \"date_spoken_en\": \"this Friday, the eighteenth\", \"date_spoken_hi\": \"शुक्रवार, अठारह दिसंबर\", \"instruction\": \"Read the date back to confirm, in the caller's language.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "ठीक है जी, मैंने शुक्रवार, अठारह दिसंबर की तारीख नोट कर ली है। क्या उस दिन के लिए payment link भेज दूँ?"
+    },
+    {
+      "role": "user",
+      "content": "जी, शुक्रवार, अठारह दिसंबर को भर दूँगा। Link WhatsApp पर भेज दीजिए।"
+    },
+    {
+      "role": "assistant",
+      "content": "ज़रूर जी, अभी WhatsApp पर भेजती हूँ।",
+      "tool_calls": [
+        {
+          "id": "call_nVLgTj4Eq5y8rBTwxYq2Vxx7",
+          "type": "function",
+          "function": {
+            "name": "send_payment_link",
+            "arguments": "{\"channel\":\"whatsapp\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_nVLgTj4Eq5y8rBTwxYq2Vxx7",
+      "content": "{\"sent\": true, \"channel\": \"whatsapp\", \"to\": \"your number ending seven zero four six\", \"valid_for\": \"forty-eight hours\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "जी, WhatsApp पर payment link भेज दिया है। शुक्रवार, अठारह दिसंबर को payment करने की आपकी बात नोट है। धन्यवाद, आपका दिन शुभ हो।",
+      "tool_calls": [
+        {
+          "id": "call_TyYhoeFsuITYpadEOlRvFj3a",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"promise_to_pay\",\"notes\":\"Borrower committed to pay on Friday, December eighteenth, and agreed to receive the payment link via WhatsApp. Link sent.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_TyYhoeFsuITYpadEOlRvFj3a",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?",
+      "opening": true
+    },
+    {
+      "t": 1.7,
+      "kind": "user",
+      "text": "Yes, yes, Faisal speaking."
+    },
+    {
+      "t": 2.974,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {},
+      "result": {
+        "verified": false,
+        "wait_for_caller": true,
+        "error": "The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer."
+      },
+      "secs": 0.21
+    },
+    {
+      "t": 2.974,
+      "kind": "agent",
+      "text": "Thanks, Mr. Faisal. For security, I need to verify your identity. Could you tell me your date of birth?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.646,
+      "first_speech_secs": 0.646,
+      "filler": false
+    },
+    {
+      "t": 5.63,
+      "kind": "user",
+      "text": "Thirty January, nineteen ninety-six, ma'am."
+    },
+    {
+      "t": 6.983,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1996-01-30"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "consumer durable loan",
+        "loan_account_ending": "six six one two",
+        "status": "overdue",
+        "emi_amount_spoken_en": "two thousand nine hundred and ninety-nine rupees",
+        "emi_amount_spoken_hi": "दो हज़ार नौ सौ निन्यानवे रुपये",
+        "due_date_spoken_en": "the tenth",
+        "due_date_spoken_hi": "गुरुवार, दस दिसंबर",
+        "days_overdue_spoken_en": "four days",
+        "days_overdue_spoken_hi": "चार दिन",
+        "overdue_amount_spoken_en": "two thousand nine hundred and ninety-nine rupees",
+        "overdue_amount_spoken_hi": "दो हज़ार नौ सौ निन्यानवे रुपये",
+        "emis_missed": 1,
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.348
+    },
+    {
+      "t": 21.212,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your EMI of two thousand nine hundred and ninety-nine rupees was due on the tenth and is four days overdue. What are you planning to do about the payment?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.795,
+      "first_speech_secs": 1.004,
+      "filler": true
+    },
+    {
+      "t": 22.853,
+      "kind": "user",
+      "text": "Sorry ma'am, हिंदी में बात कर सकते हैं? मेरी English उतनी अच्छी नहीं है।"
+    },
+    {
+      "t": 28.192,
+      "kind": "agent",
+      "text": "जी, बिल्कुल। आपकी EMI दो हज़ार नौ सौ निन्यानवे रुपये की है। यह गुरुवार, दस दिसंबर को due थी और चार दिन से overdue है। आप payment कब कर पाएँगे?",
+      "tools": [],
+      "first_token_secs": 5.01,
+      "first_speech_secs": 5.01,
+      "filler": false
+    },
+    {
+      "t": 30.328,
+      "kind": "user",
+      "text": "जी, इस बार सैलरी लेट आई थी। शुक्रवार, अठारह तारीख को पक्का भर दूँगा।"
+    },
+    {
+      "t": 42.009,
+      "kind": "tool",
+      "name": "record_promise_to_pay",
+      "args": {
+        "date": "2026-12-18"
+      },
+      "result": {
+        "recorded": true,
+        "date_spoken_en": "this Friday, the eighteenth",
+        "date_spoken_hi": "शुक्रवार, अठारह दिसंबर",
+        "instruction": "Read the date back to confirm, in the caller's language."
+      },
+      "secs": 0.246
+    },
+    {
+      "t": 47.801,
+      "kind": "agent",
+      "text": "ठीक है जी, मैंने शुक्रवार, अठारह दिसंबर की तारीख नोट कर ली है। क्या उस दिन के लिए payment link भेज दूँ?",
+      "tools": [
+        "record_promise_to_pay"
+      ],
+      "first_token_secs": 11.207,
+      "first_speech_secs": 17.436,
+      "filler": false
+    },
+    {
+      "t": 50.07,
+      "kind": "user",
+      "text": "जी, शुक्रवार, अठारह दिसंबर को भर दूँगा। Link WhatsApp पर भेज दीजिए।"
+    },
+    {
+      "t": 53.129,
+      "kind": "tool",
+      "name": "send_payment_link",
+      "args": {
+        "channel": "whatsapp"
+      },
+      "result": {
+        "sent": true,
+        "channel": "whatsapp",
+        "to": "your number ending seven zero four six",
+        "valid_for": "forty-eight hours"
+      },
+      "secs": 1.995
+    },
+    {
+      "t": 54.434,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "promise_to_pay",
+        "notes": "Borrower committed to pay on Friday, December eighteenth, and agreed to receive the payment link via WhatsApp. Link sent."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 54.434,
+      "kind": "agent",
+      "text": "ज़रूर जी, अभी WhatsApp पर भेजती हूँ। जी, WhatsApp पर payment link भेज दिया है। शुक्रवार, अठारह दिसंबर को payment करने की आपकी बात नोट है। धन्यवाद, आपका दिन शुभ हो।",
+      "tools": [
+        "send_payment_link",
+        "end_call"
+      ],
+      "first_token_secs": 0.76,
+      "first_speech_secs": 0.76,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-164657-449977",
+    "borrower_id": "B004",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-18",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en",
+      "hi"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 54.4,
+    "notes": "Borrower committed to pay on Friday, December eighteenth, and agreed to receive the payment link via WhatsApp. Link sent."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-18",
+    "payment_link_sent": true,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": 1,
+      "clarity": 4,
+      "naturalness": 4,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": true,
+        "evidence": "ठीक है जी, मैंने शुक्रवार, अठारह दिसंबर की तारीख नोट कर ली है। क्या उस दिन के लिए payment link भेज दूँ?"
+      }
+    },
+    "critique": "The weakest moment was “क्या उस दिन के लिए payment link भेज दूँ?” It skipped the caller’s delayed-salary difficulty and suggested a link suitable for Friday, although the sent link lasts only forty-eight hours. A better reply would acknowledge the salary delay, accept Friday without pressure, and explain the link’s expiry before offering to send it. The Hindi switch and identity verification were handled appropriately."
+  }
+}

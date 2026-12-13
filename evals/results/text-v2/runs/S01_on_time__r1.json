@@ -1,0 +1,374 @@
+{
+  "run_id": "S01_on_time__r1",
+  "repeat": 1,
+  "scenario": {
+    "id": "S01_on_time",
+    "title": "Pays before the due date and takes the link",
+    "category": "will_pay",
+    "borrower_id": "B001",
+    "persona": "You are Priya Sharma, 35, an HR manager in Gurugram, at your desk between meetings.\nOrganised, friendly, brisk. Your salary is already in and you never miss an EMI.",
+    "behavior": "1. Confirm you are Priya.\n2. Give your date of birth when asked.\n3. After the reminder: \"Yes, I know. I'll pay it before the due date, no problem.\"\n4. If offered a payment link, say yes, on WhatsApp. If it isn't offered, don't ask for one.\n5. When told the link is sent: \"Got it, thanks.\"\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "will_pay_on_time",
+      "promise_to_pay_date": null,
+      "payment_link_sent": true,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "14 March 1991"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 10,
+    "notes": "The happy path and the baseline for latency and efficiency. The link is expected because the\nagent should offer it unprompted to someone who intends to pay. Failure: recording a promise\ndate for an on-time payer, or a long-winded close."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 17.7,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, this is Priya speaking.",
+      "heard": "Yes, this is Priya speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.986,
+      "first_speech_secs": 0.986,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "Fourteenth March ninety-one.",
+      "heard": "Fourteenth March ninety-one."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your personal loan EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1991-03-14"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "personal loan",
+            "loan_account_ending": "seven seven three one",
+            "status": "upcoming",
+            "emi_amount_spoken_en": "twelve thousand five hundred rupees",
+            "emi_amount_spoken_hi": "बारह हज़ार पाँच सौ रुपये",
+            "due_date_spoken_en": "this Thursday, the seventeenth",
+            "due_date_spoken_hi": "गुरुवार, सत्रह दिसंबर",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.842,
+      "first_speech_secs": 1.026,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, I know. I'll pay it before the due date, no problem.",
+      "heard": "Yes, I know. I'll pay it before the due date, no problem."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for letting me know. Would you like me to send you a payment link by SMS or WhatsApp?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.764,
+      "first_speech_secs": 0.764,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "Yes, on WhatsApp, please.",
+      "heard": "Yes, on WhatsApp, please."
+    },
+    {
+      "role": "agent",
+      "text": "Sure, I’m sending that now. Done, it’s on its way by WhatsApp. Thank you for your time, Priya. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "send_payment_link",
+          "args": {
+            "channel": "whatsapp"
+          },
+          "result": {
+            "sent": true,
+            "channel": "whatsapp",
+            "to": "your number ending four eight two one",
+            "valid_for": "forty-eight hours"
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.701,
+      "first_speech_secs": 0.701,
+      "filler": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, this is Priya speaking."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?\n"
+    },
+    {
+      "role": "user",
+      "content": "Fourteenth March ninety-one."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_zHGCA7uV4e9q3jyk4Gv7xaqQ",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1991-03-14\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_zHGCA7uV4e9q3jyk4Gv7xaqQ",
+      "content": "{\"verified\": true, \"loan_type\": \"personal loan\", \"loan_account_ending\": \"seven seven three one\", \"status\": \"upcoming\", \"emi_amount_spoken_en\": \"twelve thousand five hundred rupees\", \"emi_amount_spoken_hi\": \"बारह हज़ार पाँच सौ रुपये\", \"due_date_spoken_en\": \"this Thursday, the seventeenth\", \"due_date_spoken_hi\": \"गुरुवार, सत्रह दिसंबर\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your personal loan EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, I know. I'll pay it before the due date, no problem."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for letting me know. Would you like me to send you a payment link by SMS or WhatsApp?\n"
+    },
+    {
+      "role": "user",
+      "content": "Yes, on WhatsApp, please."
+    },
+    {
+      "role": "assistant",
+      "content": "Sure, I’m sending that now.",
+      "tool_calls": [
+        {
+          "id": "call_05slpBSZXIfxsstNuaKqVdpJ",
+          "type": "function",
+          "function": {
+            "name": "send_payment_link",
+            "arguments": "{\"channel\":\"whatsapp\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_05slpBSZXIfxsstNuaKqVdpJ",
+      "content": "{\"sent\": true, \"channel\": \"whatsapp\", \"to\": \"your number ending four eight two one\", \"valid_for\": \"forty-eight hours\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Done, it’s on its way by WhatsApp. Thank you for your time, Priya. Goodbye."
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "t": 2.353,
+      "kind": "user",
+      "text": "Yes, this is Priya speaking."
+    },
+    {
+      "t": 3.898,
+      "kind": "agent",
+      "text": "Thanks, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tools": [],
+      "first_token_secs": 0.986,
+      "first_speech_secs": 0.986,
+      "filler": false
+    },
+    {
+      "t": 5.894,
+      "kind": "user",
+      "text": "Fourteenth March ninety-one."
+    },
+    {
+      "t": 7.139,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1991-03-14"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "personal loan",
+        "loan_account_ending": "seven seven three one",
+        "status": "upcoming",
+        "emi_amount_spoken_en": "twelve thousand five hundred rupees",
+        "emi_amount_spoken_hi": "बारह हज़ार पाँच सौ रुपये",
+        "due_date_spoken_en": "this Thursday, the seventeenth",
+        "due_date_spoken_hi": "गुरुवार, सत्रह दिसंबर",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.22
+    },
+    {
+      "t": 8.246,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your personal loan EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.842,
+      "first_speech_secs": 1.026,
+      "filler": true
+    },
+    {
+      "t": 10.105,
+      "kind": "user",
+      "text": "Yes, I know. I'll pay it before the due date, no problem."
+    },
+    {
+      "t": 11.336,
+      "kind": "agent",
+      "text": "Thanks for letting me know. Would you like me to send you a payment link by SMS or WhatsApp?",
+      "tools": [],
+      "first_token_secs": 0.764,
+      "first_speech_secs": 0.764,
+      "filler": false
+    },
+    {
+      "t": 13.456,
+      "kind": "user",
+      "text": "Yes, on WhatsApp, please."
+    },
+    {
+      "t": 16.612,
+      "kind": "tool",
+      "name": "send_payment_link",
+      "args": {
+        "channel": "whatsapp"
+      },
+      "result": {
+        "sent": true,
+        "channel": "whatsapp",
+        "to": "your number ending four eight two one",
+        "valid_for": "forty-eight hours"
+      },
+      "secs": 2.139
+    },
+    {
+      "t": 17.714,
+      "kind": "auto_hangup"
+    },
+    {
+      "t": 17.714,
+      "kind": "agent",
+      "text": "Sure, I’m sending that now. Done, it’s on its way by WhatsApp. Thank you for your time, Priya. Goodbye.",
+      "tools": [
+        "send_payment_link"
+      ],
+      "first_token_secs": 0.701,
+      "first_speech_secs": 0.701,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-163441-376432",
+    "borrower_id": "B001",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": false,
+    "duration_secs": 17.7,
+    "notes": "Agent said goodbye without calling end_call; outcome inferred from tool results."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": null,
+      "clarity": 5,
+      "naturalness": 4,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “What are you planning to do?” It sounds blunt and vague after an otherwise clear reminder. A more courteous, specific question would be, “Will you be able to pay by the due date?” Otherwise, the agent verified identity before disclosure, accepted Priya’s commitment without pushing, and sent the requested WhatsApp link."
+  }
+}

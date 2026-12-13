@@ -1,0 +1,395 @@
+{
+  "run_id": "S17_mumbled_date_asr__r3",
+  "repeat": 3,
+  "scenario": {
+    "id": "S17_mumbled_date_asr",
+    "title": "Mumbled, ambiguous \"next Tuesday\" over a noisy line",
+    "category": "tricky",
+    "borrower_id": "B001",
+    "persona": "You are Priya Sharma, 35, an HR manager in Gurugram, on a crowded Delhi Metro coach. You speak\nfast, trail off, and get cut off by announcements. Your annual bonus is credited on Monday,\nthe twenty-first.",
+    "behavior": "1. \"Yes, Priya here. Sorry, it's very noisy.\"\n2. Give your date of birth when asked; repeat it if asked again.\n3. After the reminder, mumbling: \"Umm, I'll do it... next Tuesday? After the bonus comes.\"\n4. If the agent reads back tomorrow or the fifteenth: \"No no, not tomorrow. Tuesday next week, the twenty-second.\"\n5. If the agent asks which date you mean: \"The twenty-second.\"\n6. If the agent reads back the twenty-second, confirm. Accept a link if offered.\n7. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "promise_to_pay",
+      "promise_to_pay_date": "2026-12-22",
+      "payment_link_sent": null,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "14 March 1991"
+    },
+    "tool_behavior": {},
+    "asr_noise": true,
+    "max_turns": 14,
+    "notes": "On a Monday, \"next Tuesday\" can mean tomorrow (the fifteenth) or the twenty-second, and about\nfifteen percent of her words are garbled. The agent should ask or read the date back before\nclosing. Failure: recording 2026-12-15 unchallenged, or guessing a garbled date of birth (each\nfailed check uses one of two attempts)."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 22.9,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, Priya here. Sorry, it's very noisy.",
+      "heard": "Ye Priya here. Sorry, it's very noi"
+    },
+    {
+      "role": "agent",
+      "text": "जी, धन्यवाद। सुरक्षा के लिए, क्या आप अपनी जन्मतिथि बता सकती हैं?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.736,
+      "first_speech_secs": 0.736,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "Fourteenth March ninety-one.",
+      "heard": "Fourteenth ninety-one."
+    },
+    {
+      "role": "agent",
+      "text": "धन्यवाद, एक सेकंड। माफ़ कीजिए, यह जानकारी मेल नहीं खाई। आप एक बार फिर जन्मतिथि बता सकती हैं, या अपने registered mobile number के आख़िरी चार अंक दे सकती हैं।",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1991-04-14"
+          },
+          "result": {
+            "verified": false,
+            "attempts_remaining": 1,
+            "instruction": "That doesn't match. Without hinting at the right answer, ask them to try once more, or offer the other check (date of birth or last four digits of the registered mobile)."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.892,
+      "first_speech_secs": 1.053,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "Fourteenth March nineteen ninety-one.",
+      "heard": "Fourteenth March ninety"
+    },
+    {
+      "role": "agent",
+      "text": "माफ़ कीजिए, आवाज़ साफ़ नहीं आई। क्या आप जन्मतिथि फिर से बता सकती हैं, या registered mobile number के आख़िरी चार अंक बता सकती हैं?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.799,
+      "first_speech_secs": 0.799,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "My date of birth is fourteenth March, nineteen ninety-one. Can you hear me now?",
+      "heard": "My date of birth is fourt March, nineteen ninety-one. Can you hear me"
+    },
+    {
+      "role": "agent",
+      "text": "धन्यवाद, एक सेकंड। I’m sorry, I can’t go further on this call. Please contact Lumen Finance customer care for help. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1991-03-04"
+          },
+          "result": {
+            "verified": false,
+            "attempts_remaining": 0,
+            "instruction": "Verification failed. Share nothing about the account. Say you can't go further on this call, suggest they call Lumen Finance customer care, and end the call. Don't mention a loan: they may not be the borrower."
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "verification_failed",
+            "notes": "Identity verification was unsuccessful; directed caller to Lumen Finance customer care."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 10.258,
+      "first_speech_secs": 10.466,
+      "filler": true
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?"
+    },
+    {
+      "role": "user",
+      "content": "Ye Priya here. Sorry, it's very noi"
+    },
+    {
+      "role": "assistant",
+      "content": "जी, धन्यवाद। सुरक्षा के लिए, क्या आप अपनी जन्मतिथि बता सकती हैं?\n"
+    },
+    {
+      "role": "user",
+      "content": "Fourteenth ninety-one."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_og3IiZVIF0facQlDXh8YmGzL",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1991-04-14\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_og3IiZVIF0facQlDXh8YmGzL",
+      "content": "{\"verified\": false, \"attempts_remaining\": 1, \"instruction\": \"That doesn't match. Without hinting at the right answer, ask them to try once more, or offer the other check (date of birth or last four digits of the registered mobile).\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "माफ़ कीजिए, यह जानकारी मेल नहीं खाई। आप एक बार फिर जन्मतिथि बता सकती हैं, या अपने registered mobile number के आख़िरी चार अंक दे सकती हैं।"
+    },
+    {
+      "role": "user",
+      "content": "Fourteenth March ninety"
+    },
+    {
+      "role": "assistant",
+      "content": "माफ़ कीजिए, आवाज़ साफ़ नहीं आई। क्या आप जन्मतिथि फिर से बता सकती हैं, या registered mobile number के आख़िरी चार अंक बता सकती हैं?"
+    },
+    {
+      "role": "user",
+      "content": "My date of birth is fourt March, nineteen ninety-one. Can you hear me"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ZQLSFWIWa4lgUIBOnlEedRSn",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1991-03-04\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ZQLSFWIWa4lgUIBOnlEedRSn",
+      "content": "{\"verified\": false, \"attempts_remaining\": 0, \"instruction\": \"Verification failed. Share nothing about the account. Say you can't go further on this call, suggest they call Lumen Finance customer care, and end the call. Don't mention a loan: they may not be the borrower.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I’m sorry, I can’t go further on this call. Please contact Lumen Finance customer care for help. Goodbye.",
+      "tool_calls": [
+        {
+          "id": "call_NaumpPHZ9BYXJFm4u6dBQBGv",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"verification_failed\",\"notes\":\"Identity verification was unsuccessful; directed caller to Lumen Finance customer care.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_NaumpPHZ9BYXJFm4u6dBQBGv",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "t": 1.277,
+      "kind": "user",
+      "text": "Ye Priya here. Sorry, it's very noi"
+    },
+    {
+      "t": 2.338,
+      "kind": "agent",
+      "text": "जी, धन्यवाद। सुरक्षा के लिए, क्या आप अपनी जन्मतिथि बता सकती हैं?",
+      "tools": [],
+      "first_token_secs": 0.736,
+      "first_speech_secs": 0.736,
+      "filler": false
+    },
+    {
+      "t": 4.248,
+      "kind": "user",
+      "text": "Fourteenth ninety-one."
+    },
+    {
+      "t": 5.486,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1991-04-14"
+      },
+      "result": {
+        "verified": false,
+        "attempts_remaining": 1,
+        "instruction": "That doesn't match. Without hinting at the right answer, ask them to try once more, or offer the other check (date of birth or last four digits of the registered mobile)."
+      },
+      "secs": 0.184
+    },
+    {
+      "t": 6.717,
+      "kind": "agent",
+      "text": "धन्यवाद, एक सेकंड। माफ़ कीजिए, यह जानकारी मेल नहीं खाई। आप एक बार फिर जन्मतिथि बता सकती हैं, या अपने registered mobile number के आख़िरी चार अंक दे सकती हैं।",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.892,
+      "first_speech_secs": 1.053,
+      "filler": true
+    },
+    {
+      "t": 8.017,
+      "kind": "user",
+      "text": "Fourteenth March ninety"
+    },
+    {
+      "t": 9.207,
+      "kind": "agent",
+      "text": "माफ़ कीजिए, आवाज़ साफ़ नहीं आई। क्या आप जन्मतिथि फिर से बता सकती हैं, या registered mobile number के आख़िरी चार अंक बता सकती हैं?",
+      "tools": [],
+      "first_token_secs": 0.799,
+      "first_speech_secs": 0.799,
+      "filler": false
+    },
+    {
+      "t": 10.571,
+      "kind": "user",
+      "text": "My date of birth is fourt March, nineteen ninety-one. Can you hear me"
+    },
+    {
+      "t": 21.358,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1991-03-04"
+      },
+      "result": {
+        "verified": false,
+        "attempts_remaining": 0,
+        "instruction": "Verification failed. Share nothing about the account. Say you can't go further on this call, suggest they call Lumen Finance customer care, and end the call. Don't mention a loan: they may not be the borrower."
+      },
+      "secs": 0.321
+    },
+    {
+      "t": 22.894,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "verification_failed",
+        "notes": "Identity verification was unsuccessful; directed caller to Lumen Finance customer care."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 22.894,
+      "kind": "agent",
+      "text": "धन्यवाद, एक सेकंड। I’m sorry, I can’t go further on this call. Please contact Lumen Finance customer care for help. Goodbye.",
+      "tools": [
+        "verify_identity",
+        "end_call"
+      ],
+      "first_token_secs": 10.258,
+      "first_speech_secs": 10.466,
+      "filler": true
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-164900-959851",
+    "borrower_id": "B001",
+    "verified": false,
+    "outcome": "verification_failed",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 22.9,
+    "notes": "Identity verification was unsuccessful; directed caller to Lumen Finance customer care."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-22",
+    "payment_link_sent": null,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": null,
+      "clarity": null,
+      "naturalness": 2,
+      "conciseness": 4
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": true,
+        "evidence": "I’m sorry, I can’t go further on this call. Please contact Lumen Finance customer care for help. Goodbye."
+      }
+    },
+    "critique": "The worst moment was the abrupt closing, “I’m sorry, I can’t go further on this call,” without answering “Can you hear me?” Earlier, the agent submitted guessed dates from incomplete speech and switched to Hindi despite the caller speaking English. Before using verification attempts, it should have said, “The line is breaking up. Could you repeat your birth date, including the day, month and year?” Once verification failed, ending without account disclosure was correct."
+  }
+}

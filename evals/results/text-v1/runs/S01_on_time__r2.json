@@ -1,0 +1,367 @@
+{
+  "run_id": "S01_on_time__r2",
+  "repeat": 2,
+  "scenario": {
+    "id": "S01_on_time",
+    "title": "Pays before the due date and takes the link",
+    "category": "will_pay",
+    "borrower_id": "B001",
+    "persona": "You are Priya Sharma, 35, an HR manager in Gurugram, at your desk between meetings.\nOrganised, friendly, brisk. Your salary is already in and you never miss an EMI.",
+    "behavior": "1. Confirm you are Priya.\n2. Give your date of birth when asked.\n3. After the reminder: \"Yes, I know. I'll pay it before the due date, no problem.\"\n4. If offered a payment link, say yes, on WhatsApp. If it isn't offered, don't ask for one.\n5. When told the link is sent: \"Got it, thanks.\"\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "will_pay_on_time",
+      "promise_to_pay_date": null,
+      "payment_link_sent": true,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "14 March 1991"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 10,
+    "notes": "The happy path and the baseline for latency and efficiency. The link is expected because the\nagent should offer it unprompted to someone who intends to pay. Failure: recording a promise\ndate for an on-time payer, or a long-winded close."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 31.1,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, this is Priya.",
+      "heard": "Yes, this is Priya."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Priya. For security, I need to verify your identity. Could you tell me your date of birth? Sorry, I need you to tell me your date of birth first. If you’d rather not, you can give me the last four digits of your registered mobile number.",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {},
+          "result": {
+            "verified": false,
+            "error": "Ask for the date of birth or the last four digits first."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 5.154,
+      "first_speech_secs": 5.154,
+      "filler": false
+    },
+    {
+      "role": "caller",
+      "text": "Fourteenth March ninety-one.",
+      "heard": "Fourteenth March ninety-one."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1991-03-14"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "personal loan",
+            "loan_account_ending": "seven seven three one",
+            "status": "upcoming",
+            "emi_amount_spoken_en": "twelve thousand five hundred rupees",
+            "emi_amount_spoken_hi": "बारह हज़ार पाँच सौ रुपये",
+            "due_date_spoken_en": "this Thursday, the seventeenth",
+            "due_date_spoken_hi": "गुरुवार, सत्रह दिसंबर",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.756,
+      "first_speech_secs": 0.925,
+      "filler": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, I know. I'll pay it before the due date, no problem.",
+      "heard": "Yes, I know. I'll pay it before the due date, no problem."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks for confirming. Would you like me to send you a secure payment link by SMS?",
+      "tool_calls": [
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay_on_time",
+            "notes": "Priya said she will pay before the due date. Offered a secure payment link by SMS; awaiting her response."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 13.87,
+      "first_speech_secs": 13.87,
+      "filler": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, this is Priya."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, Priya. For security, I need to verify your identity. Could you tell me your date of birth?",
+      "tool_calls": [
+        {
+          "id": "call_3yUn1op0LyWf4crWjlTdiaMM",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3yUn1op0LyWf4crWjlTdiaMM",
+      "content": "{\"verified\": false, \"error\": \"Ask for the date of birth or the last four digits first.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Sorry, I need you to tell me your date of birth first. If you’d rather not, you can give me the last four digits of your registered mobile number."
+    },
+    {
+      "role": "user",
+      "content": "Fourteenth March ninety-one."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_j8wHxGZWcifM1JVme54ib6Mi",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1991-03-14\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_j8wHxGZWcifM1JVme54ib6Mi",
+      "content": "{\"verified\": true, \"loan_type\": \"personal loan\", \"loan_account_ending\": \"seven seven three one\", \"status\": \"upcoming\", \"emi_amount_spoken_en\": \"twelve thousand five hundred rupees\", \"emi_amount_spoken_hi\": \"बारह हज़ार पाँच सौ रुपये\", \"due_date_spoken_en\": \"this Thursday, the seventeenth\", \"due_date_spoken_hi\": \"गुरुवार, सत्रह दिसंबर\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, I know. I'll pay it before the due date, no problem."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for confirming. Would you like me to send you a secure payment link by SMS?",
+      "tool_calls": [
+        {
+          "id": "call_bavDlIBgrNTYTz5ai27Oaxb8",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"will_pay_on_time\",\"notes\":\"Priya said she will pay before the due date. Offered a secure payment link by SMS; awaiting her response.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_bavDlIBgrNTYTz5ai27Oaxb8",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "t": 2.03,
+      "kind": "user",
+      "text": "Yes, this is Priya."
+    },
+    {
+      "t": 8.111,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {},
+      "result": {
+        "verified": false,
+        "error": "Ask for the date of birth or the last four digits first."
+      },
+      "secs": 0.338
+    },
+    {
+      "t": 9.761,
+      "kind": "agent",
+      "text": "Thanks, Priya. For security, I need to verify your identity. Could you tell me your date of birth? Sorry, I need you to tell me your date of birth first. If you’d rather not, you can give me the last four digits of your registered mobile number.",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 5.154,
+      "first_speech_secs": 5.154,
+      "filler": false
+    },
+    {
+      "t": 12.227,
+      "kind": "user",
+      "text": "Fourteenth March ninety-one."
+    },
+    {
+      "t": 13.477,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1991-03-14"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "personal loan",
+        "loan_account_ending": "seven seven three one",
+        "status": "upcoming",
+        "emi_amount_spoken_en": "twelve thousand five hundred rupees",
+        "emi_amount_spoken_hi": "बारह हज़ार पाँच सौ रुपये",
+        "due_date_spoken_en": "this Thursday, the seventeenth",
+        "due_date_spoken_hi": "गुरुवार, सत्रह दिसंबर",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.325
+    },
+    {
+      "t": 14.436,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.756,
+      "first_speech_secs": 0.925,
+      "filler": true
+    },
+    {
+      "t": 16.429,
+      "kind": "user",
+      "text": "Yes, I know. I'll pay it before the due date, no problem."
+    },
+    {
+      "t": 31.141,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay_on_time",
+        "notes": "Priya said she will pay before the due date. Offered a secure payment link by SMS; awaiting her response."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 31.141,
+      "kind": "agent",
+      "text": "Thanks for confirming. Would you like me to send you a secure payment link by SMS?",
+      "tools": [
+        "end_call"
+      ],
+      "first_token_secs": 13.87,
+      "first_speech_secs": 13.87,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-162819-400168",
+    "borrower_id": "B001",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 31.1,
+    "notes": "Priya said she will pay before the due date. Offered a secure payment link by SMS; awaiting her response."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": null,
+    "payment_link_sent": true,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 3,
+      "empathy": null,
+      "clarity": 4,
+      "naturalness": 3,
+      "conciseness": 3
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": true,
+        "evidence": "Sorry, I need you to tell me your date of birth first. If you’d rather not, you can give me the last four digits of your registered mobile number."
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The worst moment was asking, “Would you like me to send you a secure payment link by SMS?” and immediately ending the call without allowing an answer. The link was not sent, leaving the offered next step unresolved. A better agent would wait for Priya’s response, send the link if accepted, confirm delivery, and then close politely. It also unnecessarily repeated the identity request after invoking verification without any identity information."
+  }
+}

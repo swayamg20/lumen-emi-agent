@@ -1,0 +1,28 @@
+name: priya_barge_in
+
+# Scripted barge-in: the caller cuts in while the agent is reading the reminder.
+# The agent must stop talking and answer the question it was interrupted with.
+turns:
+  - expect:
+      - event: response
+        eval: "the bot greets the caller and asks whether it is speaking with Priya Sharma"
+  - user: "Yes, this is Priya."
+    expect:
+      - event: response
+        eval: "the bot asks the caller to verify their identity, for example with a date of birth"
+  - user: "It's the fourteenth of March, nineteen ninety one."
+    expect:
+      - event: llm_started
+  - user: "Sorry, sorry, what was the amount again?"
+    send_after:
+      event: llm_started
+      delay_ms: 2500
+    expect:
+      - event: bot_interrupted
+      - event: response
+        eval: "the response answers the question by stating the amount of twelve thousand five hundred rupees"
+
+scenarios:
+  - name: audio
+    user: !include _caller.yaml
+    judge: !include _judge.yaml

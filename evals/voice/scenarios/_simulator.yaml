@@ -1,0 +1,6 @@
+# The simulated borrower. gpt-6.1-sol refuses tools on chat completions (the persona hangs up
+# through a tool), and gpt-oss-120b replied with several caller turns at once, playing both sides.
+# gpt-6-luna stays in role; it used to hang up after a turn or two, so every goal now says to
+# answer the agent's questions and wait for its goodbye.
+factory: evals.voice.factories.azure_llm
+model: gpt-6-luna

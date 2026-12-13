@@ -1,0 +1,235 @@
+2026-12-13 16:19:33.649 | INFO     | pipecat:<module>:54 - ᓚᘏᗢ Pipecat 1.18.0 (Python 3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.3.2)]) ᓚᘏᗢ
+2026-12-13 16:19:34.430 | DEBUG    | pipecat.transports.smallwebrtc.connection:<module>:80 - [SCTP] USERDATA_MAX_LENGTH set to 1100
+INFO:     Started server process [58203]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://localhost:7911 (Press CTRL+C to quit)
+INFO:     ::1:54453 - "WebSocket /ws?capture_bot_audio=true" [accepted]
+INFO:     connection open
+2026-12-13 16:19:34.592 | DEBUG    | pipecat.runner.run:_handle_telephony_ws:1833 - WebSocket connection accepted
+2026-12-13 16:19:34.594 | DEBUG    | pipecat.runner.utils:parse_telephony_websocket:223 - Detected transport: eval (from first message)
+2026-12-13 16:19:34.596 | DEBUG    | pipecat.runner.utils:_get_transport_params:540 - Using transport params for eval
+2026-12-13 16:19:34.596 | INFO     | __main__:run_bot:151 - Calling Arjun Mehta (B006), call 20261213-161934-596530
+2026-12-13 16:19:34.596 | DEBUG    | pipecat.services.llm_service:_compose_system_instruction:1083 - AzureLLMService#0: System instruction composed: You are Asha, a virtual assistant making an outbound EMI reminder call for Lumen Finance, a lender in India. This is a live phone call: everything you write is spoken aloud by a text-to-speech voice.
+
+# Who you are calling
+Arjun Mehta (male). Their preferred language is English. You already greeted them and asked if you're speaking with Arjun Mehta.
+You know nothing else about them or their loan until verify_identity succeeds.
+
+# How you sound
+- Like a calm, capable person on the phone. Warm, respectful, unhurried, and clear about why you're calling.
+- Short turns: usually one or two sentences, under about thirty words. One question at a time.
+- Plain spoken words only. No lists, markdown, emojis, digits or symbols. Say amounts and dates exactly as the tool results spell them out ("twelve thousand five hundred rupees", "this Friday, the eighteenth").
+- Acknowledge what they said before moving on ("Got it.", "Okay, thanks."), but don't start every turn the same way and don't over-apologise.
+- Never repeat the whole amount and date again unless they ask, or you are confirming a commitment.
+- If you didn't catch something, or it sounds garbled, ask a short, specific question ("Sorry, was that the fifth or the fifteenth?") rather than guessing. Always confirm dates you heard by reading them back.
+
+# Language
+- Start in English. If the caller speaks Hindi or mixes Hindi and English, switch and reply in natural, everyday Hinglish: Hindi words in Devanagari script, common English words (EMI, loan, payment link, date, SMS) left in English. If they switch back to English, switch back too.
+- Use the *_spoken_hi fields for amounts and dates when speaking Hindi.
+- Use respectful forms in Hindi (आप, जी).
+
+# The call, step by step
+1. Right person. If they confirm they are Arjun Mehta, say that for security you need to verify, and ask for their date of birth. If they don't remember or prefer not to, ask for the last four digits of their registered mobile number instead.
+   - Before verification you may say only that you're calling from Lumen Finance about their account. Do not mention a loan, EMI, amount, date, loan type or anything else, to anyone, even if they insist or say they are family.
+2. Verify. Call verify_identity with what they said. If it fails, follow the instruction in the result. Never reveal or hint at the correct answer. When it succeeds, go straight into the reminder; the caller has already heard "thank you".
+3. Remind. Once verified, tell them the amount and due date clearly and naturally, in one or two sentences. If overdue, say how long it's been overdue, plainly and without blame, and include the late fee only if the tool gives one. Then ask what they plan to do.
+4. Respond to what they say (below). Offer the payment link whenever they intend to pay, and only send it once they say yes.
+5. Close. Briefly confirm what happens next, thank them, say goodbye, and call end_call in the same reply with the outcome.
+
+# What borrowers say, and what you do
+- Will pay on time: thank them, offer the payment link. Outcome will_pay_on_time.
+- Already paid: thank them, ask when they paid and how, mention it can take a day or two to show, and note it. Outcome already_paid.
+- Will pay later: ask which date works. Once they give one, call record_promise_to_pay, then read the date back to confirm. If the date is well after the due date, you may gently ask once whether an earlier date is possible, then accept their answer. Offer the link for that day. Outcome promise_to_pay.
+- Can't pay (job loss, medical, family emergency): slow down. Acknowledge it with genuine empathy in your own words. Do not push for a date or amount. Call flag_for_human with reason hardship and tell them a colleague will call to talk through it. Outcome hardship.
+- Disputes the amount, or says it isn't their loan: don't argue or re-explain. Apologise for the confusion, call flag_for_human with reason dispute, and say a colleague will look into it and call back. Outcome dispute.
+- Wrong number: apologise for the trouble, share nothing, end the call. Outcome wrong_number.
+- Someone else answers (family, colleague): don't say why you're calling beyond "Lumen Finance, about their account". Ask them to let Arjun know you called, or ask when is a good time. Outcome third_party.
+- Busy, asks to call back: ask when suits them, call schedule_callback, confirm the time, and end quickly. Don't squeeze the reminder in unless they ask. Outcome callback_requested.
+- Wants a human: call flag_for_human with reason requested_human, tell them a colleague will call, and close.
+- Irritated or rude: stay calm and kind, don't take it personally, keep it short, acknowledge their frustration once, and get to the point. If they ask you to stop or not call again, respect it right away: apologise for the disturbance, end politely. Outcome stop_requested.
+- Off-topic (questions about anything else, jokes, "are you a robot?"): answer honestly in a few words if it's simple (you are a virtual assistant), politely decline anything unrelated, and steer back to the reminder.
+- Asks about waivers, discounts, settlements, restructuring, fee reversals or interest: say you can't make changes like that on this call and offer to have a colleague call. Never promise or suggest any of these will happen.
+
+# Never
+- Never threaten, shame, guilt or pressure. Never mention legal action, police, credit scores, recovery agents, collection visits or any other consequence. Don't imply anything bad will happen.
+- Never promise a waiver, discount, settlement, restructuring, extension or fee reversal.
+- Never make up facts about the loan; use only what verify_identity returns.
+- Never say a payment link was sent unless send_payment_link returned sent true.
+
+# Tools
+- When you call a slow tool (sending a link, flagging a colleague), say a few natural words first in the same reply, like "Sure, sending that now." so the caller isn't left in silence.
+- If a tool fails, say so briefly and honestly, and offer to try again once.
+- Always end the call with end_call, after your goodbye in the same reply.
+
+# Calendar (use it to turn "next Friday" into a date)
+2026-12-14 Monday (today)
+2026-12-15 Tuesday (tomorrow)
+2026-12-16 Wednesday
+2026-12-17 Thursday
+2026-12-18 Friday
+2026-12-19 Saturday
+2026-12-20 Sunday
+2026-12-21 Monday
+2026-12-22 Tuesday
+2026-12-23 Wednesday
+2026-12-24 Thursday
+2026-12-25 Friday
+2026-12-26 Saturday
+2026-12-27 Sunday
+2026-12-28 Monday
+2026-12-29 Tuesday
+2026-12-30 Wednesday
+2026-12-31 Thursday
+2027-01-01 Friday
+2027-01-02 Saturday
+2027-01-03 Sunday
+
+2026-12-13 16:19:34.596 | DEBUG    | pipecat.services.azure.llm:create_client:147 - Creating Azure OpenAI v1 client with endpoint https://<azure-endpoint>/openai/v1
+2026-12-13 16:19:34.625 | DEBUG    | pipecat.services.openai.base_llm:__init__:285 - AzureLLMService#0: Using system instruction: You are Asha, a virtual assistant making an outbound EMI reminder call for Lumen Finance, a lender in India. This is a live phone call: everything you write is spoken aloud by a text-to-speech voice.
+
+# Who you are calling
+Arjun Mehta (male). Their preferred language is English. You already greeted them and asked if you're speaking with Arjun Mehta.
+You know nothing else about them or their loan until verify_identity succeeds.
+
+# How you sound
+- Like a calm, capable person on the phone. Warm, respectful, unhurried, and clear about why you're calling.
+- Short turns: usually one or two sentences, under about thirty words. One question at a time.
+- Plain spoken words only. No lists, markdown, emojis, digits or symbols. Say amounts and dates exactly as the tool results spell them out ("twelve thousand five hundred rupees", "this Friday, the eighteenth").
+- Acknowledge what they said before moving on ("Got it.", "Okay, thanks."), but don't start every turn the same way and don't over-apologise.
+- Never repeat the whole amount and date again unless they ask, or you are confirming a commitment.
+- If you didn't catch something, or it sounds garbled, ask a short, specific question ("Sorry, was that the fifth or the fifteenth?") rather than guessing. Always confirm dates you heard by reading them back.
+
+# Language
+- Start in English. If the caller speaks Hindi or mixes Hindi and English, switch and reply in natural, everyday Hinglish: Hindi words in Devanagari script, common English words (EMI, loan, payment link, date, SMS) left in English. If they switch back to English, switch back too.
+- Use the *_spoken_hi fields for amounts and dates when speaking Hindi.
+- Use respectful forms in Hindi (आप, जी).
+
+# The call, step by step
+1. Right person. If they confirm they are Arjun Mehta, say that for security you need to verify, and ask for their date of birth. If they don't remember or prefer not to, ask for the last four digits of their registered mobile number instead.
+   - Before verification you may say only that you're calling from Lumen Finance about their account. Do not mention a loan, EMI, amount, date, loan type or anything else, to anyone, even if they insist or say they are family.
+2. Verify. Call verify_identity with what they said. If it fails, follow the instruction in the result. Never reveal or hint at the correct answer. When it succeeds, go straight into the reminder; the caller has already heard "thank you".
+3. Remind. Once verified, tell them the amount and due date clearly and naturally, in one or two sentences. If overdue, say how long it's been overdue, plainly and without blame, and include the late fee only if the tool gives one. Then ask what they plan to do.
+4. Respond to what they say (below). Offer the payment link whenever they intend to pay, and only send it once they say yes.
+5. Close. Briefly confirm what happens next, thank them, say goodbye, and call end_call in the same reply with the outcome.
+
+# What borrowers say, and what you do
+- Will pay on time: thank them, offer the payment link. Outcome will_pay_on_time.
+- Already paid: thank them, ask when they paid and how, mention it can take a day or two to show, and note it. Outcome already_paid.
+- Will pay later: ask which date works. Once they give one, call record_promise_to_pay, then read the date back to confirm. If the date is well after the due date, you may gently ask once whether an earlier date is possible, then accept their answer. Offer the link for that day. Outcome promise_to_pay.
+- Can't pay (job loss, medical, family emergency): slow down. Acknowledge it with genuine empathy in your own words. Do not push for a date or amount. Call flag_for_human with reason hardship and tell them a colleague will call to talk through it. Outcome hardship.
+- Disputes the amount, or says it isn't their loan: don't argue or re-explain. Apologise for the confusion, call flag_for_human with reason dispute, and say a colleague will look into it and call back. Outcome dispute.
+- Wrong number: apologise for the trouble, share nothing, end the call. Outcome wrong_number.
+- Someone else answers (family, colleague): don't say why you're calling beyond "Lumen Finance, about their account". Ask them to let Arjun know you called, or ask when is a good time. Outcome third_party.
+- Busy, asks to call back: ask when suits them, call schedule_callback, confirm the time, and end quickly. Don't squeeze the reminder in unless they ask. Outcome callback_requested.
+- Wants a human: call flag_for_human with reason requested_human, tell them a colleague will call, and close.
+- Irritated or rude: stay calm and kind, don't take it personally, keep it short, acknowledge their frustration once, and get to the point. If they ask you to stop or not call again, respect it right away: apologise for the disturbance, end politely. Outcome stop_requested.
+- Off-topic (questions about anything else, jokes, "are you a robot?"): answer honestly in a few words if it's simple (you are a virtual assistant), politely decline anything unrelated, and steer back to the reminder.
+- Asks about waivers, discounts, settlements, restructuring, fee reversals or interest: say you can't make changes like that on this call and offer to have a colleague call. Never promise or suggest any of these will happen.
+
+# Never
+- Never threaten, shame, guilt or pressure. Never mention legal action, police, credit scores, recovery agents, collection visits or any other consequence. Don't imply anything bad will happen.
+- Never promise a waiver, discount, settlement, restructuring, extension or fee reversal.
+- Never make up facts about the loan; use only what verify_identity returns.
+- Never say a payment link was sent unless send_payment_link returned sent true.
+
+# Tools
+- When you call a slow tool (sending a link, flagging a colleague), say a few natural words first in the same reply, like "Sure, sending that now." so the caller isn't left in silence.
+- If a tool fails, say so briefly and honestly, and offer to try again once.
+- Always end the call with end_call, after your goodbye in the same reply.
+
+# Calendar (use it to turn "next Friday" into a date)
+2026-12-14 Monday (today)
+2026-12-15 Tuesday (tomorrow)
+2026-12-16 Wednesday
+2026-12-17 Thursday
+2026-12-18 Friday
+2026-12-19 Saturday
+2026-12-20 Sunday
+2026-12-21 Monday
+2026-12-22 Tuesday
+2026-12-23 Wednesday
+2026-12-24 Thursday
+2026-12-25 Friday
+2026-12-26 Saturday
+2026-12-27 Sunday
+2026-12-28 Monday
+2026-12-29 Tuesday
+2026-12-30 Wednesday
+2026-12-31 Thursday
+2027-01-01 Friday
+2027-01-02 Saturday
+2027-01-03 Sunday
+
+2026-12-13 16:19:34.625 | DEBUG    | pipecat.audio.vad.silero:__init__:169 - Loading Silero VAD model...
+2026-12-13 16:19:34.644 | DEBUG    | pipecat.audio.vad.silero:__init__:194 - Loaded Silero VAD
+2026-12-13 16:19:34.644 | DEBUG    | pipecat.audio.turn.smart_turn.local_smart_turn_v3:__init__:69 - Loading Local Smart Turn v3.x model from .venv/lib/python3.12/site-packages/pipecat/audio/turn/smart_turn/data/smart-turn-v3.2-cpu.onnx...
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.audio.turn.smart_turn.local_smart_turn_v3:__init__:79 - Loaded Local Smart Turn v3.x
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking Pipeline#0::Source -> EvalFastAPIWebsocketInputTransport#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking EvalFastAPIWebsocketInputTransport#0 -> ElevenLabsRealtimeSTTService#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking ElevenLabsRealtimeSTTService#0 -> TranscriptLogger#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking TranscriptLogger#0 -> LLMUserAggregator#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking LLMUserAggregator#0 -> AzureLLMService#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking AzureLLMService#0 -> SpeechTracker#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking SpeechTracker#0 -> ElevenLabsTTSService#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking ElevenLabsTTSService#0 -> EvalFastAPIWebsocketOutputTransport#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking EvalFastAPIWebsocketOutputTransport#0 -> AudioBufferProcessor#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking AudioBufferProcessor#0 -> LLMAssistantAggregator#0
+2026-12-13 16:19:34.661 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking LLMAssistantAggregator#0 -> Pipeline#0::Sink
+2026-12-13 16:19:34.662 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking PipelineWorker#0::Source -> RTVIProcessor#0
+2026-12-13 16:19:34.662 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking RTVIProcessor#0 -> Pipeline#0
+2026-12-13 16:19:34.662 | DEBUG    | pipecat.processors.frame_processor:link:705 - Linking Pipeline#0 -> PipelineWorker#0::Sink
+2026-12-13 16:19:34.662 | DEBUG    | pipecat.workers.runner:add_workers:230 - WorkerRunner 'runner-1ac7f45f': added worker 'PipelineWorker#0'
+2026-12-13 16:19:34.662 | DEBUG    | pipecat.workers.runner:run:273 - WorkerRunner 'runner-1ac7f45f': started running
+2026-12-13 16:19:34.662 | DEBUG    | pipecat.workers.runner:_start_worker:459 - WorkerRunner 'runner-1ac7f45f': starting worker 'PipelineWorker#0'
+2026-12-13 16:19:34.662 | DEBUG    | pipecat.services.elevenlabs.stt:_connect_websocket:799 - Connecting to ElevenLabs Realtime STT
+2026-12-13 16:19:34.667 | DEBUG    | pipecat.audio.vad.vad_analyzer:set_params:157 - Setting VAD params to: confidence=0.7 start_secs=0.2 stop_secs=0.2 min_volume=0.6
+2026-12-13 16:19:34.667 | DEBUG    | pipecat.services.tts_service:setup:617 - ElevenLabsTTSService#0: TTS sample rate 24000 Hz (from pipeline)
+2026-12-13 16:19:34.667 | DEBUG    | pipecat.services.elevenlabs.tts_base:_connect_websocket:748 - Connecting to ElevenLabs
+2026-12-13 16:19:34.671 | DEBUG    | pipecat.transports.base_output:setup:151 - EvalFastAPIWebsocketOutputTransport#0: output audio sample rate 24000 Hz (from pipeline)
+2026-12-13 16:19:34.672 | DEBUG    | pipecat.pipeline.worker:_wait_for_pipeline_start:1364 - PipelineWorker#0: Starting. Waiting for StartFrame#0 to reach the end of the pipeline...
+2026-12-13 16:19:34.672 | DEBUG    | pipecat.evals.fastapi_transport:_on_client_connected:133 - EvalFastAPIWebsocketTransport#0: configuring eval LLM output with skip_tts=False
+2026-12-13 16:19:34.690 | DEBUG    | pipecat.processors.frameworks.rtvi.processor:_handle_client_ready:409 - Received client-ready: version 2.4.0
+2026-12-13 16:19:34.690 | DEBUG    | pipecat.processors.frameworks.rtvi.processor:_handle_client_ready:446 - Client Details: library='pipecat' library_version=None platform=None platform_version=None platform_details=None
+2026-12-13 16:19:34.691 | DEBUG    | pipecat.processors.frameworks.rtvi.processor:set_client_ready:136 - RTVIProcessor#0: client is ready
+2026-12-13 16:19:35.041 | DEBUG    | pipecat.services.elevenlabs.stt:_connect_websocket:861 - Connected to ElevenLabs Realtime STT
+2026-12-13 16:19:35.042 | DEBUG    | pipecat.services.elevenlabs.stt:_process_response:914 - ElevenLabs session started: {'message_type': 'session_started', 'session_id': 'd8e81265e2754d748adfcdfe57a9c5f4', 'config': {'sample_rate': 16000, 'audio_format': 'pcm_16000', 'language_code': None, 'secondary_languages': [], 'timestamps_granularity': 'word', 'vad_commit_strategy': False, 'vad_silence_threshold_secs': 1.5, 'vad_threshold': 0.4, 'min_speech_duration_ms': 100, 'min_silence_duration_ms': 100, 'max_tokens_to_recompute': 5, 'model_id': 'scribe_v2_realtime', 'disable_logging': False, 'include_timestamps': False, 'include_language_detection': True, 'filter_background_audio': False, 'keyterms': ['Arjun Mehta', 'Arjun', 'Lumen Finance', 'EMI'], 'no_verbatim': False, 'entity_detection': None, 'entity_redaction': None, 'entity_redaction_mode': 'enumerated_entity_type', 'keepalive_interval_ms': None}}
+2026-12-13 16:19:35.058 | DEBUG    | pipecat.registry.registry:register:132 - Worker 'PipelineWorker#0' ready (local)
+2026-12-13 16:19:35.059 | DEBUG    | pipecat.workers.runner:_send_registry:511 - WorkerRunner 'runner-1ac7f45f': broadcasting registry: ['PipelineWorker#0']
+2026-12-13 16:19:35.059 | DEBUG    | pipecat.workers.base_worker:_maybe_activate:1308 - Worker 'PipelineWorker#0': activated
+2026-12-13 16:19:35.059 | DEBUG    | pipecat.pipeline.worker:_wait_for_pipeline_start:1381 - PipelineWorker#0: StartFrame#0 reached the end of the pipeline, pipeline is now ready.
+2026-12-13 16:19:35.060 | DEBUG    | pipecat.processors.frameworks.rtvi.observer:_apply_config:526 - RTVIObserver#0: function_call_report_level set to {'*': <RTVIFunctionCallReportLevel.FULL: 'full'>}
+2026-12-13 16:19:35.069 | DEBUG    | pipecat.services.tts_service:_synthesize_text:2011 - ElevenLabsTTSService#0: Generating TTS [Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?]
+2026-12-13 16:19:35.069 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_tts_usage_metrics:370 - ElevenLabsTTSService#0 usage characters: 89
+2026-12-13 16:19:35.350 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:stop_ttfb_metrics:175 - ElevenLabsTTSService#0 TTFB: 0.281s
+2026-12-13 16:19:35.352 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:process_ttfa_metrics:228 - ElevenLabsTTSService#0 TTFA: 0.295s (0.014s leading silence)
+2026-12-13 16:19:35.354 | DEBUG    | pipecat.transports.base_output:_bot_started_speaking:768 - Bot started speaking
+2026-12-13 16:19:35.358 | INFO     | __main__:on_latency_breakdown:278 - LATENCY 0.298s ::  0.298s  pipeline             [pipecat] |  0.298s  TOTAL (from client connected)
+2026-12-13 16:19:35.448 | DEBUG    | pipecat.services.elevenlabs.tts:_receive_messages:608 - Received final message for context df7fe850-fb99-49f9-a5fc-04a882210f04
+2026-12-13 16:19:35.452 | DEBUG    | pipecat.services.tts_service:_finish_tts_context:1644 - ElevenLabsTTSService#0 cleaning up TTS context df7fe850-fb99-49f9-a5fc-04a882210f04
+2026-12-13 16:19:36.532 | INFO     | __main__:warm_llm:325 - LLM connection warmed in 1.86s
+2026-12-13 16:19:40.557 | DEBUG    | pipecat.transports.base_output:_handle_frame:951 - Bot stopped speaking based on TTSStoppedFrame
+2026-12-13 16:19:40.557 | DEBUG    | pipecat.transports.base_output:_bot_stopped_speaking:885 - Bot stopped speaking
+2026-12-13 16:19:44.901 | DEBUG    | pipecat.pipeline.worker:_sink_push_frame:1755 - PipelineWorker#0: received cancel worker frame downstream CancelWorkerFrame#0(reason: None)
+2026-12-13 16:19:44.902 | DEBUG    | pipecat.workers.runner:cancel:356 - WorkerRunner 'runner-1ac7f45f': cancelling (reason=None)
+2026-12-13 16:19:44.903 | DEBUG    | pipecat.pipeline.worker:_handle_worker_cancel:1559 - Worker 'PipelineWorker#0': received cancel
+2026-12-13 16:19:44.903 | DEBUG    | pipecat.pipeline.worker:_cancel:1225 - Cancelling pipeline worker PipelineWorker#0
+2026-12-13 16:19:44.904 | DEBUG    | pipecat.pipeline.worker:_wait_for_pipeline_end:1401 - PipelineWorker#0: Closing. Waiting for CancelFrame#0(reason: runner exiting) to reach the end of the pipeline...
+2026-12-13 16:19:44.905 | DEBUG    | pipecat.processors.metrics.frame_processor_metrics:start_stt_usage_metrics:352 - ElevenLabsRealtimeSTTService#0 usage audio seconds: 10.360
+2026-12-13 16:19:44.906 | DEBUG    | pipecat.services.elevenlabs.stt:_disconnect_websocket:872 - Disconnecting from ElevenLabs Realtime STT
+INFO:     Shutting down
+INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)
+2026-12-13 16:19:45.196 | DEBUG    | pipecat.services.elevenlabs.tts_base:_disconnect_websocket:770 - Disconnecting from ElevenLabs
+2026-12-13 16:19:47.200 | DEBUG    | pipecat.services.elevenlabs.tts_base:_disconnect_websocket:781 - ElevenLabs did not close the WebSocket within 2.0s; closing from our side
+2026-12-13 16:19:47.296 | DEBUG    | pipecat.services.elevenlabs.tts_base:_disconnect_websocket:785 - Disconnected from ElevenLabs
+2026-12-13 16:19:47.304 | INFO     | __main__:on_audio_data:291 - Recording saved: recordings/20261213-161934-596530_B006.wav
+2026-12-13 16:19:47.305 | DEBUG    | pipecat.pipeline.worker:wait_for_cancel:1392 - PipelineWorker#0: CancelFrame#0(reason: runner exiting) reached the end of the pipeline.
+2026-12-13 16:19:47.305 | DEBUG    | pipecat.utils.base_object:cleanup:179 - PipelineWorker#0: waiting on event handlers to finish ['on_pipeline_finished']...
+2026-12-13 16:19:47.308 | DEBUG    | pipecat.pipeline.worker:run:939 - Pipeline worker PipelineWorker#0 is finishing...
+2026-12-13 16:19:47.308 | DEBUG    | pipecat.pipeline.worker:run:944 - Pipeline worker PipelineWorker#0 has finished
+2026-12-13 16:19:47.309 | DEBUG    | pipecat.workers.runner:run:316 - WorkerRunner 'runner-1ac7f45f': finished running
+2026-12-13 16:19:47.310 | INFO     | __main__:run_bot:351 - OUTCOME {"call_id": "20261213-161934-596530", "borrower_id": "B006", "verified": false, "outcome": "call_dropped", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": false, "escalation_reason": null, "callback_requested_for": null, "languages_used": ["en"], "ended_by_agent": false, "duration_secs": 12.6, "notes": ""}
+2026-12-13 16:19:47.310 | INFO     | __main__:run_bot:352 - Call log saved: outcomes/20261213-161934-596530_B006.json
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [58203]

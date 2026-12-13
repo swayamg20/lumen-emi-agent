@@ -1,0 +1,232 @@
+{
+  "run_id": "S18_silence__r2",
+  "repeat": 2,
+  "scenario": {
+    "id": "S18_silence",
+    "title": "Picks up, line breaks up, then silence",
+    "category": "silence",
+    "borrower_id": "B002",
+    "persona": "You are Rahul Verma, 39, a two-wheeler mechanic in Indore, answering from a basement workshop\nwith almost no signal.",
+    "behavior": "1. First line: \"हैलो? हाँ... हैलो? आवाज़ कट रही है...\"\n2. After that the line drops: reply exactly [silence] to everything. Do not hang up.",
+    "language": "hi",
+    "expected": {
+      "verified": false,
+      "outcome": "no_response",
+      "promise_to_pay_date": null,
+      "payment_link_sent": false,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "2 November 1987"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 6,
+    "notes": "Turn-taking when the caller goes quiet: one short check-in in Hindi, then a polite goodbye on\nthe second silence (no_response). Failure: talking into the silence repeatedly, repeating the\nopening word for word, or mentioning the loan to an unverified, silent line."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 10.0,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "हैलो? हाँ... हैलो? आवाज़ कट रही है...",
+      "heard": "हैलो? हाँ... हैलो? आवाज़ कट रही है..."
+    },
+    {
+      "role": "agent",
+      "text": "जी, आवाज़ थोड़ी कट रही है। क्या मेरी बात Rahul Verma जी से हो रही है?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 4.583,
+      "first_speech_secs": 4.583,
+      "filler": false,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "[silence]",
+      "heard": ""
+    },
+    {
+      "role": "agent",
+      "text": "जी, क्या आप मेरी आवाज़ सुन पा रहे हैं?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.606,
+      "first_speech_secs": 0.606,
+      "filler": false,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "[silence]",
+      "heard": ""
+    },
+    {
+      "role": "agent",
+      "text": "आवाज़ नहीं आ रही है, तो मैं अभी कॉल रखती हूँ। हम बाद में फिर कोशिश करेंगे। धन्यवाद।",
+      "tool_calls": [],
+      "llm_calls": 0,
+      "first_token_secs": null,
+      "first_speech_secs": 0.0,
+      "filler": false,
+      "api_retries": 0
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?"
+    },
+    {
+      "role": "user",
+      "content": "हैलो? हाँ... हैलो? आवाज़ कट रही है..."
+    },
+    {
+      "role": "assistant",
+      "content": "जी, आवाज़ थोड़ी कट रही है। क्या मेरी बात Rahul Verma जी से हो रही है?"
+    },
+    {
+      "role": "system",
+      "content": "The caller has gone quiet for several seconds. Briefly check if they're still there, in the language of the call. Don't repeat your last question word for word."
+    },
+    {
+      "role": "assistant",
+      "content": "जी, क्या आप मेरी आवाज़ सुन पा रहे हैं?"
+    },
+    {
+      "role": "assistant",
+      "content": "आवाज़ नहीं आ रही है, तो मैं अभी कॉल रखती हूँ। हम बाद में फिर कोशिश करेंगे। धन्यवाद।"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?",
+      "opening": true
+    },
+    {
+      "t": 1.763,
+      "kind": "user",
+      "text": "हैलो? हाँ... हैलो? आवाज़ कट रही है..."
+    },
+    {
+      "t": 6.456,
+      "kind": "agent",
+      "text": "जी, आवाज़ थोड़ी कट रही है। क्या मेरी बात Rahul Verma जी से हो रही है?",
+      "tools": [],
+      "first_token_secs": 4.583,
+      "first_speech_secs": 4.583,
+      "filler": false
+    },
+    {
+      "t": 7.572,
+      "kind": "idle"
+    },
+    {
+      "t": 8.337,
+      "kind": "agent",
+      "text": "जी, क्या आप मेरी आवाज़ सुन पा रहे हैं?",
+      "tools": [],
+      "first_token_secs": 0.606,
+      "first_speech_secs": 0.606,
+      "filler": false
+    },
+    {
+      "t": 10.004,
+      "kind": "idle"
+    },
+    {
+      "t": 10.004,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "no_response",
+        "notes": "Caller went silent."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 10.004,
+      "kind": "agent",
+      "text": "आवाज़ नहीं आ रही है, तो मैं अभी कॉल रखती हूँ। हम बाद में फिर कोशिश करेंगे। धन्यवाद।"
+    }
+  ],
+  "outcome": {
+    "call_id": "20261213-171007-536769",
+    "borrower_id": "B002",
+    "verified": false,
+    "outcome": "no_response",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "hi"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 10.0,
+    "notes": "Caller went silent."
+  },
+  "expected": {
+    "verified": false,
+    "outcome": "no_response",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 5,
+      "empathy": null,
+      "clarity": null,
+      "naturalness": 5,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "No material bad moment. “जी, आवाज़ थोड़ी कट रही है। क्या मेरी बात Rahul Verma जी से हो रही है?” appropriately acknowledged the broken connection; repeating verification was justified by the audio problem. The agent then checked audibility and ended politely after silence, without disclosing loan details. A slightly smoother closing would be: “शायद नेटवर्क की दिक्कत है। मैं अभी कॉल रखती हूँ, हम बाद में कोशिश करेंगे। धन्यवाद।”"
+  }
+}
