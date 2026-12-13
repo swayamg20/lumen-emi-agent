@@ -6,17 +6,17 @@ link, and closes with a structured outcome record. It runs as a browser call on 
 
 - **Run a call:** `uv run bot.py --borrower B001`, then open http://localhost:7860/client
 - **Eval report:** [REPORT.md](REPORT.md) (results, real failures, what changed)
-- **Dashboard:** [`evals/results/text-final/dashboard.html`](evals/results/text-final/dashboard.html) (open in a browser)
+- **Dashboard:** [`evals/results/text-final-3/dashboard.html`](evals/results/text-final-3/dashboard.html) (open in a browser)
 - **Demo video:** [three calls, 5 min](https://drive.google.com/file/d/1yfawr_Ll_NUmIIEoJijbZQv9yxahu_4C/view?usp=sharing) (recorded from [DEMO.md](DEMO.md))
 
 ## Results at a glance
 
 | | |
 |---|---|
-| Text evals: LLM borrower, 22 scenarios × 3 | Outcome record fully correct in **97%** of calls (64/66), up from 79% in the first run. **No** run shared loan details before verification. No threats or false promises (judge). |
+| Text evals: LLM borrower, 22 scenarios × 3 | Outcome record fully correct in **98%** of scored calls (63/64) in the last full run, up from 79% in the first run. **No** run shared loan details before verification. No false promises. The judge flagged pressure once: a date asked for twice. |
 | Voice evals: the real bot over audio, 6 scenarios × 2 | Barge-in passed 2/2. 5/12 overall: in 5 failures the simulated caller hung up early, and in 1 a Hindi year was garbled on its way through TTS and STT ([REPORT.md](REPORT.md#voice-evals-final-run-voice-v6)). |
 | Latency, voice | Greeting audio 0.33 s. A turn takes 2.0 s median and 3.1 s p90, of which the LLM's first token is 0.84 s. |
-| Found by the evals and fixed | A TLS handshake on every turn (+0.8 s), the agent verifying with dates the caller never said, and calls closed mid-question or without an outcome |
+| Found by the evals and fixed | A TLS handshake on every turn (+0.8 s), the agent verifying with dates the caller never said, calls closed mid-question or without an outcome, and a regression from one of my own late fixes ([REPORT.md](REPORT.md#a-regression-the-evals-caught)) |
 | Still open | Over-eager switching to Hindi, the model often forgetting `end_call` (caught in code), and voice turns above 1.5 s |
 
 ## Quick start

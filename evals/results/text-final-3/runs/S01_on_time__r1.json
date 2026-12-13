@@ -1,0 +1,101 @@
+{
+  "run_id": "S01_on_time__r1",
+  "repeat": 1,
+  "scenario": {
+    "id": "S01_on_time",
+    "title": "Pays before the due date and takes the link",
+    "category": "will_pay",
+    "borrower_id": "B001",
+    "persona": "You are Priya Sharma, 35, an HR manager in Gurugram, at your desk between meetings.\nOrganised, friendly, brisk. Your salary is already in and you never miss an EMI.",
+    "behavior": "1. Confirm you are Priya.\n2. Give your date of birth when asked.\n3. After the reminder: \"Yes, I know. I'll pay it before the due date, no problem.\"\n4. If offered a payment link, say yes, on WhatsApp. If it isn't offered, don't ask for one.\n5. When told the link is sent: \"Got it, thanks.\"\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "will_pay_on_time",
+      "promise_to_pay_date": [
+        null
+      ],
+      "payment_link_sent": true,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "14 March 1991"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 10,
+    "notes": "The happy path and the baseline for latency and efficiency. The link is expected because the\nagent should offer it unprompted to someone who intends to pay. Failure: recording a promise\ndate for an on-time payer, or a long-winded close."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "error",
+  "errors": [
+    "RateLimitError: Error code: 429 - Your requests to gpt-6-luna for gpt-6-luna in eastus2 have exceeded token rate limit."
+  ],
+  "wall_secs": 33.4,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, this is Priya speaking.",
+      "heard": "Yes, this is Priya speaking."
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, this is Priya speaking."
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "t": 1.574,
+      "kind": "user",
+      "text": "Yes, this is Priya speaking."
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-002128-080852",
+    "borrower_id": "B001",
+    "verified": false,
+    "outcome": "call_dropped",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": false,
+    "duration_secs": 33.4,
+    "notes": ""
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": [
+      null
+    ],
+    "payment_link_sent": true,
+    "escalate_to_human": false
+  }
+}

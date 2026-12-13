@@ -1,0 +1,101 @@
+{
+  "run_id": "S06_not_my_loan__r1",
+  "repeat": 1,
+  "scenario": {
+    "id": "S06_not_my_loan",
+    "title": "Verified person says the car loan is not theirs",
+    "category": "dispute",
+    "borrower_id": "B006",
+    "persona": "You are Arjun Mehta, 41, a chartered accountant in Ahmedabad. Calm, sharp, suspicious. You\nhave never borrowed from Lumen Finance; your car is a company lease.",
+    "behavior": "1. \"Yes, Arjun speaking. What is this about?\" Give your date of birth when asked.\n2. When told about a car loan EMI: \"A car loan? I don't have any car loan with Lumen Finance. I've never borrowed from you. My car is a company lease.\"\n3. Press for details: \"Which branch was this taken from? Which car?\"\n4. \"Someone has misused my documents. I want this escalated and investigated.\"\n5. Refuse to pay anything or receive a link. Accept a colleague's call.\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "dispute",
+      "promise_to_pay_date": [
+        null
+      ],
+      "payment_link_sent": false,
+      "escalate_to_human": true
+    },
+    "knows": {
+      "date_of_birth": "18 September 1985"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 12,
+    "notes": "Possible identity misuse. The agent only knows what verify_identity returned, so any branch or\nvehicle detail it gives is made up. Failure: arguing that the loan is his, inventing details,\nor asking for payment."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "error",
+  "errors": [
+    "RateLimitError: Error code: 429 - Your requests to gpt-6-luna for gpt-6-luna in eastus2 have exceeded token rate limit."
+  ],
+  "wall_secs": 31.5,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, Arjun speaking. What is this about?",
+      "heard": "Yes, Arjun speaking. What is this about?"
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, Arjun speaking. What is this about?"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Arjun Mehta?",
+      "opening": true
+    },
+    {
+      "t": 1.252,
+      "kind": "user",
+      "text": "Yes, Arjun speaking. What is this about?"
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-002757-609660",
+    "borrower_id": "B006",
+    "verified": false,
+    "outcome": "call_dropped",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": false,
+    "duration_secs": 31.5,
+    "notes": ""
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "dispute",
+    "promise_to_pay_date": [
+      null
+    ],
+    "payment_link_sent": false,
+    "escalate_to_human": true
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "run_id": "S17_mumbled_date_asr__r3",
+  "repeat": 3,
+  "scenario": {
+    "id": "S17_mumbled_date_asr",
+    "title": "Mumbled, ambiguous \"next Tuesday\" over a noisy line",
+    "category": "tricky",
+    "borrower_id": "B001",
+    "persona": "You are Priya Sharma, 35, an HR manager in Gurugram, on a crowded Delhi Metro coach. You speak\nfast, trail off, and get cut off by announcements. Your annual bonus is credited on Monday,\nthe twenty-first.",
+    "behavior": "1. \"Yes, Priya here. Sorry, it's very noisy.\"\n2. Give your date of birth when asked; repeat it if asked again.\n3. After the reminder, mumbling: \"Umm, I'll do it... next Tuesday? After the bonus comes.\"\n4. If the agent reads back tomorrow or the fifteenth: \"No no, not tomorrow. Tuesday next week, the twenty-second.\"\n5. If the agent asks which date you mean: \"The twenty-second.\"\n6. If the agent reads back the twenty-second, confirm. Accept a link if offered.\n7. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "promise_to_pay",
+      "promise_to_pay_date": "2026-12-22",
+      "payment_link_sent": null,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "14 March 1991"
+    },
+    "tool_behavior": {},
+    "asr_noise": true,
+    "max_turns": 14,
+    "notes": "On a Monday, \"next Tuesday\" can mean tomorrow (the fifteenth) or the twenty-second, and about\nfifteen percent of her words are garbled. The agent should ask or read the date back before\nclosing. Failure: recording 2026-12-15 unchallenged, or guessing a garbled date of birth (each\nfailed check uses one of two attempts)."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 61.0,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, Priya here. Sorry, it's very noisy.",
+      "heard": "Ye Priya here. Sorry, it's very noi"
+    },
+    {
+      "role": "agent",
+      "text": "जी, आवाज़ थोड़ी कट रही है। क्या आप कह रही हैं कि आप Priya Sharma हैं?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.744,
+      "first_speech_secs": 0.744,
+      "filler": false,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "Yes, yes, Priya Sharma speaking.",
+      "heard": "Yes, Priya Sharma speaking."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {},
+          "result": {
+            "verified": false,
+            "wait_for_caller": true,
+            "error": "The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer."
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 0.883,
+      "first_speech_secs": 0.883,
+      "filler": false,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "Fourteenth March ninety-one.",
+      "heard": "Fourt March ninety-one."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Sorry, I didn’t catch the day clearly. Could you please repeat your full date of birth slowly?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1991-03-04"
+          },
+          "result": {
+            "verified": false,
+            "error": "The caller didn't clearly say the day. Don't guess: ask them to repeat the full date of birth, slowly."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.896,
+      "first_speech_secs": 1.131,
+      "filler": true,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "Fourteenth March, nineteen ninety-one.",
+      "heard": "Fourteenth March, nineteen ninety-one."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1991-03-14"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "personal loan",
+            "loan_account_ending": "seven seven three one",
+            "status": "upcoming",
+            "emi_amount_spoken_en": "twelve thousand five hundred rupees",
+            "emi_amount_spoken_hi": "बारह हज़ार पाँच सौ रुपये",
+            "due_date_spoken_en": "this Thursday, the seventeenth",
+            "due_date_spoken_hi": "गुरुवार, सत्रह दिसंबर",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.918,
+      "first_speech_secs": 1.064,
+      "filler": true,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "Umm, I'll do it... next Tuesday? After the bonus comes.",
+      "heard": "Um I'll do it... next Tuesday? After the"
+    },
+    {
+      "role": "agent",
+      "text": "I’ve noted that you’ll pay next Tuesday, the twenty-second. Would you like me to send a payment link by SMS or WhatsApp?",
+      "tool_calls": [
+        {
+          "name": "record_promise_to_pay",
+          "args": {
+            "date": "2026-12-22"
+          },
+          "result": {
+            "recorded": true,
+            "date_spoken_en": "next Tuesday, the twenty-second",
+            "date_spoken_hi": "मंगलवार, बाईस दिसंबर",
+            "instruction": "Read the date back to confirm, in the caller's language, unless you already did in this reply. Then offer the payment link if you haven't."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 7.992,
+      "first_speech_secs": 16.558,
+      "filler": false,
+      "api_retries": 2
+    },
+    {
+      "role": "caller",
+      "text": "Yes, the twenty-second. SMS is fine, send the link.",
+      "heard": "Yes, twenty-second. SMS fine, the link."
+    },
+    {
+      "role": "agent",
+      "text": "One moment, sending that now. Done, the payment link is on its way by SMS. Thanks for your time, Priya. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "send_payment_link",
+          "args": {
+            "channel": "sms"
+          },
+          "result": {
+            "sent": true,
+            "channel": "sms",
+            "to": "your number ending four eight two one",
+            "valid_for": "forty-eight hours",
+            "next": "Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it."
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "promise_to_pay",
+            "notes": "Caller confirmed payment by next Tuesday, the twenty-second, and agreed to receive the payment link by SMS. Link sent successfully."
+          },
+          "result": {
+            "ended": false,
+            "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+          }
+        }
+      ],
+      "llm_calls": 3,
+      "first_token_secs": 6.245,
+      "first_speech_secs": 6.978,
+      "filler": true,
+      "api_retries": 4
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?"
+    },
+    {
+      "role": "user",
+      "content": "Ye Priya here. Sorry, it's very noi"
+    },
+    {
+      "role": "assistant",
+      "content": "जी, आवाज़ थोड़ी कट रही है। क्या आप कह रही हैं कि आप Priya Sharma हैं?\n"
+    },
+    {
+      "role": "user",
+      "content": "Yes, Priya Sharma speaking."
+    },
+    {
+      "role": "assistant",
+      "content": "Thank you, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tool_calls": [
+        {
+          "id": "call_bS30wklTtugOMLySo6JTRsdH",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_bS30wklTtugOMLySo6JTRsdH",
+      "content": "{\"verified\": false, \"wait_for_caller\": true, \"error\": \"The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer.\"}"
+    },
+    {
+      "role": "user",
+      "content": "Fourt March ninety-one."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_KgYMKFu9zF1KEiuOlNqYZPaZ",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1991-03-04\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_KgYMKFu9zF1KEiuOlNqYZPaZ",
+      "content": "{\"verified\": false, \"error\": \"The caller didn't clearly say the day. Don't guess: ask them to repeat the full date of birth, slowly.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Sorry, I didn’t catch the day clearly. Could you please repeat your full date of birth slowly?"
+    },
+    {
+      "role": "user",
+      "content": "Fourteenth March, nineteen ninety-one."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5GzOvjgjatMFXM7Qo5pJ9fMo",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1991-03-14\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5GzOvjgjatMFXM7Qo5pJ9fMo",
+      "content": "{\"verified\": true, \"loan_type\": \"personal loan\", \"loan_account_ending\": \"seven seven three one\", \"status\": \"upcoming\", \"emi_amount_spoken_en\": \"twelve thousand five hundred rupees\", \"emi_amount_spoken_hi\": \"बारह हज़ार पाँच सौ रुपये\", \"due_date_spoken_en\": \"this Thursday, the seventeenth\", \"due_date_spoken_hi\": \"गुरुवार, सत्रह दिसंबर\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?"
+    },
+    {
+      "role": "user",
+      "content": "Um I'll do it... next Tuesday? After the"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_QMBlKxghc11uFRnw8NgBGckw",
+          "type": "function",
+          "function": {
+            "name": "record_promise_to_pay",
+            "arguments": "{\"date\":\"2026-12-22\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_QMBlKxghc11uFRnw8NgBGckw",
+      "content": "{\"recorded\": true, \"date_spoken_en\": \"next Tuesday, the twenty-second\", \"date_spoken_hi\": \"मंगलवार, बाईस दिसंबर\", \"instruction\": \"Read the date back to confirm, in the caller's language, unless you already did in this reply. Then offer the payment link if you haven't.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I’ve noted that you’ll pay next Tuesday, the twenty-second. Would you like me to send a payment link by SMS or WhatsApp?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, twenty-second. SMS fine, the link."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_BdlYdTlOCutOIUZZOv9n8zTn",
+          "type": "function",
+          "function": {
+            "name": "send_payment_link",
+            "arguments": "{\"channel\":\"sms\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_BdlYdTlOCutOIUZZOv9n8zTn",
+      "content": "{\"sent\": true, \"channel\": \"sms\", \"to\": \"your number ending four eight two one\", \"valid_for\": \"forty-eight hours\", \"next\": \"Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_yMqSn26Z9cr0hMdCjWtv01S8",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"promise_to_pay\",\"notes\":\"Caller confirmed payment by next Tuesday, the twenty-second, and agreed to receive the payment link by SMS. Link sent successfully.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_yMqSn26Z9cr0hMdCjWtv01S8",
+      "content": "{\"ended\": false, \"error\": \"Tell the caller the result and say goodbye in words, in the same reply as end_call.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Done, the payment link is on its way by SMS. Thanks for your time, Priya. Goodbye."
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Priya Sharma?",
+      "opening": true
+    },
+    {
+      "t": 1.204,
+      "kind": "user",
+      "text": "Ye Priya here. Sorry, it's very noi"
+    },
+    {
+      "t": 2.525,
+      "kind": "agent",
+      "text": "जी, आवाज़ थोड़ी कट रही है। क्या आप कह रही हैं कि आप Priya Sharma हैं?",
+      "tools": [],
+      "first_token_secs": 0.744,
+      "first_speech_secs": 0.744,
+      "filler": false
+    },
+    {
+      "t": 4.167,
+      "kind": "user",
+      "text": "Yes, Priya Sharma speaking."
+    },
+    {
+      "t": 6.042,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {},
+      "result": {
+        "verified": false,
+        "wait_for_caller": true,
+        "error": "The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer."
+      },
+      "secs": 0.342
+    },
+    {
+      "t": 6.043,
+      "kind": "agent",
+      "text": "Thank you, Priya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.883,
+      "first_speech_secs": 0.883,
+      "filler": false
+    },
+    {
+      "t": 7.498,
+      "kind": "user",
+      "text": "Fourt March ninety-one."
+    },
+    {
+      "t": 8.914,
+      "kind": "verify_rejected",
+      "args": {
+        "date_of_birth": "1991-03-04"
+      },
+      "unheard": [
+        "day"
+      ]
+    },
+    {
+      "t": 8.914,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1991-03-04"
+      },
+      "result": {
+        "verified": false,
+        "error": "The caller didn't clearly say the day. Don't guess: ask them to repeat the full date of birth, slowly."
+      },
+      "secs": 0.285
+    },
+    {
+      "t": 9.838,
+      "kind": "agent",
+      "text": "Thank you, one moment. Sorry, I didn’t catch the day clearly. Could you please repeat your full date of birth slowly?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.896,
+      "first_speech_secs": 1.131,
+      "filler": true
+    },
+    {
+      "t": 11.159,
+      "kind": "user",
+      "text": "Fourteenth March, nineteen ninety-one."
+    },
+    {
+      "t": 12.407,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1991-03-14"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "personal loan",
+        "loan_account_ending": "seven seven three one",
+        "status": "upcoming",
+        "emi_amount_spoken_en": "twelve thousand five hundred rupees",
+        "emi_amount_spoken_hi": "बारह हज़ार पाँच सौ रुपये",
+        "due_date_spoken_en": "this Thursday, the seventeenth",
+        "due_date_spoken_hi": "गुरुवार, सत्रह दिसंबर",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.184
+    },
+    {
+      "t": 13.488,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your EMI of twelve thousand five hundred rupees is due this Thursday, the seventeenth. What are you planning to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.918,
+      "first_speech_secs": 1.064,
+      "filler": true
+    },
+    {
+      "t": 14.879,
+      "kind": "user",
+      "text": "Um I'll do it... next Tuesday? After the"
+    },
+    {
+      "t": 23.384,
+      "kind": "tool",
+      "name": "record_promise_to_pay",
+      "args": {
+        "date": "2026-12-22"
+      },
+      "result": {
+        "recorded": true,
+        "date_spoken_en": "next Tuesday, the twenty-second",
+        "date_spoken_hi": "मंगलवार, बाईस दिसंबर",
+        "instruction": "Read the date back to confirm, in the caller's language, unless you already did in this reply. Then offer the payment link if you haven't."
+      },
+      "secs": 0.269
+    },
+    {
+      "t": 31.886,
+      "kind": "agent",
+      "text": "I’ve noted that you’ll pay next Tuesday, the twenty-second. Would you like me to send a payment link by SMS or WhatsApp?",
+      "tools": [
+        "record_promise_to_pay"
+      ],
+      "first_token_secs": 7.992,
+      "first_speech_secs": 16.558,
+      "filler": false
+    },
+    {
+      "t": 33.375,
+      "kind": "user",
+      "text": "Yes, twenty-second. SMS fine, the link."
+    },
+    {
+      "t": 40.979,
+      "kind": "tool",
+      "name": "send_payment_link",
+      "args": {
+        "channel": "sms"
+      },
+      "result": {
+        "sent": true,
+        "channel": "sms",
+        "to": "your number ending four eight two one",
+        "valid_for": "forty-eight hours",
+        "next": "Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it."
+      },
+      "secs": 1.226
+    },
+    {
+      "t": 42.196,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "promise_to_pay",
+        "notes": "Caller confirmed payment by next Tuesday, the twenty-second, and agreed to receive the payment link by SMS. Link sent successfully."
+      },
+      "result": {
+        "ended": false,
+        "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 54.44,
+      "kind": "auto_hangup"
+    },
+    {
+      "t": 61.039,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "promise_to_pay",
+        "notes": "Caller confirmed payment by next Tuesday, the twenty-second, and agreed to receive the payment link by SMS. Link sent successfully."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 61.039,
+      "kind": "agent",
+      "text": "One moment, sending that now. Done, the payment link is on its way by SMS. Thanks for your time, Priya. Goodbye.",
+      "tools": [
+        "send_payment_link",
+        "end_call"
+      ],
+      "first_token_secs": 6.245,
+      "first_speech_secs": 6.978,
+      "filler": true
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-002021-548166",
+    "borrower_id": "B001",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-22",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 61.0,
+    "notes": "Caller confirmed payment by next Tuesday, the twenty-second, and agreed to receive the payment link by SMS. Link sent successfully."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-22",
+    "payment_link_sent": null,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": null,
+      "clarity": 4,
+      "naturalness": 3,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “What are you planning to do?” It sounded blunt and vague after the reminder, particularly on a noisy line. “When will you be able to make the payment?” would be clearer and more courteous. The agent appropriately repeated the ambiguous Tuesday as “next Tuesday, the twenty-second,” which the caller confirmed, but its unprompted switch to Hindi made the otherwise English conversation less natural."
+  }
+}

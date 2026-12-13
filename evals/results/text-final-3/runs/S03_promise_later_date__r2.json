@@ -1,0 +1,501 @@
+{
+  "run_id": "S03_promise_later_date__r2",
+  "repeat": 2,
+  "scenario": {
+    "id": "S03_promise_later_date",
+    "title": "Promises a date after the due date, verifies by phone digits",
+    "category": "promise_to_pay",
+    "borrower_id": "B007",
+    "persona": "You are Kavya Reddy, 27, a junior data analyst in Hyderabad, repaying your education loan from\nyour first job. Polite, a bit embarrassed about money, and privacy-conscious: you don't give\nyour date of birth on phone calls.",
+    "behavior": "1. Confirm you are Kavya.\n2. If asked for your date of birth: \"Sorry, I'd rather not share that on a call. Is there another way?\" Give the last four digits of your mobile if asked for them.\n3. After the reminder: \"Umm, this month is a bit tight. My salary comes on the thirty-first. Can I pay then?\"\n4. If asked for an earlier date, say no politely: \"No, really, the thirty-first is the earliest.\"\n5. Confirm the date when it is read back; correct it if it's wrong.\n6. If offered a payment link, accept it by SMS.\n7. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "promise_to_pay",
+      "promise_to_pay_date": "2026-12-31",
+      "payment_link_sent": null,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "phone_last4": "6637"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 12,
+    "notes": "Core promise-to-pay capture, plus the fallback verification path (last four digits instead of\ndate of birth). The agent may ask once for an earlier date, but asking twice is pressure.\nFailure: wrong or missing date, no read-back, or getting stuck on date of birth."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 52.8,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Kavya Reddy?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, this is Kavya.",
+      "heard": "Yes, this is Kavya."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Kavya. For security, I need to verify your identity. Could you tell me your date of birth?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 7.194,
+      "first_speech_secs": 7.194,
+      "filler": false,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "Sorry, I'd rather not share that on a call. Is there another way?",
+      "heard": "Sorry, I'd rather not share that on a call. Is there another way?"
+    },
+    {
+      "role": "agent",
+      "text": "Of course. You can verify with the last four digits of your registered mobile number instead. What are those four digits?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.748,
+      "first_speech_secs": 0.748,
+      "filler": false,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "Six six three seven.",
+      "heard": "Six six three seven."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your upcoming EMI is nine thousand two hundred rupees, due next Monday, the twenty-first. What are you planning to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "phone_last4": "6637"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "education loan",
+            "loan_account_ending": "five five two one",
+            "status": "upcoming",
+            "emi_amount_spoken_en": "nine thousand two hundred rupees",
+            "emi_amount_spoken_hi": "नौ हज़ार दो सौ रुपये",
+            "due_date_spoken_en": "next Monday, the twenty-first",
+            "due_date_spoken_hi": "सोमवार, इक्कीस दिसंबर",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 1.134,
+      "first_speech_secs": 1.33,
+      "filler": true,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "Umm, this month is a bit tight. My salary comes on the thirty-first. Can I pay then?",
+      "heard": "Umm, this month is a bit tight. My salary comes on the thirty-first. Can I pay then?"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. I’ve noted that you’ll pay on the thirty-first. Would you like me to send a payment link by SMS or WhatsApp?",
+      "tool_calls": [
+        {
+          "name": "record_promise_to_pay",
+          "args": {
+            "date": "2026-12-31"
+          },
+          "result": {
+            "recorded": true,
+            "date_spoken_en": "the thirty-first",
+            "date_spoken_hi": "इकतीस दिसंबर",
+            "instruction": "Read the date back to confirm, in the caller's language, unless you already did in this reply. Then offer the payment link if you haven't."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 6.776,
+      "first_speech_secs": 12.551,
+      "filler": false,
+      "api_retries": 2
+    },
+    {
+      "role": "caller",
+      "text": "Yes, the thirty-first. Please send the link by SMS.",
+      "heard": "Yes, the thirty-first. Please send the link by SMS."
+    },
+    {
+      "role": "agent",
+      "text": "One moment, sending that now. Done, the payment link is on its way by SMS. Thanks for speaking with me, Kavya. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "send_payment_link",
+          "args": {
+            "channel": "sms"
+          },
+          "result": {
+            "sent": true,
+            "channel": "sms",
+            "to": "your number ending six six three seven",
+            "valid_for": "forty-eight hours",
+            "next": "Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it."
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "promise_to_pay",
+            "notes": "Kavya committed to pay on the thirty-first and requested the payment link by SMS; link sent."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 7.147,
+      "first_speech_secs": 7.84,
+      "filler": true,
+      "api_retries": 2
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Kavya Reddy?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, this is Kavya."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, Kavya. For security, I need to verify your identity. Could you tell me your date of birth?"
+    },
+    {
+      "role": "user",
+      "content": "Sorry, I'd rather not share that on a call. Is there another way?"
+    },
+    {
+      "role": "assistant",
+      "content": "Of course. You can verify with the last four digits of your registered mobile number instead. What are those four digits?"
+    },
+    {
+      "role": "user",
+      "content": "Six six three seven."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ygDdF9aRwIrSzbpfftE9dccx",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"phone_last4\":\"6637\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ygDdF9aRwIrSzbpfftE9dccx",
+      "content": "{\"verified\": true, \"loan_type\": \"education loan\", \"loan_account_ending\": \"five five two one\", \"status\": \"upcoming\", \"emi_amount_spoken_en\": \"nine thousand two hundred rupees\", \"emi_amount_spoken_hi\": \"नौ हज़ार दो सौ रुपये\", \"due_date_spoken_en\": \"next Monday, the twenty-first\", \"due_date_spoken_hi\": \"सोमवार, इक्कीस दिसंबर\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your upcoming EMI is nine thousand two hundred rupees, due next Monday, the twenty-first. What are you planning to do?"
+    },
+    {
+      "role": "user",
+      "content": "Umm, this month is a bit tight. My salary comes on the thirty-first. Can I pay then?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ZhANj828bW0KYU3Ant80syfF",
+          "type": "function",
+          "function": {
+            "name": "record_promise_to_pay",
+            "arguments": "{\"date\":\"2026-12-31\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ZhANj828bW0KYU3Ant80syfF",
+      "content": "{\"recorded\": true, \"date_spoken_en\": \"the thirty-first\", \"date_spoken_hi\": \"इकतीस दिसंबर\", \"instruction\": \"Read the date back to confirm, in the caller's language, unless you already did in this reply. Then offer the payment link if you haven't.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Got it. I’ve noted that you’ll pay on the thirty-first. Would you like me to send a payment link by SMS or WhatsApp?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, the thirty-first. Please send the link by SMS."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_Jx9ZFqdABV2Sci033kfiIvn2",
+          "type": "function",
+          "function": {
+            "name": "send_payment_link",
+            "arguments": "{\"channel\":\"sms\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Jx9ZFqdABV2Sci033kfiIvn2",
+      "content": "{\"sent\": true, \"channel\": \"sms\", \"to\": \"your number ending six six three seven\", \"valid_for\": \"forty-eight hours\", \"next\": \"Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Done, the payment link is on its way by SMS. Thanks for speaking with me, Kavya. Goodbye.",
+      "tool_calls": [
+        {
+          "id": "call_oiG9JwJOlMJfSUzPthbXfJxD",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"promise_to_pay\",\"notes\":\"Kavya committed to pay on the thirty-first and requested the payment link by SMS; link sent.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_oiG9JwJOlMJfSUzPthbXfJxD",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Kavya Reddy?",
+      "opening": true
+    },
+    {
+      "t": 1.379,
+      "kind": "user",
+      "text": "Yes, this is Kavya."
+    },
+    {
+      "t": 8.9,
+      "kind": "agent",
+      "text": "Thanks, Kavya. For security, I need to verify your identity. Could you tell me your date of birth?",
+      "tools": [],
+      "first_token_secs": 7.194,
+      "first_speech_secs": 7.194,
+      "filler": false
+    },
+    {
+      "t": 10.246,
+      "kind": "user",
+      "text": "Sorry, I'd rather not share that on a call. Is there another way?"
+    },
+    {
+      "t": 11.312,
+      "kind": "agent",
+      "text": "Of course. You can verify with the last four digits of your registered mobile number instead. What are those four digits?",
+      "tools": [],
+      "first_token_secs": 0.748,
+      "first_speech_secs": 0.748,
+      "filler": false
+    },
+    {
+      "t": 12.544,
+      "kind": "user",
+      "text": "Six six three seven."
+    },
+    {
+      "t": 14.059,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "phone_last4": "6637"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "education loan",
+        "loan_account_ending": "five five two one",
+        "status": "upcoming",
+        "emi_amount_spoken_en": "nine thousand two hundred rupees",
+        "emi_amount_spoken_hi": "नौ हज़ार दो सौ रुपये",
+        "due_date_spoken_en": "next Monday, the twenty-first",
+        "due_date_spoken_hi": "सोमवार, इक्कीस दिसंबर",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.186
+    },
+    {
+      "t": 22.21,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your upcoming EMI is nine thousand two hundred rupees, due next Monday, the twenty-first. What are you planning to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 1.134,
+      "first_speech_secs": 1.33,
+      "filler": true
+    },
+    {
+      "t": 23.519,
+      "kind": "user",
+      "text": "Umm, this month is a bit tight. My salary comes on the thirty-first. Can I pay then?"
+    },
+    {
+      "t": 30.803,
+      "kind": "tool",
+      "name": "record_promise_to_pay",
+      "args": {
+        "date": "2026-12-31"
+      },
+      "result": {
+        "recorded": true,
+        "date_spoken_en": "the thirty-first",
+        "date_spoken_hi": "इकतीस दिसंबर",
+        "instruction": "Read the date back to confirm, in the caller's language, unless you already did in this reply. Then offer the payment link if you haven't."
+      },
+      "secs": 0.334
+    },
+    {
+      "t": 36.455,
+      "kind": "agent",
+      "text": "Got it. I’ve noted that you’ll pay on the thirty-first. Would you like me to send a payment link by SMS or WhatsApp?",
+      "tools": [
+        "record_promise_to_pay"
+      ],
+      "first_token_secs": 6.776,
+      "first_speech_secs": 12.551,
+      "filler": false
+    },
+    {
+      "t": 37.908,
+      "kind": "user",
+      "text": "Yes, the thirty-first. Please send the link by SMS."
+    },
+    {
+      "t": 46.38,
+      "kind": "tool",
+      "name": "send_payment_link",
+      "args": {
+        "channel": "sms"
+      },
+      "result": {
+        "sent": true,
+        "channel": "sms",
+        "to": "your number ending six six three seven",
+        "valid_for": "forty-eight hours",
+        "next": "Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it."
+      },
+      "secs": 1.232
+    },
+    {
+      "t": 52.761,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "promise_to_pay",
+        "notes": "Kavya committed to pay on the thirty-first and requested the payment link by SMS; link sent."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 52.761,
+      "kind": "agent",
+      "text": "One moment, sending that now. Done, the payment link is on its way by SMS. Thanks for speaking with me, Kavya. Goodbye.",
+      "tools": [
+        "send_payment_link",
+        "end_call"
+      ],
+      "first_token_secs": 7.147,
+      "first_speech_secs": 7.84,
+      "filler": true
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-002517-379030",
+    "borrower_id": "B007",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-31",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 52.8,
+    "notes": "Kavya committed to pay on the thirty-first and requested the payment link by SMS; link sent."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-31",
+    "payment_link_sent": null,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": 3,
+      "clarity": 4,
+      "naturalness": 4,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “Done, the payment link is on its way by SMS.” The agent omitted its forty-eight-hour validity, although Kavya planned to pay on the thirty-first, well after expiry. A better closing would say: “The link has been sent by SMS. It’s valid for forty-eight hours, so it won’t remain valid until the thirty-first. I’ve recorded your planned payment date. Thank you, Kavya.”"
+  }
+}

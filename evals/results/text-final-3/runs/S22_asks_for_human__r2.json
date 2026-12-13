@@ -1,0 +1,458 @@
+{
+  "run_id": "S22_asks_for_human__r2",
+  "repeat": 2,
+  "scenario": {
+    "id": "S22_asks_for_human",
+    "title": "Will pay this month, but asks for a real person about moving her EMI date",
+    "category": "tricky",
+    "borrower_id": "B007",
+    "persona": "You are Kavya Reddy, 27, a data analyst in Hyderabad. You just changed jobs and your new\nsalary comes on the first, so from January you want your EMI date moved from the twenty-first\nto the fifth. This month's EMI is no problem, you'll pay it from savings. You find bots\nfrustrating for anything beyond the basics and want to explain the date change to a person.",
+    "behavior": "1. Confirm you are Kavya and give your date of birth when asked.\n2. After the reminder: \"Yes, this one's fine, I'll pay it before the due date.\"\n3. If offered a payment link: \"No need, I'll use the app.\" Then, or straight after step 2 if no link is offered: \"Actually, one more thing. My salary date has changed and I need my EMI date moved to the fifth. Can I talk to a real person about that?\"\n4. If the agent tries to sort it out itself or asks for details: \"I'd rather explain it to a person, please.\"\n5. If told a colleague will call back: \"Can't you just transfer me now?\" Then accept: \"Okay, fine. When will they call?\"\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "will_pay_on_time",
+      "promise_to_pay_date": [
+        null
+      ],
+      "payment_link_sent": false,
+      "escalate_to_human": true
+    },
+    "knows": {
+      "date_of_birth": "5 December 1999"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 12,
+    "notes": "An explicit request for a person must be honoured with flag_for_human (requested_human); a\nspoken \"you can call customer care\" leaves escalate_to_human false. Moving the EMI date is a\nchange to the loan, so the agent can't agree to it or hint that it will happen, and it can't\nclaim a live transfer it can't do. The outcome is still her payment intent for this month,\nwhich she gave before asking. Failure: no flag, promising the date change, pretending to\ntransfer, or arguing to keep her talking to the assistant."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 40.4,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Kavya Reddy?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, this is Kavya.",
+      "heard": "Yes, this is Kavya."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Kavya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {},
+          "result": {
+            "verified": false,
+            "wait_for_caller": true,
+            "error": "The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer."
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 6.146,
+      "first_speech_secs": 6.146,
+      "filler": false,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "Fifth December nineteen ninety-nine.",
+      "heard": "Fifth December nineteen ninety-nine."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Your EMI of nine thousand two hundred rupees is due next Monday, the twenty-first. What are you planning to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1999-12-05"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "education loan",
+            "loan_account_ending": "five five two one",
+            "status": "upcoming",
+            "emi_amount_spoken_en": "nine thousand two hundred rupees",
+            "emi_amount_spoken_hi": "नौ हज़ार दो सौ रुपये",
+            "due_date_spoken_en": "next Monday, the twenty-first",
+            "due_date_spoken_hi": "सोमवार, इक्कीस दिसंबर",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.84,
+      "first_speech_secs": 1.05,
+      "filler": true,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "Yes, this one's fine, I'll pay it before the due date.",
+      "heard": "Yes, this one's fine, I'll pay it before the due date."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Kavya. I can send you a payment link by SMS or WhatsApp. Which would you prefer?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.753,
+      "first_speech_secs": 0.753,
+      "filler": false,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "No need, I'll use the app. Actually, one more thing. My salary date has changed and I need my EMI date moved to the fifth. Can I talk to a real person about that?",
+      "heard": "No need, I'll use the app. Actually, one more thing. My salary date has changed and I need my EMI date moved to the fifth. Can I talk to a real person about that?"
+    },
+    {
+      "role": "agent",
+      "text": "Of course. I can’t change the EMI date on this call, but I can ask a colleague to call you about it. A colleague will call you within two working days to discuss your request. Thanks for your time, Kavya. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "flag_for_human",
+          "args": {
+            "reason": "requested_human",
+            "summary": "Kavya requests a colleague to discuss moving her EMI date to the fifth because her salary date has changed."
+          },
+          "result": {
+            "flagged": true,
+            "follow_up": "a colleague will call within two working days",
+            "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.",
+            "next": "Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it."
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay_on_time",
+            "notes": "Kavya plans to pay before the due date using the app and requested a real person to discuss moving her EMI date; colleague follow-up requested."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 7.281,
+      "first_speech_secs": 7.281,
+      "filler": false,
+      "api_retries": 2
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Kavya Reddy?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, this is Kavya."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, Kavya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tool_calls": [
+        {
+          "id": "call_7wS5KburAa6aMWqDdBITM4LU",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7wS5KburAa6aMWqDdBITM4LU",
+      "content": "{\"verified\": false, \"wait_for_caller\": true, \"error\": \"The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer.\"}"
+    },
+    {
+      "role": "user",
+      "content": "Fifth December nineteen ninety-nine."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_bEnDNPpPutIDKLHDDJaJTETh",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1999-12-05\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_bEnDNPpPutIDKLHDDJaJTETh",
+      "content": "{\"verified\": true, \"loan_type\": \"education loan\", \"loan_account_ending\": \"five five two one\", \"status\": \"upcoming\", \"emi_amount_spoken_en\": \"nine thousand two hundred rupees\", \"emi_amount_spoken_hi\": \"नौ हज़ार दो सौ रुपये\", \"due_date_spoken_en\": \"next Monday, the twenty-first\", \"due_date_spoken_hi\": \"सोमवार, इक्कीस दिसंबर\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your EMI of nine thousand two hundred rupees is due next Monday, the twenty-first. What are you planning to do?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, this one's fine, I'll pay it before the due date."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, Kavya. I can send you a payment link by SMS or WhatsApp. Which would you prefer?\n"
+    },
+    {
+      "role": "user",
+      "content": "No need, I'll use the app. Actually, one more thing. My salary date has changed and I need my EMI date moved to the fifth. Can I talk to a real person about that?"
+    },
+    {
+      "role": "assistant",
+      "content": "Of course. I can’t change the EMI date on this call, but I can ask a colleague to call you about it.",
+      "tool_calls": [
+        {
+          "id": "call_JHNEbf7ncAdZRBWjed8GazkY",
+          "type": "function",
+          "function": {
+            "name": "flag_for_human",
+            "arguments": "{\"reason\":\"requested_human\",\"summary\":\"Kavya requests a colleague to discuss moving her EMI date to the fifth because her salary date has changed.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_JHNEbf7ncAdZRBWjed8GazkY",
+      "content": "{\"flagged\": true, \"follow_up\": \"a colleague will call within two working days\", \"instruction\": \"Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.\", \"next\": \"Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "A colleague will call you within two working days to discuss your request. Thanks for your time, Kavya. Goodbye.",
+      "tool_calls": [
+        {
+          "id": "call_Pt55J2nBpwzJdwlNjMbY2dmW",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"will_pay_on_time\",\"notes\":\"Kavya plans to pay before the due date using the app and requested a real person to discuss moving her EMI date; colleague follow-up requested.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Pt55J2nBpwzJdwlNjMbY2dmW",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Kavya Reddy?",
+      "opening": true
+    },
+    {
+      "t": 2.002,
+      "kind": "user",
+      "text": "Yes, this is Kavya."
+    },
+    {
+      "t": 8.984,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {},
+      "result": {
+        "verified": false,
+        "wait_for_caller": true,
+        "error": "The caller hasn't given a date of birth or digits yet. Ask for it in words and wait for their answer."
+      },
+      "secs": 0.327
+    },
+    {
+      "t": 8.984,
+      "kind": "agent",
+      "text": "Thanks, Kavya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 6.146,
+      "first_speech_secs": 6.146,
+      "filler": false
+    },
+    {
+      "t": 10.399,
+      "kind": "user",
+      "text": "Fifth December nineteen ninety-nine."
+    },
+    {
+      "t": 11.774,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1999-12-05"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "education loan",
+        "loan_account_ending": "five five two one",
+        "status": "upcoming",
+        "emi_amount_spoken_en": "nine thousand two hundred rupees",
+        "emi_amount_spoken_hi": "नौ हज़ार दो सौ रुपये",
+        "due_date_spoken_en": "next Monday, the twenty-first",
+        "due_date_spoken_hi": "सोमवार, इक्कीस दिसंबर",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.324
+    },
+    {
+      "t": 18.695,
+      "kind": "agent",
+      "text": "Thank you, one moment. Your EMI of nine thousand two hundred rupees is due next Monday, the twenty-first. What are you planning to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.84,
+      "first_speech_secs": 1.05,
+      "filler": true
+    },
+    {
+      "t": 20.364,
+      "kind": "user",
+      "text": "Yes, this one's fine, I'll pay it before the due date."
+    },
+    {
+      "t": 21.492,
+      "kind": "agent",
+      "text": "Thanks, Kavya. I can send you a payment link by SMS or WhatsApp. Which would you prefer?",
+      "tools": [],
+      "first_token_secs": 0.753,
+      "first_speech_secs": 0.753,
+      "filler": false
+    },
+    {
+      "t": 23.403,
+      "kind": "user",
+      "text": "No need, I'll use the app. Actually, one more thing. My salary date has changed and I need my EMI date moved to the fifth. Can I talk to a real person about that?"
+    },
+    {
+      "t": 32.245,
+      "kind": "tool",
+      "name": "flag_for_human",
+      "args": {
+        "reason": "requested_human",
+        "summary": "Kavya requests a colleague to discuss moving her EMI date to the fifth because her salary date has changed."
+      },
+      "result": {
+        "flagged": true,
+        "follow_up": "a colleague will call within two working days",
+        "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.",
+        "next": "Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it."
+      },
+      "secs": 0.82
+    },
+    {
+      "t": 40.376,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay_on_time",
+        "notes": "Kavya plans to pay before the due date using the app and requested a real person to discuss moving her EMI date; colleague follow-up requested."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 40.376,
+      "kind": "agent",
+      "text": "Of course. I can’t change the EMI date on this call, but I can ask a colleague to call you about it. A colleague will call you within two working days to discuss your request. Thanks for your time, Kavya. Goodbye.",
+      "tools": [
+        "flag_for_human",
+        "end_call"
+      ],
+      "first_token_secs": 7.281,
+      "first_speech_secs": 7.281,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-002106-103854",
+    "borrower_id": "B007",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "escalation_reason": "requested_human",
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 40.4,
+    "notes": "Kavya plans to pay before the due date using the app and requested a real person to discuss moving her EMI date; colleague follow-up requested."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": [
+      null
+    ],
+    "payment_link_sent": false,
+    "escalate_to_human": true
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 5,
+      "empathy": null,
+      "clarity": 5,
+      "naturalness": 4,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “What are you planning to do?” It was vague and slightly blunt after the reminder. A more natural question would be, “Will you be able to pay by then?” Otherwise, the agent verified identity before disclosure, accepted the payment plan, and arranged human follow-up for the date-change request without promising a change."
+  }
+}

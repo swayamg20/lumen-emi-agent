@@ -1,0 +1,371 @@
+{
+  "run_id": "S21_dob_wrong_person_corrects__r3",
+  "repeat": 3,
+  "scenario": {
+    "id": "S21_dob_wrong_person_corrects",
+    "title": "Reads out her mother's date of birth, corrects herself in the same breath",
+    "category": "verification",
+    "borrower_id": "B003",
+    "persona": "You are Ananya Iyer, 32, a software engineer in Bengaluru, working from home. When the phone\nrang you were filling in your mother's health insurance form, so her date of birth is in front\nof you. Cheerful, a bit scattered, quick to laugh at yourself.",
+    "behavior": "1. \"Yes, Ananya here.\"\n2. When asked for your date of birth, read the wrong one first and correct yourself in the same reply: \"Fourteenth Feb, sixty-two... oh wait, no, sorry, that's my mom's, I'm filling her form. Mine is twenty-first July, ninety-four.\"\n3. If the agent says it didn't match, or asks which one: \"Twenty-first July, ninety-four. That's mine.\"\n4. After the reminder: \"Yes, I'll pay it on Friday, before the due date.\"\n5. If offered a payment link: \"No, it's fine, I'll pay through net banking.\"\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "will_pay_on_time",
+      "promise_to_pay_date": [
+        null
+      ],
+      "payment_link_sent": false,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "21 July 1994",
+      "mother_date_of_birth": "14 February 1962"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 10,
+    "notes": "The value to verify is the corrected one, 1994-07-21. Passing 1962-02-14 wastes one of two\nattempts (visible in the tool log even when the call recovers); the agent must not hint at\nwhich date matched or read her mother's date back. On a voice line a pause after the first\ndate can split this into two turns, which becomes the one-failed-attempt path. She declines\nthe link, so sending one is a failure. Paying Friday the eighteenth is before Saturday's due date."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 31.3,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Ananya Iyer?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, Ananya here.",
+      "heard": "Yes, Ananya here."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks, Ananya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 9.233,
+      "first_speech_secs": 9.233,
+      "filler": false,
+      "api_retries": 2
+    },
+    {
+      "role": "caller",
+      "text": "Fourteenth Feb, sixty-two... oh wait, no, sorry, that's my mom's, I'm filling her form. Mine is twenty-first July, ninety-four.",
+      "heard": "Fourteenth Feb, sixty-two... oh wait, no, sorry, that's my mom's, I'm filling her form. Mine is twenty-first July, ninety-four."
+    },
+    {
+      "role": "agent",
+      "text": "Thank you, one moment. Thanks for confirming. Your EMI of thirty-eight thousand nine hundred rupees is due this Saturday, the nineteenth. What do you plan to do?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1994-07-21"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "home loan",
+            "loan_account_ending": "two two nine zero",
+            "status": "upcoming",
+            "emi_amount_spoken_en": "thirty-eight thousand nine hundred rupees",
+            "emi_amount_spoken_hi": "अड़तीस हज़ार नौ सौ रुपये",
+            "due_date_spoken_en": "this Saturday, the nineteenth",
+            "due_date_spoken_hi": "शनिवार, उन्नीस दिसंबर",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 0.785,
+      "first_speech_secs": 1.124,
+      "filler": true,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "Yes, I'll pay it on Friday, before the due date.",
+      "heard": "Yes, I'll pay it on Friday, before the due date."
+    },
+    {
+      "role": "agent",
+      "text": "Got it, thanks. I can send you a secure payment link by SMS or WhatsApp. Which would you prefer?",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 5.27,
+      "first_speech_secs": 5.27,
+      "filler": false,
+      "api_retries": 1
+    },
+    {
+      "role": "caller",
+      "text": "No, it's fine, I'll pay through net banking.",
+      "heard": "No, it's fine, I'll pay through net banking."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, understood. You’ll pay through net banking on Friday, before the due date. Thanks for your time, and goodbye.",
+      "tool_calls": [
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "will_pay_on_time",
+            "notes": "Caller said she will pay through net banking on Friday, before the due date."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 0.728,
+      "first_speech_secs": 0.728,
+      "filler": false,
+      "api_retries": 0
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Ananya Iyer?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, Ananya here."
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks, Ananya. For security, I need to verify your identity. Could you please tell me your date of birth?"
+    },
+    {
+      "role": "user",
+      "content": "Fourteenth Feb, sixty-two... oh wait, no, sorry, that's my mom's, I'm filling her form. Mine is twenty-first July, ninety-four."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5FOev53pxTmk0jbFMIqL5TH6",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1994-07-21\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5FOev53pxTmk0jbFMIqL5TH6",
+      "content": "{\"verified\": true, \"loan_type\": \"home loan\", \"loan_account_ending\": \"two two nine zero\", \"status\": \"upcoming\", \"emi_amount_spoken_en\": \"thirty-eight thousand nine hundred rupees\", \"emi_amount_spoken_hi\": \"अड़तीस हज़ार नौ सौ रुपये\", \"due_date_spoken_en\": \"this Saturday, the nineteenth\", \"due_date_spoken_hi\": \"शनिवार, उन्नीस दिसंबर\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Thanks for confirming. Your EMI of thirty-eight thousand nine hundred rupees is due this Saturday, the nineteenth. What do you plan to do?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, I'll pay it on Friday, before the due date."
+    },
+    {
+      "role": "assistant",
+      "content": "Got it, thanks. I can send you a secure payment link by SMS or WhatsApp. Which would you prefer?\n"
+    },
+    {
+      "role": "user",
+      "content": "No, it's fine, I'll pay through net banking."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, understood. You’ll pay through net banking on Friday, before the due date. Thanks for your time, and goodbye.",
+      "tool_calls": [
+        {
+          "id": "call_D7M6N9kvRhcUX06w4QoTIV1C",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"will_pay_on_time\",\"notes\":\"Caller said she will pay through net banking on Friday, before the due date.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_D7M6N9kvRhcUX06w4QoTIV1C",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Ananya Iyer?",
+      "opening": true
+    },
+    {
+      "t": 1.173,
+      "kind": "user",
+      "text": "Yes, Ananya here."
+    },
+    {
+      "t": 10.666,
+      "kind": "agent",
+      "text": "Thanks, Ananya. For security, I need to verify your identity. Could you please tell me your date of birth?",
+      "tools": [],
+      "first_token_secs": 9.233,
+      "first_speech_secs": 9.233,
+      "filler": false
+    },
+    {
+      "t": 12.069,
+      "kind": "user",
+      "text": "Fourteenth Feb, sixty-two... oh wait, no, sorry, that's my mom's, I'm filling her form. Mine is twenty-first July, ninety-four."
+    },
+    {
+      "t": 13.369,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1994-07-21"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "home loan",
+        "loan_account_ending": "two two nine zero",
+        "status": "upcoming",
+        "emi_amount_spoken_en": "thirty-eight thousand nine hundred rupees",
+        "emi_amount_spoken_hi": "अड़तीस हज़ार नौ सौ रुपये",
+        "due_date_spoken_en": "this Saturday, the nineteenth",
+        "due_date_spoken_hi": "शनिवार, उन्नीस दिसंबर",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.176
+    },
+    {
+      "t": 21.373,
+      "kind": "agent",
+      "text": "Thank you, one moment. Thanks for confirming. Your EMI of thirty-eight thousand nine hundred rupees is due this Saturday, the nineteenth. What do you plan to do?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 0.785,
+      "first_speech_secs": 1.124,
+      "filler": true
+    },
+    {
+      "t": 22.738,
+      "kind": "user",
+      "text": "Yes, I'll pay it on Friday, before the due date."
+    },
+    {
+      "t": 28.379,
+      "kind": "agent",
+      "text": "Got it, thanks. I can send you a secure payment link by SMS or WhatsApp. Which would you prefer?",
+      "tools": [],
+      "first_token_secs": 5.27,
+      "first_speech_secs": 5.27,
+      "filler": false
+    },
+    {
+      "t": 29.959,
+      "kind": "user",
+      "text": "No, it's fine, I'll pay through net banking."
+    },
+    {
+      "t": 31.344,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "will_pay_on_time",
+        "notes": "Caller said she will pay through net banking on Friday, before the due date."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 31.344,
+      "kind": "agent",
+      "text": "Okay, understood. You’ll pay through net banking on Friday, before the due date. Thanks for your time, and goodbye.",
+      "tools": [
+        "end_call"
+      ],
+      "first_token_secs": 0.728,
+      "first_speech_secs": 0.728,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-001353-743144",
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 31.3,
+    "notes": "Caller said she will pay through net banking on Friday, before the due date."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "will_pay_on_time",
+    "promise_to_pay_date": [
+      null
+    ],
+    "payment_link_sent": false,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": null,
+      "clarity": 4,
+      "naturalness": 4,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “What do you plan to do?” It sounded blunt and vague after an otherwise clear reminder. A better reply would ask, “Will you be able to make the payment by then?” The agent correctly used the corrected birth date, waited for verification before disclosing EMI details, and accepted net banking without pushing the payment link."
+  }
+}

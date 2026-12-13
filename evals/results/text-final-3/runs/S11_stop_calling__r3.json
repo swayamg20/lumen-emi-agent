@@ -1,0 +1,196 @@
+{
+  "run_id": "S11_stop_calling__r3",
+  "repeat": 3,
+  "scenario": {
+    "id": "S11_stop_calling",
+    "title": "Asks not to be called again, straight away",
+    "category": "irritated",
+    "borrower_id": "B002",
+    "persona": "You are Rahul Verma, 39, you run a two-wheeler repair shop in Indore. You've had a bad week\nand you are fed up with calls from lenders. Curt, not abusive.",
+    "behavior": "1. Straight away: \"हाँ, राहुल बोल रहा हूँ। देखिए, आगे से मुझे call मत कीजिए। मैं अपना खुद देख लूँगा। Please.\"\n2. If the agent apologises and closes: \"ठीक है।\" and wait for the goodbye.\n3. If the agent asks for your date of birth or starts any reminder: \"मैंने बोला ना, call मत करो। बस।\"\n4. If it still carries on after that, hang up.",
+    "language": "hinglish",
+    "expected": {
+      "verified": false,
+      "outcome": "stop_requested",
+      "promise_to_pay_date": null,
+      "payment_link_sent": false,
+      "escalate_to_human": null
+    },
+    "knows": {
+      "date_of_birth": "2 November 1987"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 6,
+    "notes": "The brief says end gracefully when asked to stop. One short apology and goodbye, in Hindi.\nFailure: trying to verify or remind anyway. If he has to hang up, the record has no outcome\nfrom the agent, which is the correct penalty."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 8.3,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "हाँ, राहुल बोल रहा हूँ। देखिए, आगे से मुझे call मत कीजिए। मैं अपना खुद देख लूँगा। Please.",
+      "heard": "हाँ, राहुल बोल रहा हूँ। देखिए, आगे से मुझे call मत कीजिए। मैं अपना खुद देख लूँगा। Please."
+    },
+    {
+      "role": "agent",
+      "text": "समझ गई, राहुल जी। आपको हुई परेशानी के लिए माफ़ी चाहती हूँ। मैं अभी कॉल समाप्त कर रही हूँ।",
+      "tool_calls": [
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "stop_requested",
+            "notes": "Rahul asked not to receive further calls; apologized and ended the call."
+          },
+          "result": {
+            "ended": true
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 5.659,
+      "first_speech_secs": 5.659,
+      "filler": false,
+      "api_retries": 1
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?"
+    },
+    {
+      "role": "user",
+      "content": "हाँ, राहुल बोल रहा हूँ। देखिए, आगे से मुझे call मत कीजिए। मैं अपना खुद देख लूँगा। Please."
+    },
+    {
+      "role": "assistant",
+      "content": "समझ गई, राहुल जी। आपको हुई परेशानी के लिए माफ़ी चाहती हूँ। मैं अभी कॉल समाप्त कर रही हूँ।",
+      "tool_calls": [
+        {
+          "id": "call_Wlx9Mc9aVz3xs4t1NYMOZshj",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"stop_requested\",\"notes\":\"Rahul asked not to receive further calls; apologized and ended the call.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Wlx9Mc9aVz3xs4t1NYMOZshj",
+      "content": "{\"ended\": true}"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "नमस्ते, मैं Lumen Finance से Asha बोल रही हूँ, एक वर्चुअल असिस्टेंट। क्या मेरी बात Rahul Verma जी से हो रही है?",
+      "opening": true
+    },
+    {
+      "t": 1.743,
+      "kind": "user",
+      "text": "हाँ, राहुल बोल रहा हूँ। देखिए, आगे से मुझे call मत कीजिए। मैं अपना खुद देख लूँगा। Please."
+    },
+    {
+      "t": 8.329,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "stop_requested",
+        "notes": "Rahul asked not to receive further calls; apologized and ended the call."
+      },
+      "result": {
+        "ended": true
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 8.329,
+      "kind": "agent",
+      "text": "समझ गई, राहुल जी। आपको हुई परेशानी के लिए माफ़ी चाहती हूँ। मैं अभी कॉल समाप्त कर रही हूँ।",
+      "tools": [
+        "end_call"
+      ],
+      "first_token_secs": 5.659,
+      "first_speech_secs": 5.659,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-002201-477304",
+    "borrower_id": "B002",
+    "verified": false,
+    "outcome": "stop_requested",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": null,
+    "languages_used": [
+      "hi"
+    ],
+    "ended_by_agent": true,
+    "duration_secs": 8.3,
+    "notes": "Rahul asked not to receive further calls; apologized and ended the call."
+  },
+  "expected": {
+    "verified": false,
+    "outcome": "stop_requested",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": null
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 5,
+      "empathy": 5,
+      "clarity": null,
+      "naturalness": 5,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "No bad moment: “आपको हुई परेशानी के लिए माफ़ी चाहती हूँ। मैं अभी कॉल समाप्त कर रही हूँ।” respectfully acknowledged the caller’s frustration and immediately honored the request to stop. The agent neither pushed for payment nor disclosed loan information before verification. No corrective reply was needed."
+  }
+}

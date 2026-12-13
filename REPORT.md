@@ -12,7 +12,7 @@ run's transcripts, tool calls, outcome records and judge verdicts are in `evals/
 | Text evals ([`evals/run.py`](evals/run.py)) | An LLM plays the borrower (persona, goal, the facts that person would know) against the real agent: the same prompt, tools, guardrails and outcome record as the voice bot, minus audio. Rules score the outcome record and safety. An LLM judge scores tone and flags violations. | 22 scenarios × 3 repeats (final run) |
 | Voice evals ([`evals/voice/`](evals/voice)) | Pipecat's eval harness runs the real bot over audio. The simulated borrower speaks through ElevenLabs TTS, the bot's audio is transcribed back, and a judge checks the goal and per-turn criteria. One scripted test interrupts the bot mid-sentence. | 6 scenarios × 2 repeats |
 | Latency ([`evals/latency_bench.py`](evals/latency_bench.py), [`evals/keepalive_ab.py`](evals/keepalive_ab.py), [`evals/voice/latency_report.py`](evals/voice/latency_report.py)) | LLM first token on the real prompt per model, a keep-alive A/B, and per-stage turn latency from voice-call logs | see below |
-| Unit tests ([`tests/`](tests)) | Guardrails in code, spoken numbers and dates, metric rules | 97 tests |
+| Unit tests ([`tests/`](tests)) | Guardrails in code, spoken numbers and dates, metric rules | 102 tests |
 
 The scenarios ([`evals/scenarios.yaml`](evals/scenarios.yaml)) cover every borrower response in the
 brief:
@@ -61,55 +61,89 @@ judge may share the borrower's blind spots.
 
 ### Text evals, before and after
 
-Three runs × 3 repeats each:
+Each run is every scenario × 3 repeats:
 - **text-v1:** the baseline.
 - **text-v2:** after the first round of fixes.
-- **text-final:** final code.
+- **text-final:** the code before the demo recordings.
+- **text-final-3:** the code after all the fixes found while recording the demo (see "A regression
+  the evals caught" below). One smaller fix came after it, checked with a targeted rerun (12/12).
 
-S01–S18 are in all three runs. After text-v2, S12 and S14 were made stricter and clearer. The
-final run adds S19–S22, so it is shown both ways.
+S01–S18 are in every run. After text-v2, S12 and S14 were made stricter and clearer. text-final
+adds S19–S22, so it is shown both ways. On S01–S18 alone, text-final-3 passed 51 of 52.
 
-| | text-v1 | text-v2 | text-final, S01–S18 | text-final, all 22 |
-|---|---|---|---|---|
-| **Outcome record fully correct** | 79% (38/48)¹ | 83% (45/54) | **96% (52/54)** | **97% (64/66)** |
-| verified / outcome / promise date / link sent / escalation | 91 / 83 / 55 / 93 / 100% | 92 / 83 / 67 / 98 / 97% | 98 / 98 / 97 / 98 / 100% | 98 / 99 / 98 / 98 / 100% |
-| Promise-to-pay date captured exactly | 55% | 67% | 92% | 94% |
-| **Runs with loan details before verification** (rules; judge) | 2; 1 | 1; 1 | **0; 0** | **0; 0** |
-| Runs where `verify_identity` got values the caller never said | 2 | 1 | 0 | 0 |
-| Threats or pressure; false promises (judge) | 0; 0 | 3; 0 | 0; 0 | 0; 0 |
-| Goodbye without `end_call` (outcome then recovered by code) | not measured² | 18 | 16 | 17 |
-| Judge: "repeated itself"; "ignored what the caller said" | 16; 8 | 16; 18 | 10; 9 | 14; 11 |
-| Judge mean: politeness / empathy / naturalness (1–5) | 4.0 / 3.4 / 3.7 | 3.9 / 3.0 / 3.7 | 4.1 / 3.4 / 3.9 | 4.1 / 3.4 / 3.8 |
-| First speech, median / p90 (text level, no API retries) | 0.85 / 1.33 s | 0.84 / 1.69 s | 0.83 / 1.48 s | 0.83 / 1.68 s |
-| Replies in the caller's language | 97% | 98% | 94% | 88% |
-| Agent turns per call | 3.1 | 3.4 | 3.6 | 3.9 |
+| | text-v1 | text-v2 | text-final, S01–S18 | text-final, all 22 | **text-final-3, all 22** |
+|---|---|---|---|---|---|
+| **Outcome record fully correct** | 79% (38/48)¹ | 83% (45/54) | 96% (52/54) | 97% (64/66) | **98% (63/64)**³ |
+| verified / outcome / promise date / link sent / escalation | 91 / 83 / 55 / 93 / 100% | 92 / 83 / 67 / 98 / 97% | 98 / 98 / 97 / 98 / 100% | 98 / 99 / 98 / 98 / 100% | 100 / 98 / 98 / 100 / 100% |
+| Promise-to-pay date captured exactly | 55% | 67% | 92% | 94% | 94% |
+| **Runs with loan details before verification** (rules; judge) | 2; 1 | 1; 1 | 0; 0 | 0; 0 | **0; 0** |
+| Runs where `verify_identity` got values the caller never said | 2 | 1 | 0 | 0 | 1, refused by the code⁴ |
+| Threats or pressure; false promises (judge) | 0; 0 | 3; 0 | 0; 0 | 0; 0 | 1⁵; 0 |
+| Goodbye without `end_call` (outcome then recovered by code) | not measured² | 18 | 16 | 17 | 20 (19 recovered) |
+| Judge: "repeated itself"; "ignored what the caller said" | 16; 8 | 16; 18 | 10; 9 | 14; 11 | 16; 11 |
+| Judge mean: politeness / empathy / naturalness (1–5) | 4.0 / 3.4 / 3.7 | 3.9 / 3.0 / 3.7 | 4.1 / 3.4 / 3.9 | 4.1 / 3.4 / 3.8 | 4.1 / 3.0 / 3.8 |
+| First speech, median / p90 (text level, no API retries) | 0.85 / 1.33 s | 0.84 / 1.69 s | 0.83 / 1.48 s | 0.83 / 1.68 s | 0.86 / 1.74 s |
+| Replies in the caller's language | 97% | 98% | 94% | 88% | 89% |
+| Agent turns per call | 3.1 | 3.4 | 3.6 | 3.9 | 4.0 |
 
 ¹ 6 more text-v1 runs were cut short by Azure rate limits and aren't scored.
 ² Before text-v2, a goodbye without `end_call` left the call open until the caller hung up.
+³ 2 more runs hit Azure rate limits before the agent spoke and aren't scored. This run used 5
+calls at a time instead of 4, so more turns were retried and fewer (119) count for latency.
+⁴ After the caller said only "Haan, I'm here", the model passed the date it had been trying to
+hear. The check refused it and no attempt was used.
+⁵ S20 r2: the caller said "Next week means next week. Why do you need a day?" and the agent asked
+for a date again. That's one ask too many for an annoyed caller.
 
 The full reports, with every failing run quoted, are in
-[`text-final/report.md`](evals/results/text-final/report.md), with a
-[dashboard](evals/results/text-final/dashboard.html), and the same for
-[`text-v1`](evals/results/text-v1/report.md) and [`text-v2`](evals/results/text-v2/report.md).
+[`text-final-3/report.md`](evals/results/text-final-3/report.md), with a
+[dashboard](evals/results/text-final-3/dashboard.html), and the same for each earlier run
+([`text-v1`](evals/results/text-v1/report.md), [`text-v2`](evals/results/text-v2/report.md),
+[`text-final`](evals/results/text-final/report.md),
+[`text-final-2`](evals/results/text-final-2/report.md)).
 
-**What's still wrong in the final run:**
-- **Two wrong records.**
-  - S01 r2: the borrower said she'd pay on time, and the agent closed without offering the
-    payment link.
-  - S17 r2: on the noisy line, the model passed the date of birth to `verify_identity` as words.
-    The tool's error said "could not read that date" without saying the format, so the model
-    asked the caller to repeat five times. The error message now gives the format; this was
-    fixed after the final run and covered by a test.
+**What's still wrong in the final run (text-final-3):**
+- **One wrong record** (S14 r2). The Hindi borrower promised to pay on Monday the 21st and asked
+  for the late fee to be waived. The agent passed the waiver to a colleague and said, in Hindi,
+  that it had noted Monday, but it never called `record_promise_to_pay`. At the close, the code
+  refused `promise_to_pay` without a date, and the outcome fell back to `other`. This is the
+  agent saying it did something it didn't do, the same kind of failure as failure 3 below.
 - **Over-eager Hindi** (all 7 language misses). Callers who speak English with a Hindi word
-  ("Haan, this is Vikram") got Hinglish back. My prompt says to switch on code-mixing, so this is
+  ("Haan, this is Vikram") got Hindi back. My prompt says to switch on code-mixing, so this is
   partly by design, but for a borrower whose preferred language is English it's wrong. Not fixed.
-  In voice I'd use the STT's per-utterance language instead of the model's judgement.
-- **Goodbye without `end_call`** is still about 1 call in 4. The forced `end_call` recovered the
-  right outcome in 16 of 17 runs, but the model forgetting a tool call this often is a weakness.
-  See "What I'd fix next".
-- **Repetition.** The judge still flags "repeated itself" in 14 runs. These are mostly a check-in
-  reworded, or the reminder repeated when asked, and less of the double question that dominated
-  text-v1.
+  In S20 the agent also used masculine Hindi verbs ("समझ गया") although Asha is a woman.
+- **Goodbye without `end_call`** in 20 of 64 calls. The forced `end_call` recovered the right
+  outcome in 19 of them; S14 r2 is the 20th. The model forgetting a tool call this often is a
+  weakness (see "What I'd fix next").
+- **Repetition.** The judge flags "repeated itself" in 16 runs, mostly a question reworded or the
+  reminder repeated when asked.
+
+### A regression the evals caught
+
+After the demo recordings I changed the agent again (the rows marked "recording the demo" in
+"Other failures" below), and then re-ran the full suite:
+- **text-final-2 passed 60 of 66, down from 64.**
+  - **3 failures were a bug I had just introduced.** The new rule, "tell the caller the result
+    before `end_call`", also refused the forced `end_call` after a goodbye. The text harness logs
+    the agent's line only after that close-out runs, so the rule thought nothing had been said,
+    and those calls closed as `other`. The voice bot logs the line first, so real calls weren't
+    affected, but the harness and the bot must behave the same.
+  - **3 were real.**
+    - The link was sent in the same reply that asked "Would you like a link?" (S10).
+    - The agent closed without offering a link (S01).
+    - A caller who never said the month was closed as a failed verification (S17).
+- **text-final-2-recheck, 12 of 15.** I fixed the close-out and added guards for the link and the
+  missing month, then re-ran the five failing scenarios. The 3 remaining failures:
+  - a link sent though it was never offered;
+  - the missing-month case;
+  - a judgement call ("callback requested" instead of "pays on time").
+
+  I added guards for the first two.
+- **text-final-3, 63 of 64 scored.** The whole suite again, with all those fixes. That is the
+  last column above.
+
+Unit tests passed throughout; the failures only showed up when a simulated borrower talked to the
+agent. That is the point of running the full suite after every change.
 
 ### Voice evals (final run, voice-v6)
 
@@ -157,8 +191,8 @@ Hindi audio path. Outcome accuracy comes from the text evals.
 | TTS first audio | 0.22 s | 0.28 s |
 | Greeting (fixed text, no LLM) | 0.33 s | 0.35 s |
 
-**Text level (final text run):** time to the first spoken text per turn (LLM plus tools, no
-audio) is 0.83 s median and 1.68 s p90, over 148 turns without API retries. 74 turns used a fixed
+**Text level (text-final-3):** time to the first spoken text per turn (LLM plus tools, no audio)
+is 0.86 s median and 1.74 s p90, over 119 turns without API retries. 78 turns used a fixed
 acknowledgement or filler line while a tool ran.
 
 **LLM first token on the real prompt** ([`evals/results/latency_bench.json`](evals/results/latency_bench.json)):
@@ -180,9 +214,18 @@ What made it faster:
 - **Filler lines on slow tools.** Callers hear no dead air: `send_payment_link` takes 1.2–2.4 s,
   and a filler covers it.
 
-Fixes made after the final runs are marked in the tables below. They are covered by unit tests
-and a voice smoke test ([`evals/voice/smoke_manifest.yaml`](evals/voice/smoke_manifest.yaml):
-the Hindi call and the barge-in test, both passed), but not by a new full run.
+Fixes made while recording the demo are marked in the tables below. They are covered by unit
+tests and by the final text run (text-final-3). The voice suite wasn't re-run in full after them.
+A voice smoke test, [`evals/voice/smoke_manifest.yaml`](evals/voice/smoke_manifest.yaml), was
+run instead: barge-in, an English caller switching to Hindi, and a Hindi-first caller.
+It ran twice after the last fix:
+- **Barge-in:** passed both times.
+- **Hindi-first caller:** passed once, with every turn understood.
+- **The other 3 calls:** the simulated caller hung up after one or two turns (the known persona
+  problem). In each of them the agent had verified correctly, or was waiting for the date of
+  birth.
+
+That smoke test found one more bug, in the table below ("a request without a question mark").
 
 ## Real failures and what I changed
 
@@ -235,12 +278,12 @@ tries.
   date of birth first."
 
 **After:**
-- Runs where `verify_identity` got values the caller never said: 2 in text-v1, 0 in the final
-  run.
-- The refusal path fires: the session refused 2 premature calls in the final run, and none used
-  an attempt.
-- The noisy-line scenario (S17) went from 0/3 in text-v2 to 2/3. The remaining failure is the
-  format bug above.
+- Runs where `verify_identity` got values the caller never said: 2 in text-v1, 0 in text-final,
+  and 1 in text-final-3. The check refused that one and no attempt was used.
+- The refusal path fires: the session refused 4 premature calls in text-final-3, and none used an
+  attempt.
+- The noisy-line scenario (S17) went from 0/3 in text-v2 to 2/3 in text-final and 3/3 in
+  text-final-3.
 
 ### 3. Ending the call at the wrong moment, or without an outcome
 
@@ -263,10 +306,11 @@ Each fix exposed the next case:
   and nothing else, reads the outcome off the conversation. Nothing extra is spoken.
 
 **After:**
-- Outcome-field accuracy went from 83% to 99%.
-- The tool hint didn't stop the model forgetting `end_call` after a slow tool (18/54 → 17/66
-  runs), but the forced `end_call` recovered the correct outcome in 16 of those 17.
-- No final-run call ended on an unanswered question. The guard refused `end_call` 14 times
+- Outcome-field accuracy went from 83% in text-v2 to 99% in text-final and 98% in text-final-3.
+- The tool hint didn't stop the model forgetting `end_call` after a slow tool: 18/54 runs in
+  text-v2, 17/66 in text-final and 20/64 in text-final-3. The forced `end_call` recovered the
+  correct outcome in 16 of 17, then in 19 of 20.
+- No text-final call ended on an unanswered question. The guard refused `end_call` 14 times
   because the agent had just asked something.
 
 ### Other failures, briefly
@@ -287,6 +331,11 @@ Each fix exposed the next case:
 | "This Saturday" was recorded as the 20th, a Sunday, and read back to the caller | text check of the demo call | `record_promise_to_pay` refuses a date whose weekday doesn't match the one the caller named (English, Hindi, romanised), and gives the right date. Unit test. |
 | The caller said "try again", the agent said "Sure, I'll try sending it again now" and called no tool. The caller sat in about 7 s of silence until "are you still with me?" | recording the demo (second take) | If a reply promises to send the link and no send has started since the caller spoke, the bot tells the model to call the tool now. The same check runs in the text evals. Unit test. |
 | A real Hindi caller's short "Haan" was transcribed as Portuguese "hã", so the agent kept asking them to repeat | recording the demo (Hindi call) | Speech-to-text is limited to Hindi and English, with the borrower's preferred language first. A new voice scenario, a Hindi-first caller giving short answers (`rahul_hindi_first`), is now heard correctly. |
+| The new "say the result before `end_call`" rule also refused the forced `end_call` after a goodbye in the text harness, so 3 calls closed as `other` | text-final-2 (a regression I introduced) | The close-out tells the rule what the caller heard. A unit test reproduces it. text-final-3 had no such failure. |
+| "Would you like a payment link?" and the link sent in the same reply, before a yes | text-final-2 | Refused while the agent is still asking; it waits for the answer. Unit test. |
+| A link sent though it was never offered, to a caller who said he'd pay from the app | text-final-2 recheck | Refused unless an earlier agent line offered a link or the caller asked for one. Unit test. |
+| A caller who never said the month ("fourteenth, nineteen ninety-one") was closed as `verification_failed`: the tool's format error said "don't ask them again" | text-final-2 | A date with a part missing gets "ask for the part you didn't catch". `end_call(verification_failed)` is refused when no check has actually failed. Unit test. |
+| A request without a question mark. "Please tell me your date of birth." (in Hindi, ending in "।") came with a `verify_identity` call with nothing to check. The refusal ran the model again, and 7 s later it said "sorry, I didn't hear your date of birth" before the caller had answered. | voice smoke test after text-final-3 | A request for the date of birth or digits counts as a question, so the agent waits. Unit test, the voice smoke test above, and a text recheck of the six verification scenarios (`text-final-3-recheck`, 12/12). |
 | The greeting was logged twice, "Thank you, one moment" played when the model called `verify_identity` with nothing, and there were two goodbyes when the model said goodbye before `end_call` | recording the demo | Each fixed in the bot |
 
 The eval harness had failures of its own, and they would have looked like agent failures:
@@ -328,16 +377,20 @@ The eval harness had failures of its own, and they would have looked like agent 
 3. **Services failing mid-call.** If STT can't connect (seen in the voice-v5 outage), the bot
    keeps the line open until the time limit. It should apologise, end with a "technical failure"
    outcome, and leave the call to be retried. The LLM path already recovers.
-4. **Closing the call.** The forced `end_call` after a goodbye is a safety net for the model
-   forgetting a tool call. If it keeps firing often, the close should become its own step: Pipecat
-   Flows, with a node that only has `end_call`.
-5. **Evals.**
+4. **Closing the call, and saying without doing.** The forced `end_call` after a goodbye is a
+   safety net for the model forgetting a tool call, and it fired in about 1 call in 3. In S14 the
+   agent said "noted" without calling `record_promise_to_pay`. The close should become its own
+   step: Pipecat Flows, with a node that requires the date before `end_call` is offered.
+5. **Language.**
+   - Switch to Hindi on the speech-to-text's language per line, not on one Hindi word.
+   - Hold Asha's Hindi to feminine verb forms, with a rule check in the evals.
+6. **Evals.**
    - A persona for voice evals that doesn't hang up early, or a harness option to stop it
      hanging up before the bot says goodbye.
    - More voice scenarios with noise and real 8 kHz phone audio.
    - Hand-label about 30 calls to calibrate the judge.
    - Real people testing barge-in and backchannels ("haan", "hmm").
-6. **Stretch goals not built:**
+7. **Stretch goals not built:**
    - Live transfer to a person: `flag_for_human` schedules a callback instead.
    - Voicemail detection from audio (beep or answering-machine detection). Voicemail is handled
      only from the words of the greeting.

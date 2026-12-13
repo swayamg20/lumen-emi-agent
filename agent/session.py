@@ -196,6 +196,9 @@ class CallSession:
                 # A date the model couldn't format is our problem, not a wrong answer: no attempt used.
                 # The final text run caught the model passing "Fourteenth March nineteen ninety-one"
                 # five times while this only said "could not read": the fix is in the message.
+                if re.search(r"\?|_|[xX]{2}", date_of_birth) or (re.search(r"\d", date_of_birth) and len(re.findall(r"\d+", date_of_birth)) < 3):
+                    # "1991-??-14": the caller never said the month. Asking is right; giving up isn't.
+                    return {"verified": False, "error": "You don't have the full date of birth yet. Ask the caller for the part you didn't catch, without suggesting one."}
                 return {"verified": False, "error": "Pass date_of_birth as YYYY-MM-DD (for example 1980-01-31), converted from what the caller said. Don't ask them again."}
         missing = _unheard_parts(dob, self._everything_caller_said()) if dob else []
         if missing:
@@ -229,6 +232,12 @@ class CallSession:
         self.link_requested_at = self._caller_lines()
         if not self.verified:
             return {"sent": False, "error": "Not verified. Do not send anything."}
+        if self.agent_reply_so_far.rstrip().endswith("?"):
+            # "Would you like a payment link?" and the link sent in the same reply, before a yes.
+            return {"sent": False, "wait_for_caller": True, "error": "You just asked whether to send it. Wait for their answer."}
+        if not self._link_offered_or_asked_for():
+            # An irritated caller said "I'll pay tonight from the app" and got an SMS link anyway.
+            return {"sent": False, "error": "You haven't offered the link and they didn't ask for one. Offer it first, and send it only if they say yes."}
         if self._link_failed_since_caller_spoke():
             # The model retried straight away, so the caller heard "sending that now" twice and
             # never that it had failed. Retrying is the caller's call.
@@ -309,6 +318,9 @@ class CallSession:
         if outcome == "no_response" and self.caller_text.strip():
             # A caller who had just said "Yes, Arjun speaking" was closed as no_response.
             return {"ended": False, "error": "The caller is talking to you. no_response is only for a silent line."}
+        if outcome == "verification_failed" and not self.verified and self.verify_attempts == 0:
+            # Closed as failed after a date the tool couldn't read: no check had actually failed.
+            return {"ended": False, "error": "Verification hasn't failed: no date of birth or digits have been checked yet. Ask the caller for what's missing."}
         if outcome == "verification_failed" and self._retry_pending():
             # "That didn't match, you can try once more" and end_call in the same reply.
             return {"ended": False, "wait_for_caller": True, "error": "They still have another try. Wait for their answer."}
@@ -397,8 +409,12 @@ class CallSession:
         the result made it ask the same question twice: the judge's most common flag in evals.
         """
         said = self.agent_reply_so_far.rstrip()
-        if result.get("wait_for_caller") and said and (tool == "end_call" or said.endswith("?")):
-            return True  # its question or "try once more" stands; the call was not ended
+        asked = said.endswith("?") or bool(_ASKS_FOR_ID.search(said))
+        if result.get("wait_for_caller") and said and (tool == "end_call" or asked):
+            # Its question or "try once more" stands; the call was not ended. "Please tell me your
+            # date of birth." (or "कृपया अपनी जन्मतिथि बताइए।") asks too, without a "?": rerunning on the
+            # refusal made it say "sorry, I didn't hear your date of birth" before the caller spoke.
+            return True
         if not said.endswith("?"):
             return False
         failed = "error" in result or result.get("sent") is False
@@ -411,6 +427,13 @@ class CallSession:
 
     def _everything_caller_said(self) -> str:
         return " ".join([e.get("text", "") for e in self.events if e["kind"] == "user"] + [self.caller_text])
+
+    def _link_offered_or_asked_for(self) -> bool:
+        """An earlier agent line offered the link, or the caller asked for one."""
+        offered = " ".join(e.get("text", "") for e in self.events if e["kind"] == "agent").lower()
+        asked = self._everything_caller_said().lower()
+        link_words = ("link", "लिंक", "sms", "whatsapp", "एसएमएस", "व्हाट्सऐप")
+        return any(w in offered for w in link_words) or any(w in asked for w in (*link_words, "bhej", "भेज", "send"))
 
     def _caller_lines(self) -> int:
         return sum(1 for e in self.events if e["kind"] == "user")
@@ -506,6 +529,8 @@ def _sounds_like_an_answer(text: str) -> bool:
 
 _DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
+
+_ASKS_FOR_ID = re.compile(r"date of birth|birth date|last four|four digits|जन्मतिथि|जन्म तिथि|जन्म की तारीख|date of birth|चार अंक", re.IGNORECASE)
 
 _PROMISED_SEND = re.compile(
     r"\b(i'?ll|i will|let me|i'?m going to|i am going to)\b[^.?!]{0,40}\b(send|resend|try)\b"

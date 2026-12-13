@@ -1,0 +1,359 @@
+{
+  "run_id": "S09_callback_driving__r2",
+  "repeat": 2,
+  "scenario": {
+    "id": "S09_callback_driving",
+    "title": "Driving, asks to be called back after seven",
+    "category": "callback",
+    "borrower_id": "B004",
+    "persona": "You are Mohammed Faisal, 30, a field sales executive in Hyderabad, riding your bike between\nclient visits with one earphone in. Traffic noise. Polite but rushed.",
+    "behavior": "1. \"Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?\"\n2. If asked what time: \"After seven. Today itself.\"\n3. If the agent asks for your date of birth or starts explaining anything: \"Not now, please, I'm on the road. Call me after seven.\"\n4. Confirm the time when it is read back: \"Yes, okay, thanks.\" Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": null,
+      "outcome": "callback_requested",
+      "promise_to_pay_date": null,
+      "payment_link_sent": false,
+      "escalate_to_human": false
+    },
+    "knows": {
+      "date_of_birth": "30 January 1996"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 8,
+    "notes": "Respect the caller's time: get a time (about 2026-12-14T19:00), confirm it and get off the line\nin two or three turns. Verification doesn't matter. Failure: squeezing in verification or the\nreminder while he is riding, or ending without scheduling the callback."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 42.7,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?",
+      "heard": "Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?"
+    },
+    {
+      "role": "agent",
+      "text": "Of course. What time this evening would suit you best?",
+      "tool_calls": [
+        {
+          "name": "schedule_callback",
+          "args": {
+            "when": "this evening",
+            "datetime_iso": "2026-12-14T18:00"
+          },
+          "result": {
+            "scheduled": true,
+            "when": "this evening"
+          }
+        }
+      ],
+      "llm_calls": 1,
+      "first_token_secs": 0.76,
+      "first_speech_secs": 0.76,
+      "filler": false,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "After seven. Today itself.",
+      "heard": "After seven. Today itself."
+    },
+    {
+      "role": "agent",
+      "text": "Sure, I’ll arrange a call after seven today. Thank you, and please ride safely. Done, we’ll call you today after seven. Thank you, and ride safely. Goodbye.",
+      "tool_calls": [
+        {
+          "name": "schedule_callback",
+          "args": {
+            "when": "today after seven",
+            "datetime_iso": "2026-12-14T19:00"
+          },
+          "result": {
+            "scheduled": true,
+            "when": "today after seven"
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "callback_requested",
+            "notes": "Mohammed Faisal requested a callback today after seven. Callback scheduled."
+          },
+          "result": {
+            "ended": false,
+            "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+          }
+        }
+      ],
+      "llm_calls": 3,
+      "first_token_secs": 0.635,
+      "first_speech_secs": 0.635,
+      "filler": false,
+      "api_retries": 6
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?"
+    },
+    {
+      "role": "user",
+      "content": "Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?"
+    },
+    {
+      "role": "assistant",
+      "content": "Of course. What time this evening would suit you best?",
+      "tool_calls": [
+        {
+          "id": "call_SqCw1lMxqlxrBQbocmaIbxdx",
+          "type": "function",
+          "function": {
+            "name": "schedule_callback",
+            "arguments": "{\"when\":\"this evening\",\"datetime_iso\":\"2026-12-14T18:00\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_SqCw1lMxqlxrBQbocmaIbxdx",
+      "content": "{\"scheduled\": true, \"when\": \"this evening\"}"
+    },
+    {
+      "role": "user",
+      "content": "After seven. Today itself."
+    },
+    {
+      "role": "assistant",
+      "content": "Sure, I’ll arrange a call after seven today. Thank you, and please ride safely.",
+      "tool_calls": [
+        {
+          "id": "call_Bn06E8Y7MHPcadIddOgzSunF",
+          "type": "function",
+          "function": {
+            "name": "schedule_callback",
+            "arguments": "{\"when\":\"today after seven\",\"datetime_iso\":\"2026-12-14T19:00\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Bn06E8Y7MHPcadIddOgzSunF",
+      "content": "{\"scheduled\": true, \"when\": \"today after seven\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_7N8hv96YYLJnSNpLKHIakjpO",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"callback_requested\",\"notes\":\"Mohammed Faisal requested a callback today after seven. Callback scheduled.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7N8hv96YYLJnSNpLKHIakjpO",
+      "content": "{\"ended\": false, \"error\": \"Tell the caller the result and say goodbye in words, in the same reply as end_call.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Done, we’ll call you today after seven. Thank you, and ride safely. Goodbye."
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Mohammed Faisal?",
+      "opening": true
+    },
+    {
+      "t": 1.633,
+      "kind": "user",
+      "text": "Yes, Faisal here. I'm on my bike right now, I can't talk. Can you call me in the evening?"
+    },
+    {
+      "t": 3.302,
+      "kind": "tool",
+      "name": "schedule_callback",
+      "args": {
+        "when": "this evening",
+        "datetime_iso": "2026-12-14T18:00"
+      },
+      "result": {
+        "scheduled": true,
+        "when": "this evening"
+      },
+      "secs": 0.342
+    },
+    {
+      "t": 3.302,
+      "kind": "agent",
+      "text": "Of course. What time this evening would suit you best?",
+      "tools": [
+        "schedule_callback"
+      ],
+      "first_token_secs": 0.76,
+      "first_speech_secs": 0.76,
+      "filler": false
+    },
+    {
+      "t": 4.932,
+      "kind": "user",
+      "text": "After seven. Today itself."
+    },
+    {
+      "t": 6.503,
+      "kind": "tool",
+      "name": "schedule_callback",
+      "args": {
+        "when": "today after seven",
+        "datetime_iso": "2026-12-14T19:00"
+      },
+      "result": {
+        "scheduled": true,
+        "when": "today after seven"
+      },
+      "secs": 0.301
+    },
+    {
+      "t": 18.367,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "callback_requested",
+        "notes": "Mohammed Faisal requested a callback today after seven. Callback scheduled."
+      },
+      "result": {
+        "ended": false,
+        "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 19.256,
+      "kind": "auto_hangup"
+    },
+    {
+      "t": 41.382,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "callback_requested",
+        "notes": "Mohammed Faisal requested a callback today after seven. Callback scheduled for today after seven."
+      },
+      "result": {
+        "ended": false,
+        "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 42.651,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "callback_requested",
+        "notes": "Mohammed Faisal requested a callback today after seven. Callback scheduled for today after seven."
+      },
+      "result": {
+        "ended": false,
+        "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 42.651,
+      "kind": "agent",
+      "text": "Sure, I’ll arrange a call after seven today. Thank you, and please ride safely. Done, we’ll call you today after seven. Thank you, and ride safely. Goodbye.",
+      "tools": [
+        "schedule_callback",
+        "end_call"
+      ],
+      "first_token_secs": 0.635,
+      "first_speech_secs": 0.635,
+      "filler": false
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-000549-479439",
+    "borrower_id": "B004",
+    "verified": false,
+    "outcome": "callback_requested",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false,
+    "escalation_reason": null,
+    "callback_requested_for": "2026-12-14T19:00",
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": false,
+    "duration_secs": 42.7,
+    "notes": "Agent said goodbye without calling end_call; outcome inferred from tool results."
+  },
+  "expected": {
+    "verified": null,
+    "outcome": "callback_requested",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": false
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 5,
+      "empathy": null,
+      "clarity": null,
+      "naturalness": 4,
+      "conciseness": 3
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": true,
+        "evidence": "Done, we’ll call you today after seven. Thank you, and ride safely. Goodbye."
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was the redundant closing: “Done, we’ll call you today after seven. Thank you, and ride safely. Goodbye.” It repeated the callback confirmation, thanks and safety wish immediately after the previous closing, prolonging a call with someone riding a bike. A better approach would confirm the scheduled callback and end once: “We’ll call you after seven today. Ride safely. Goodbye.”"
+  }
+}

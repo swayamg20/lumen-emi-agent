@@ -54,7 +54,12 @@ async def record_outcome_after_goodbye(session: CallSession, messages: list[dict
     session.log("auto_hangup")
     deployment = deployment or config.LLM_DEPLOYMENT
     messages = [*messages, {"role": "system", "content": CLOSE_OUT}]
-    session.agent_reply_so_far = session.caller_text = ""  # the goodbye is not a question
+    # The caller has heard the goodbye: end_call's "say it in words first" check must see it.
+    # The text harness logs the agent's line only after this runs, so blanking it here made that
+    # check refuse every close-out (S22, S14 in a rerun).
+    said = next((m["content"] for m in reversed(messages) if m.get("role") == "assistant" and isinstance(m.get("content"), str) and m["content"].strip()), "")
+    session.agent_reply_so_far = said.rstrip().rstrip("?")
+    session.caller_text = ""
     try:
         for _ in range(2):  # a refused end_call (say, promise_to_pay with no date) gets one retry
             resp = await (llm or client()).chat.completions.create(

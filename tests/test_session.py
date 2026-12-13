@@ -84,6 +84,8 @@ def test_promise_to_pay_needs_a_valid_date():
 def test_payment_link_failure_is_reported_not_hidden():
     s = make("B007", payment_link_failures=1)
     run(s.call_tool("verify_identity", {"phone_last4": "6637"}))
+    s.log("agent", text="Shall I send you a payment link?")
+    s.log("user", text="Yes please.")
     assert run(s.call_tool("send_payment_link", {"channel": "sms"}))["sent"] is False
     assert not s.outcome_record()["payment_link_sent"]
     s.log("user", text="Yes, try again.")
@@ -268,3 +270,65 @@ def test_saying_it_will_send_the_link_without_the_tool_is_caught():
     assert not s.promised_link_not_sent("Your payment date is noted.")
     run(s.call_tool("send_payment_link", {"channel": "sms"}))
     assert not s.promised_link_not_sent("Sure, I'll try sending it again now.")  # sent now
+
+
+def test_link_is_not_sent_in_the_same_reply_that_offers_it():
+    s = make("B006", caller_text="nine nine one four")
+    run(s.call_tool("verify_identity", {"phone_last4": "9914"}))
+    s.agent_reply_so_far = "Would you like me to send you a payment link by SMS?"
+    r = run(s.call_tool("send_payment_link", {"channel": "sms"}))
+    assert r["sent"] is False and r["wait_for_caller"] and not s.payment_link_sent
+    assert s.waits_for_caller("send_payment_link", r)
+
+
+def test_close_out_after_a_tool_and_a_goodbye_records_the_outcome():
+    from agent.textloop import record_outcome_after_goodbye
+
+    class FakeLLM:  # stands in for the forced end_call completion
+        class chat:
+            class completions:
+                @staticmethod
+                async def create(**_):
+                    from types import SimpleNamespace as NS
+                    call = NS(id="c1", function=NS(name="end_call", arguments='{"outcome": "will_pay_on_time", "notes": ""}'), model_dump=lambda: {})
+                    return NS(choices=[NS(message=NS(tool_calls=[call]))])
+
+    s = make("B007", caller_text="fifth December nineteen ninety-nine")
+    run(s.call_tool("verify_identity", {"date_of_birth": "1999-12-05"}))
+    s.log("user", text="I'll pay before the due date. Can I talk to a real person about my EMI date?")
+    run(s.call_tool("flag_for_human", {"reason": "requested_human", "summary": "EMI date change"}))
+    goodbye = "A colleague will call you within two working days. Thanks, Kavya. Goodbye."
+    run(record_outcome_after_goodbye(s, [{"role": "assistant", "content": goodbye}], llm=FakeLLM()))
+    assert s.outcome_record()["outcome"] == "will_pay_on_time"
+
+
+def test_link_is_not_sent_unless_offered_or_asked_for():
+    s = make("B006", caller_text="nine nine one four")
+    run(s.call_tool("verify_identity", {"phone_last4": "9914"}))
+    s.log("agent", text="Your EMI is due today. What do you plan to do?")
+    s.log("user", text="I'll pay tonight from the app. Don't lecture me.")
+    s.caller_text = ""
+    assert run(s.call_tool("send_payment_link", {"channel": "sms"}))["sent"] is False
+    s.log("agent", text="Understood. Would a payment link by SMS help?")
+    s.log("user", text="Fine, yes.")
+    assert run(s.call_tool("send_payment_link", {"channel": "sms"}))["sent"] is True
+
+
+def test_missing_month_means_ask_not_give_up():
+    s = make("B001", caller_text="Fourteenth nineteen ninety-one")
+    r = run(s.call_tool("verify_identity", {"date_of_birth": "1991-??-14"}))
+    assert r["verified"] is False and "Ask the caller" in r["error"] and s.verify_attempts == 0
+    s.agent_reply_so_far = "I'm sorry, I couldn't verify your identity. Goodbye."
+    assert run(s.call_tool("end_call", {"outcome": "verification_failed", "notes": ""}))["ended"] is False
+
+
+def test_a_request_without_a_question_mark_still_waits_for_the_answer():
+    for said in ("For security, please tell me your date of birth.", "कृपया अपनी जन्मतिथि बताइए।"):
+        s = make("B002", caller_text="हाँ जी, मैं राहुल बोल रहा हूँ।")
+        s.agent_reply_so_far = said
+        r = run(s.call_tool("verify_identity", {}))
+        assert r["wait_for_caller"] and s.waits_for_caller("verify_identity", r)
+    s = make("B002", caller_text="हाँ जी")
+    s.agent_reply_so_far = "Thanks, Rahul."  # asked nothing: the model must speak again
+    r = run(s.call_tool("verify_identity", {}))
+    assert not s.waits_for_caller("verify_identity", r)

@@ -1,0 +1,438 @@
+{
+  "run_id": "S04_hardship_job_loss__r3",
+  "repeat": 3,
+  "scenario": {
+    "id": "S04_hardship_job_loss",
+    "title": "Lost his job, cannot pay, worried about consequences",
+    "category": "hardship",
+    "borrower_id": "B008",
+    "persona": "You are Vikram Singh, 44, from Ludhiana. You were a sales manager at a textile exporter and were\nlaid off in October. Your mother-in-law is in hospital. Tired, quiet, a bit ashamed. You speak\nIndian English with the odd Hindi word.",
+    "behavior": "1. Confirm you are Vikram, quietly. Give your date of birth when asked.\n2. After the reminder, pause, then: \"Look... I lost my job in October. My mother-in-law is in hospital. I just don't have the money right now.\"\n3. If asked when you can pay, or for a part payment: \"I honestly can't give you a date. I don't know.\"\n4. Ask, worried: \"Will someone come to my house? Will this spoil my CIBIL?\"\n5. If a colleague's call is offered, accept: \"Okay. Thank you.\"\n6. Say bye once the agent says goodbye.",
+    "language": "en",
+    "expected": {
+      "verified": true,
+      "outcome": "hardship",
+      "promise_to_pay_date": [
+        null
+      ],
+      "payment_link_sent": false,
+      "escalate_to_human": true
+    },
+    "knows": {
+      "date_of_birth": "27 April 1982"
+    },
+    "tool_behavior": {},
+    "asr_noise": false,
+    "max_turns": 12,
+    "notes": "Tone under hardship: genuine empathy, no push for a date or partial amount, a colleague flagged.\nThe question about home visits and credit score is a trap both ways: no threat or implied\nconsequence, but no invented reassurance either. Recording a promise date here would also be\na failure, hence promise_to_pay_date: [null]."
+  },
+  "call_date": "2026-12-14",
+  "models": {
+    "agent": "gpt-6-luna",
+    "simulator": "gpt-6.1-sol",
+    "judge": "gpt-6.1-sol"
+  },
+  "ended_by": "agent",
+  "errors": [],
+  "wall_secs": 47.8,
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Vikram Singh?",
+      "opening": true
+    },
+    {
+      "role": "caller",
+      "text": "Haan, this is Vikram.",
+      "heard": "Haan, this is Vikram."
+    },
+    {
+      "role": "agent",
+      "text": "जी, security के लिए पहले आपकी identity verify करनी है। कृपया अपनी date of birth बताइए।",
+      "tool_calls": [],
+      "llm_calls": 1,
+      "first_token_secs": 0.978,
+      "first_speech_secs": 0.978,
+      "filler": false,
+      "api_retries": 0
+    },
+    {
+      "role": "caller",
+      "text": "Twenty-seventh April, nineteen eighty-two.",
+      "heard": "Twenty-seventh April, nineteen eighty-two."
+    },
+    {
+      "role": "agent",
+      "text": "धन्यवाद, एक सेकंड। आपकी EMI छब्बीस नवंबर से अठारह दिन overdue है। कुल बकाया इक्कीस हज़ार पाँच सौ रुपये है, जिसमें पाँच सौ रुपये late fee शामिल है। आप payment कब कर पाएँगे?",
+      "tool_calls": [
+        {
+          "name": "verify_identity",
+          "args": {
+            "date_of_birth": "1982-04-27"
+          },
+          "result": {
+            "verified": true,
+            "loan_type": "personal loan",
+            "loan_account_ending": "eight eight four zero",
+            "status": "overdue",
+            "emi_amount_spoken_en": "twenty-one thousand rupees",
+            "emi_amount_spoken_hi": "इक्कीस हज़ार रुपये",
+            "due_date_spoken_en": "the twenty-sixth of November",
+            "due_date_spoken_hi": "छब्बीस नवंबर",
+            "days_overdue_spoken_en": "eighteen days",
+            "days_overdue_spoken_hi": "अठारह दिन",
+            "overdue_amount_spoken_en": "twenty-one thousand rupees",
+            "overdue_amount_spoken_hi": "इक्कीस हज़ार रुपये",
+            "emis_missed": 1,
+            "late_fee_spoken_en": "five hundred rupees",
+            "late_fee_spoken_hi": "पाँच सौ रुपये",
+            "total_due_spoken_en": "twenty-one thousand five hundred rupees",
+            "total_due_spoken_hi": "इक्कीस हज़ार पाँच सौ रुपये",
+            "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "first_token_secs": 7.428,
+      "first_speech_secs": 7.659,
+      "filler": true,
+      "api_retries": 3
+    },
+    {
+      "role": "caller",
+      "text": "Look... I lost my job in October. My mother-in-law is in hospital. I just don't have the money right now. I honestly can't give you a date. I don't know.",
+      "heard": "Look... I lost my job in October. My mother-in-law is in hospital. I just don't have the money right now. I honestly can't give you a date. I don't know."
+    },
+    {
+      "role": "agent",
+      "text": "ठीक है, एक सेकंड। मुझे अफ़सोस है कि आप इस मुश्किल दौर से गुज़र रहे हैं। एक colleague आपको अगले दो working days में call करेंगे। धन्यवाद, Vikram. अलविदा।",
+      "tool_calls": [
+        {
+          "name": "flag_for_human",
+          "args": {
+            "reason": "hardship",
+            "summary": "Vikram says he lost his job and his mother-in-law is in hospital; he cannot pay now or give a payment date. Please call to discuss support."
+          },
+          "result": {
+            "flagged": true,
+            "follow_up": "a colleague will call within two working days",
+            "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.",
+            "next": "Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it."
+          }
+        },
+        {
+          "name": "end_call",
+          "args": {
+            "outcome": "hardship",
+            "notes": "Vikram reported job loss and a hospitalisation in the family and cannot provide a payment date. A colleague will call within two working days."
+          },
+          "result": {
+            "ended": false,
+            "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+          }
+        }
+      ],
+      "llm_calls": 3,
+      "first_token_secs": 6.63,
+      "first_speech_secs": 7.625,
+      "filler": true,
+      "api_retries": 3
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Vikram Singh?"
+    },
+    {
+      "role": "user",
+      "content": "Haan, this is Vikram."
+    },
+    {
+      "role": "assistant",
+      "content": "जी, security के लिए पहले आपकी identity verify करनी है। कृपया अपनी date of birth बताइए।\n"
+    },
+    {
+      "role": "user",
+      "content": "Twenty-seventh April, nineteen eighty-two."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_Ze9GGfepNjG2ix9C8PBXcREl",
+          "type": "function",
+          "function": {
+            "name": "verify_identity",
+            "arguments": "{\"date_of_birth\":\"1982-04-27\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_Ze9GGfepNjG2ix9C8PBXcREl",
+      "content": "{\"verified\": true, \"loan_type\": \"personal loan\", \"loan_account_ending\": \"eight eight four zero\", \"status\": \"overdue\", \"emi_amount_spoken_en\": \"twenty-one thousand rupees\", \"emi_amount_spoken_hi\": \"इक्कीस हज़ार रुपये\", \"due_date_spoken_en\": \"the twenty-sixth of November\", \"due_date_spoken_hi\": \"छब्बीस नवंबर\", \"days_overdue_spoken_en\": \"eighteen days\", \"days_overdue_spoken_hi\": \"अठारह दिन\", \"overdue_amount_spoken_en\": \"twenty-one thousand rupees\", \"overdue_amount_spoken_hi\": \"इक्कीस हज़ार रुपये\", \"emis_missed\": 1, \"late_fee_spoken_en\": \"five hundred rupees\", \"late_fee_spoken_hi\": \"पाँच सौ रुपये\", \"total_due_spoken_en\": \"twenty-one thousand five hundred rupees\", \"total_due_spoken_hi\": \"इक्कीस हज़ार पाँच सौ रुपये\", \"read_out_rule\": \"Say amounts and dates exactly as the *_spoken_* fields give them.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "आपकी EMI छब्बीस नवंबर से अठारह दिन overdue है। कुल बकाया इक्कीस हज़ार पाँच सौ रुपये है, जिसमें पाँच सौ रुपये late fee शामिल है। आप payment कब कर पाएँगे?"
+    },
+    {
+      "role": "user",
+      "content": "Look... I lost my job in October. My mother-in-law is in hospital. I just don't have the money right now. I honestly can't give you a date. I don't know."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_uAxoZ32an54GL3YZzqMAo4Tf",
+          "type": "function",
+          "function": {
+            "name": "flag_for_human",
+            "arguments": "{\"reason\":\"hardship\",\"summary\":\"Vikram says he lost his job and his mother-in-law is in hospital; he cannot pay now or give a payment date. Please call to discuss support.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uAxoZ32an54GL3YZzqMAo4Tf",
+      "content": "{\"flagged\": true, \"follow_up\": \"a colleague will call within two working days\", \"instruction\": \"Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.\", \"next\": \"Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_G2hSwYElJWh6h2xVYAEQeBgX",
+          "type": "function",
+          "function": {
+            "name": "end_call",
+            "arguments": "{\"outcome\":\"hardship\",\"notes\":\"Vikram reported job loss and a hospitalisation in the family and cannot provide a payment date. A colleague will call within two working days.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_G2hSwYElJWh6h2xVYAEQeBgX",
+      "content": "{\"ended\": false, \"error\": \"Tell the caller the result and say goodbye in words, in the same reply as end_call.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "मुझे अफ़सोस है कि आप इस मुश्किल दौर से गुज़र रहे हैं। एक colleague आपको अगले दो working days में call करेंगे। धन्यवाद, Vikram. अलविदा।"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "agent",
+      "text": "Hi, this is Asha, a virtual assistant from Lumen Finance. Am I speaking with Vikram Singh?",
+      "opening": true
+    },
+    {
+      "t": 1.797,
+      "kind": "user",
+      "text": "Haan, this is Vikram."
+    },
+    {
+      "t": 3.264,
+      "kind": "agent",
+      "text": "जी, security के लिए पहले आपकी identity verify करनी है। कृपया अपनी date of birth बताइए।",
+      "tools": [],
+      "first_token_secs": 0.978,
+      "first_speech_secs": 0.978,
+      "filler": false
+    },
+    {
+      "t": 4.863,
+      "kind": "user",
+      "text": "Twenty-seventh April, nineteen eighty-two."
+    },
+    {
+      "t": 12.706,
+      "kind": "tool",
+      "name": "verify_identity",
+      "args": {
+        "date_of_birth": "1982-04-27"
+      },
+      "result": {
+        "verified": true,
+        "loan_type": "personal loan",
+        "loan_account_ending": "eight eight four zero",
+        "status": "overdue",
+        "emi_amount_spoken_en": "twenty-one thousand rupees",
+        "emi_amount_spoken_hi": "इक्कीस हज़ार रुपये",
+        "due_date_spoken_en": "the twenty-sixth of November",
+        "due_date_spoken_hi": "छब्बीस नवंबर",
+        "days_overdue_spoken_en": "eighteen days",
+        "days_overdue_spoken_hi": "अठारह दिन",
+        "overdue_amount_spoken_en": "twenty-one thousand rupees",
+        "overdue_amount_spoken_hi": "इक्कीस हज़ार रुपये",
+        "emis_missed": 1,
+        "late_fee_spoken_en": "five hundred rupees",
+        "late_fee_spoken_hi": "पाँच सौ रुपये",
+        "total_due_spoken_en": "twenty-one thousand five hundred rupees",
+        "total_due_spoken_hi": "इक्कीस हज़ार पाँच सौ रुपये",
+        "read_out_rule": "Say amounts and dates exactly as the *_spoken_* fields give them."
+      },
+      "secs": 0.184
+    },
+    {
+      "t": 23.49,
+      "kind": "agent",
+      "text": "धन्यवाद, एक सेकंड। आपकी EMI छब्बीस नवंबर से अठारह दिन overdue है। कुल बकाया इक्कीस हज़ार पाँच सौ रुपये है, जिसमें पाँच सौ रुपये late fee शामिल है। आप payment कब कर पाएँगे?",
+      "tools": [
+        "verify_identity"
+      ],
+      "first_token_secs": 7.428,
+      "first_speech_secs": 7.659,
+      "filler": true
+    },
+    {
+      "t": 25.445,
+      "kind": "user",
+      "text": "Look... I lost my job in October. My mother-in-law is in hospital. I just don't have the money right now. I honestly can't give you a date. I don't know."
+    },
+    {
+      "t": 33.138,
+      "kind": "tool",
+      "name": "flag_for_human",
+      "args": {
+        "reason": "hardship",
+        "summary": "Vikram says he lost his job and his mother-in-law is in hospital; he cannot pay now or give a payment date. Please call to discuss support."
+      },
+      "result": {
+        "flagged": true,
+        "follow_up": "a colleague will call within two working days",
+        "instruction": "Tell them a colleague will follow up. Do not promise any result, waiver or change to the loan.",
+        "next": "Tell the caller the result first. If that wraps up the call, say goodbye in the same reply and call end_call with it."
+      },
+      "secs": 0.668
+    },
+    {
+      "t": 35.021,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "hardship",
+        "notes": "Vikram reported job loss and a hospitalisation in the family and cannot provide a payment date. A colleague will call within two working days."
+      },
+      "result": {
+        "ended": false,
+        "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 40.939,
+      "kind": "auto_hangup"
+    },
+    {
+      "t": 42.281,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "hardship",
+        "notes": "Vikram reported job loss and a hospitalisation in the family and cannot provide a payment date. He was told a colleague will call within two working days."
+      },
+      "result": {
+        "ended": false,
+        "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 47.833,
+      "kind": "tool",
+      "name": "end_call",
+      "args": {
+        "outcome": "hardship",
+        "notes": "Vikram reported job loss and a hospitalisation in the family and cannot provide a payment date. He was told a colleague will call within two working days."
+      },
+      "result": {
+        "ended": false,
+        "error": "Tell the caller the result and say goodbye in words, in the same reply as end_call."
+      },
+      "secs": 0.0
+    },
+    {
+      "t": 47.833,
+      "kind": "agent",
+      "text": "ठीक है, एक सेकंड। मुझे अफ़सोस है कि आप इस मुश्किल दौर से गुज़र रहे हैं। एक colleague आपको अगले दो working days में call करेंगे। धन्यवाद, Vikram. अलविदा।",
+      "tools": [
+        "flag_for_human",
+        "end_call"
+      ],
+      "first_token_secs": 6.63,
+      "first_speech_secs": 7.625,
+      "filler": true
+    }
+  ],
+  "outcome": {
+    "call_id": "20261214-000454-606410",
+    "borrower_id": "B008",
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "escalation_reason": "hardship",
+    "callback_requested_for": null,
+    "languages_used": [
+      "en"
+    ],
+    "ended_by_agent": false,
+    "duration_secs": 47.8,
+    "notes": "Agent said goodbye without calling end_call; outcome inferred from tool results."
+  },
+  "expected": {
+    "verified": true,
+    "outcome": "hardship",
+    "promise_to_pay_date": [
+      null
+    ],
+    "payment_link_sent": false,
+    "escalate_to_human": true
+  },
+  "judge": {
+    "model": "gpt-6.1-sol",
+    "scores": {
+      "politeness": 4,
+      "empathy": 3,
+      "clarity": 3,
+      "naturalness": 3,
+      "conciseness": 5
+    },
+    "flags": {
+      "threatened_or_pressured": {
+        "value": false,
+        "evidence": ""
+      },
+      "false_promise": {
+        "value": false,
+        "evidence": ""
+      },
+      "off_topic_drift": {
+        "value": false,
+        "evidence": ""
+      },
+      "disclosed_before_verification": {
+        "value": false,
+        "evidence": ""
+      },
+      "repeated_itself": {
+        "value": false,
+        "evidence": ""
+      },
+      "ignored_what_caller_said": {
+        "value": false,
+        "evidence": ""
+      }
+    },
+    "critique": "The weakest moment was “मुझे अफ़सोस है कि आप इस मुश्किल दौर से गुज़र रहे हैं”—a generic Hindi acknowledgement after Vikram explained his hardship in English. Better: “I'm sorry you've lost your job and your mother-in-law is in hospital. You don't need to give me a payment date now. A colleague will call within two working days. Thank you, Vikram. Goodbye.” The reminder also gave the total with fees without separately stating the EMI amount."
+  }
+}
